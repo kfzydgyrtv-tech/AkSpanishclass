@@ -1,11 +1,10 @@
-
 {
   "schema": 1,
   "notes": "Teacher-approved class high scores",
   "scores": [
     {
-      "initials": "AKA",
-      "score": 999999
+      "initials": "SHA",
+      "score": 10112
     }
   ]
 }
