@@ -11,7 +11,7 @@
   var current=pages[relative];
   var destinations={home:['index.html','Home'],bulletin:['index.html#weekly-board','Weekly Bulletin'],vocabulary:['vocabulary.html','Vocabulary Sheets'],lab:['language-lab.html','Language Lab'],audio:['aula-1.html','Aula 1 audio and unit index'],book:['aula-1.html','Aula 1'],slides:['class-slides.html','Class Slides'],resources:['review.html','Review Materials'],practicepage:['practice.html','Extra Practice'],dictionary:['dictionary/index.html','Dictionary'],arcade:['arcade.html','Arcade'],contact:['contact.html','Contact Me']};
   var allowed=function(k){return typeof k==='string'&&own(destinations,k)};
-  var assistantURL=new URL('akito/assistant.html?v=5.9.0#page='+encodeURIComponent(current),root).href;
+  var assistantURL=new URL('akito/assistant.html?v=5.9.1#page='+encodeURIComponent(current),root).href;
   function init(){
     if(document.getElementById('akito-frame'))return;
     var fallback=document.getElementById('akito-fallback');
@@ -51,6 +51,10 @@
       else if(d.type==='navigate'&&ready&&allowed(d.destination))navigate(d.destination);
       else if(d.type==='guide'&&ready&&allowed(d.destination))guideTo(d.destination);
       else if(d.type==='dictionary'&&ready&&current!=='arcade'&&typeof d.term==='string'&&d.term.trim()&&d.term.length<=100){var u=urlFor('dictionary');u.searchParams.set('q',d.term.trim());location.assign(u.href)}
+      else if(d.type==='contact-draft'&&ready&&current!=='arcade'&&typeof d.inquiry==='string'&&d.inquiry.length<=500){
+        try{sessionStorage.setItem('akito-contact-draft',JSON.stringify({inquiry:d.inquiry,created:Date.now()}))}catch(e){}
+        var contact=urlFor('contact');contact.hash='student-message';if(current==='contact'){location.replace(contact.href);location.reload()}else location.assign(contact.href);
+      }
       else if(d.type==='dismiss-guide'&&ready)clearGuide();
     });
     frame.addEventListener('load',function(){appearance()});
