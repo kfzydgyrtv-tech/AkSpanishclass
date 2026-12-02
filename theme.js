@@ -115,6 +115,6 @@ document.addEventListener('DOMContentLoaded', () => {
   var root=new URL('.',s.src),p=location.pathname.indexOf(root.pathname)===0?location.pathname.slice(root.pathname.length):null;
   var pages=['','index.html','aula-1.html','class-slides.html','vocabulary.html','review.html','practice.html','language-lab.html','dictionary/','dictionary/index.html','dictionary/phonetics.html','arcade.html','contact.html'];
   if(pages.indexOf(p)<0)return;
-  function load(){if(document.querySelector('script[data-akito-loader]')||window.__akitoV41)return;var loader=document.createElement('script');loader.setAttribute('data-akito-loader','');loader.src=new URL('akito-loader.js?v=5.0',root).href;document.head.appendChild(loader)}
+  function load(){if(document.querySelector('script[data-akito-loader]')||window.__akitoV41)return;var loader=document.createElement('script');loader.setAttribute('data-akito-loader','');loader.src=new URL('akito-loader.js?v=5.9.0',root).href;document.head.appendChild(loader)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
 })();
