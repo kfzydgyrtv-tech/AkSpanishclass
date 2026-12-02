@@ -169,7 +169,7 @@ function studyReset(){study.active=false;study.guided=false;study.plan=null;stud
 function practiceLabel(){var t=state.topic;return t&&t.type==='lesson'?'lesson:'+t.key:t&&t.type==='verb'?'verb:'+t.key:t&&t.type==='word'?'word:'+t.key:typeof state.unit==='number'?'unit:'+state.unit:'verbs'}
 function recordAttempt(correct){var a=study.attempt;if(!a||a.recorded)return;a.recorded=true;var stat=study.results[a.key]||(study.results[a.key]={total:0,correct:0});stat.total++;if(correct)stat.correct++}
 
-function reset(){studyReset();state.topic=state.word=state.unit=state.exercise=state.role=state.last=null;state.step=state.round=0}
+function reset(){recovery={original:'',count:0,choices:[],pending:false};studyReset();state.topic=state.word=state.unit=state.exercise=state.role=state.last=null;state.step=state.round=0}
 function lang(n){return /[\u3400-\u9fff]/.test(n)?'zh':/\b(?:explica|explicame|como se|que significa|donde|quiero|conjuga|dame|cual es|corrige|ensename|por que|ejemplos)\b/.test(n)?'es':'en'}
 function say(en,es,zh){return state.language==='zh'?(zh||en):state.language==='es'?(es||en):en}
 function R(title,body,buttons,frame){buttons=buttons||[];if(study.guided&&!buttons.some(b=>b[1].indexOf('v5:study:')===0))buttons=buttons.concat([[say('Return to study step','Volver al paso','返回学习步骤'),'v5:study:step']]);var r=api.result(title,body,frame||5,buttons);state.last=r;return r}
@@ -310,10 +310,68 @@ function studyIntent(n){
  state.exercise=null;state.role=null;study.active=true;
  if(weekly)return studyWeek();if(explicit||time||goal||um||progress)return showStudy();return studyMenu()
 }
+// Context-sensitive recovery, scoped to this chat. Never invent answers or transmit prompts.
+var recovery={original:'',count:0,choices:[],pending:false};
+function clearRecovery(){recovery={original:'',count:0,choices:[],pending:false}}
+function recoveryContact(){
+ return R(say('Ask your teacher','Pregunta a tu profesor','向老师提问'),say('I could not resolve your original question. Open the Contact page to review an editable email draft containing your inquiry. Nothing is sent automatically.','No he podido resolver tu pregunta. Abre Contact Me para revisar un borrador editable. No se envía nada automáticamente.','我未能解决你的原问题。打开联系页面，检查并编辑邮件草稿。不会自动发送。'),[[say('Open Contact & draft','Abrir contacto y borrador','打开联系页面及草稿'),'v5:recover:contact'],[say('Try a new question','Hacer otra pregunta','重新提问'),'v5:recover:new']],4)
+}
+function recover(text,reason,extra){
+ if(api.locked())return api.legacyRoute(text);
+ var n=norm(text),same=recovery.pending;
+ if(!same){recovery.original=String(text).trim().slice(0,500);recovery.count=0}
+ recovery.pending=true;recovery.count++;
+ if(recovery.count>=2)return recoveryContact();
+ var list=[],seen=new Set();
+ function add(score,label,key){if(seen.has(key))return;seen.add(key);list.push({score:score,label:label,key:key})}
+ var v=verbIn(n.replace(/[\u3400-\u9fff]+/g,' '),false);
+ if(v){add(100,say('Present tense of ','Presente de ','现在时变位：')+v,'verb:'+v);add(93,say('Practice ','Practicar ','练习：')+v,'verbquiz:'+v)}
+ Object.keys(lessons).forEach(k=>{var g=lessons[k];if(g.aliases.some(a=>has(n,a)||(/[\u3400-\u9fff]/.test(a)&&n.includes(a))))add(95,k,'lesson:'+k)});
+ if(/\b(?:past|preterite|imperfect|indefinido|imperfecto|pasado)\b|过去时/.test(n))add(98,say('Past-tense overview','Introducción al pasado','过去时概述'),'lesson:past tense overview');
+ if(/\b(?:future|futuro)\b|将来时/.test(n))add(95,say('Near future: ir + a','Futuro próximo: ir + a','近期将来时'),'lesson:near future');
+ if(/\b(?:grammar|conjugat\w*|verbs?|gramatica|verbos?)\b|语法|变位/.test(n)){add(65,say('Browse grammar topics','Ver temas de gramática','浏览语法主题'),'action:v5:topics');add(62,say('Regular present-tense endings','Terminaciones del presente','现在时规则词尾'),'lesson:present tense')}
+ var um=n.match(/(?:unit|unidad)\s*([0-9])\b|第?\s*([0-9])\s*单元/);
+ if(um){var u=Number(um[1]||um[2]);add(100,'Unit '+u+' vocabulary','unit:'+u);add(90,'Unit '+u+' practice','action:v5:unit:'+u)}
+ topics.forEach(t=>{if(t[2].test(n))add(85,say('Class vocabulary: ','Vocabulario: ','课堂词汇：')+t[0],'unit:'+t[1])});
+ var p=nav(n);if(p)add(86,say('Find class resource: ','Buscar recurso: ','查找资源：')+p,'nav:'+p);
+ if(/\b(?:translate|translation|meaning|dictionary|significa|traduce|traduccion)\b|翻译|意思|词典/.test(n)){add(70,say('Open dictionary','Abrir diccionario','打开词典'),'nav:dictionary');var terms=n.split(' ').filter(t=>t.length>2).map(t=>lookup(t,'es')[0]).filter(Boolean);terms.slice(0,2).forEach(w=>add(88,w.es+' — '+w.en,'word:'+w.es))}
+ if(/\b(?:study|revision|exam|test prep|repaso|examen)\b|复习|备考|学习计划/.test(n))add(85,say('Make a study plan','Crear plan de estudio','制定学习计划'),'action:v5:study:menu');
+ if(/\b(?:pronunciation|pronounce|phonetic|pronunciacion)\b|发音/.test(n))add(90,say('Spanish pronunciation reference','Referencia de pronunciación','西语发音参考'),'pronounce');
+ if(/\b(?:roleplay|dialogue|conversation|dialogo|conversacion)\b|对话|情景/.test(n))add(80,say('Choose a dialogue','Elegir diálogo','选择对话'),'action:v5:roles');
+ (extra||[]).forEach(x=>add(x[0],x[1],x[2]));
+ var related=list.length>0;
+ if(!related){add(5,say('Browse Spanish grammar','Ver gramática española','浏览西语语法'),'action:v5:topics');add(4,say('Find class materials','Buscar materiales','查找课堂资料'),'action:resources');add(3,say('Open study coach','Abrir orientador de estudio','打开学习助手'),'action:v5:study:menu')}
+ recovery.choices=list.sort((a,b)=>b.score-a.score).slice(0,4);
+ var intro=reason||say('I do not have a reliable answer to that question in my local knowledge bank.','No tengo una respuesta fiable en mi banco local.','我的本地知识库没有可靠答案。');
+ return R(say('Let me help you find another way','Busquemos otra forma','换一种方式试试'),intro+'\n\n'+(related?say('These related options are within my abilities:','Estas opciones relacionadas sí están a mi alcance:','以下相关选项在我的能力范围内：'):say('I could not identify a close match. Here are general Spanish class options instead:','No encontré una coincidencia cercana. Aquí tienes opciones generales de clase:','未找到密切相关的内容，以下是通用课堂选项：'))+'\n'+recovery.choices.map((x,i)=>(i+1)+'. '+x.label).join('\n')+'\n\n'+say('Choose one, rephrase your question, or tell me if none of these helps.','Elige una opción, reformula la pregunta o dime si ninguna ayuda.','请选择一项、换一种问法，或告诉我这些都没有帮助。'),recovery.choices.map((x,i)=>[x.label,'v5:recover:pick:'+i]).concat([[say('None of these helps','Ninguna me sirve','这些都没有帮助'),'v5:recover:failed'],[say('Ask teacher instead','Preguntar al profesor','直接询问老师'),'v5:recover:failed']]),4)
+}
+function recoveryAction(k){
+ if(k==='failed')return recoveryContact();
+ if(k==='new'){clearRecovery();return api.welcome()}
+ if(k==='contact'){if(api.contact)api.contact(recovery.original);else return api.nav('contact');return null}
+ if(k.indexOf('pick:')!==0)return null;
+ var choice=recovery.choices[Number(k.slice(5))];if(!choice)return recoveryContact();
+ var key=choice.key,i=key.indexOf(':'),kind=i<0?key:key.slice(0,i),arg=i<0?'':key.slice(i+1),r;
+ state.exercise=null;state.role=null;
+ if(kind==='verb')r=showVerb(arg,-1);
+ else if(kind==='verbquiz'){state.topic={type:'verb',key:arg};r=quiz()}
+ else if(kind==='lesson'&&own(lessons,arg))r=showLesson(arg,false);
+ else if(kind==='unit')r=askUnit(Number(arg));
+ else if(kind==='word')r=wordReply(arg,'es');
+ else if(kind==='nav')r=api.nav(arg);
+ else if(kind==='pronounce')r=R('Pronunciation',say('Spanish has five steady vowels: a, e, i, o, u. Use the dictionary pronunciation guide for more detail.','El español tiene cinco vocales. Consulta la guía de pronunciación.','西语有五个元音，可查看发音指南。'),[['Dictionary','dictionary']]);
+ else if(kind==='action'){if(arg==='resources')r=api.nav('resources');else r=action(arg)}
+ if(!r)return recoveryContact();
+ r.buttons=(r.buttons||[]).concat([[say('Still not answered','Sigo sin respuesta','仍未解决'),'v5:recover:failed'],[say('That helped','Eso me ayudó','有帮助'),'v5:recover:new']]);
+ return r
+}
 function route(text){
 var n=norm(text), l=lang(n);if(/\b(?:plan de estudio|repaso|como estudiar|como mejorar|minutos|mi progreso)\b/.test(n))l='es';if(l!=='en'||!state.topic||/^(?:what|where|how|explain|give|teach|correct|why)\b/.test(n))state.language=l;
 if(api.locked()){var p=nav(n);if(/rules?|reglas?|规则/.test(n))return api.legacyRoute('Arcade rules');if(p&&/where|find|open|locate|donde|buscar|abrir|哪里|在哪|打开|^hw$/.test(n))return api.nav(p);return api.legacyRoute(text)}
 if(/^(cancel|stop|reset|exit|quit|main menu|salir|menu|停止|退出|取消)$/.test(n)){reset();api.auto();return api.welcome()}
+if(recovery.pending&&/^(?:no|not helpful|none|none of these helps|still not answered|that did not help|that didn't help|does not help|doesn't help|not what i meant|still confused|no me sirve|no me ayuda|ninguna|没用|没有帮助|还是不懂|不对)$/.test(n))return recoveryContact();
+if(recovery.pending&&/^(?:that helped|yes thanks|solved|eso me ayudo|有帮助|解决了)$/.test(n)){clearRecovery();return api.welcome()}
+if(!state.exercise&&!state.role&&/\b(?:conjugat\w*|verb forms?|conjuga\w*)\b|变位/.test(n)&&/\b(?:past|preterite|imperfect|future|conditional|subjunctive|indefinido|imperfecto|futuro|condicional|subjuntivo)\b|过去时|将来时|虚拟式/.test(n))return recover(text,say('My detailed conjugation tables currently cover the present tense. I cannot reliably give a complete table for that tense.','Mis tablas detalladas cubren el presente; no puedo garantizar esa otra conjugación.','详细变位表目前覆盖现在时，无法可靠提供该时态的完整变位。'));
 var studyResponse=studyIntent(n);if(studyResponse)return studyResponse;
 if(/^(how are you|how are u|como estas|que tal|你好吗)$/.test(n))return R('¡Muy bien!',say('Ready for some Spanish! What are we learning today?','¡Listo para practicar! ¿Qué aprendemos hoy?','我准备好练习西语了！今天想学什么？'),[['Practice','v5:quiz'],['Roleplay','v5:roles']],3);
 if(/^(who are you|what can you do|quien eres|que puedes hacer|你是谁|你能做什么)$/.test(n))return R('Soy Akito.',say('I am your local Spanish class helper. I can explain grammar, conjugate verbs, translate known words, guide you to resources, and practise dialogues. I am not a live AI.','Soy tu asistente local de español. Puedo explicar gramática, conjugar verbos, buscar vocabulario y practicar diálogos.','我是本地西语课堂助手，可以讲解语法、动词变位、查词和练习对话。不是在线 AI。'),[['Grammar topics','v5:topics'],['Roleplay','v5:roles'],['Find resources','resources']]);
@@ -341,10 +399,10 @@ if(/^(correct|corrige|proofread|check my sentence|check this sentence|检查句�
 if(/^[\u3400-\u9fff]+[:：]/.test(text)&&/检查|改错/.test(text))return proof(text.replace(/^[^:：]+[:：]/,''));
 var raw=String(text).replace(/^[\s¿¡]+/,'').trim();
 var zhTranslation=raw.match(/^(?:如何|怎么)?用(?:西班牙语|西语)(?:怎么)?说[：:\s]*(.+?)[？?。]?$/)||raw.match(/^(.+?)(?:用西班牙语怎么说|用西语怎么说)[？?]?$/);
-if(zhTranslation){var term=zhTranslation[1];return translate(term,'en')||R('翻译','该短语不在本地词库中。试试单词或词典。',[['Dictionary','dictionary']])}
+if(zhTranslation){var term=zhTranslation[1];return translate(term,'en')||recover(text,'该短语不在本地词库中。',[[80,'打开词典','nav:dictionary']])}
 var trans=raw.match(/^(?:how do (?:i|you) say|how to say|say|translate)\s+(.+?)(?:\s+(?:in|into|to)\s+spanish)[?!.]*$/i);
 if(!trans)trans=raw.match(/^(?:como se dice|cómo se dice|traduce)\s+(.+?)(?:\s+en español)?[?!.]*$/i);
-if(trans){var term=trans[1].replace(/^["'“‘]|["'”’]$/g,'');return translate(term,'en')||R('Translation',say('This phrase is outside my local phrase bank. Try a single word, a simpler phrase or the dictionary.','La frase no está en mi banco local. Prueba una palabra o el diccionario.','该句不在本地短语库中。试试单词、简短短语或词典。'),[['Dictionary','dictionary']])}
+if(trans){var term=trans[1].replace(/^["'“‘]|["'”’]$/g,'');return translate(term,'en')||recover(text,say('That phrase is outside my local translation bank. I cannot reliably translate arbitrary sentences.','Esa frase no está en mi banco de traducciones. No puedo traducir cualquier frase con fiabilidad.','该句不在本地翻译库中，无法可靠翻译任意句子。'),[[80,'Dictionary','nav:dictionary']])}
 var def=raw.match(/^(?:what (?:does|is) |meaning of |definition of |translate |que significa |qué significa )(.+?)(?:\s+mean(?:s)?)?[?!.]*$/i);
 if(!def)def=raw.match(/^(.+?)(?:是什么意思|什么意思|的意思)[？?]?$/);
 if(def){var term=def[1].replace(/^["'“‘]|["'”’]$/g,'').trim();if(!/difference between|difference in|form of|arcade rules|way to/.test(norm(term))){var rr=translate(term,'es')||translate(term,'en');if(rr)return rr;if(/^(what does|meaning of|definition of|que significa|qué significa|translate)/i.test(raw)||/[\u3400-\u9fff]/.test(raw)){var keys=[...new Set(dictionary.map(w=>stripArticle(w.es)))],typo=nearest(norm(term),keys);if(typo){return R('Did you mean '+typo+'?',say('I found a possible spelling match.','Encontré una posible coincidencia.','找到一个可能的拼写匹配。'),[['Look up '+typo,'v5:word:'+typo],['Dictionary','dictionary']])}return R('Dictionary lookup',say('This word is not in my classroom bank. I can check the site’s static dictionary or open its full reference page.','La palabra no está en mi banco de clase. Consulta el diccionario.','本地课程词库未收录此词，可查询网站词典。'),[['Search here','v5:lookup:'+term],['Open dictionary','v5:dict:'+term]])}}}
@@ -374,10 +432,11 @@ if(p&&n.split(' ').length<=3)return api.nav(p);
 if(api.mode()==='conversation')return roleMenu();
 if(api.mode()==='coach')return studyMenu();
 if(api.mode()==='examiner')return quiz();
-return R(say('Let me narrow that down','Vamos a aclararlo','请再具体一点'),say('I work from local class materials, not a live AI. I may not know this yet. Choose a topic or try a shorter question.','Uso materiales locales, no IA en línea. Elige un tema o pregunta de forma más breve.','我使用本地课程资料，不是在线 AI。请选择主题或尝试更简短的问题。'),[['Grammar topics','v5:topics'],['Vocabulary','vocabulary'],['Roleplay','v5:roles'],['Find resources','resources'],['Contact teacher','contact']],4)
+return recover(text)
 }
-function action(k){if(api.locked())return null;if(k.indexOf('v5:study:')===0)return studyAction(k.slice(9));if(k.indexOf('v5:lookup:')===0){if(api.lookup)api.lookup(k.slice(10));return null}if(k.indexOf('v5:word:')===0)return wordReply(k.slice(8),'es');if(k.indexOf('v5:dict:')===0){if(api.dictionary)api.dictionary(k.slice(8));return null}if(k==='v5:reset'){reset();api.auto();return api.welcome()}if(k==='v5:topics')return R('Grammar topics',say('Choose a topic.','Elige un tema.','选择语法主题。'),Object.keys(lessons).map(x=>[x,'v5:lesson:'+x]));if(k.indexOf('v5:lesson:')===0&&own(lessons,k.slice(10)))return showLesson(k.slice(10),false);if(k==='v5:irregular')return R('Irregular present-tense verbs','Try ser, estar, tener, ir, poder, querer, hacer or venir.',[['Practice','v5:quiz']]);if(k==='v5:quiz')return quiz();if(k.indexOf('v5:unit:')===0){var u=Number(k.slice(8));if(Number.isInteger(u)&&u>=0&&u<=9){state.topic={type:'unit',key:u};state.unit=u;return quiz(u)}}if(k==='v5:hint'&&state.exercise)return R('Una pista',state.exercise[2],[['Show explanation','v5:reveal']]);if(k==='v5:reveal'&&state.exercise){var q=state.exercise;state.exercise=null;return R('Explanation',q[3]+'\n'+q[2],[['Next exercise','v5:quiz']])}if(k==='v5:examples')return examples();if(k==='v5:simple'){var t=state.topic;return t&&t.type==='lesson'?showLesson(t.key,true):t&&t.type==='verb'?showVerb(t.key,-1):examples()}if(k==='v5:roles')return roleMenu();if(k.indexOf('v5:role:')===0&&own(roleplays,k.slice(8)))return startRole(k.slice(8));if(k==='v5:rolehint'&&state.role)return R('Una pista',roleplays[state.role].steps[state.step][2]);if(k==='v5:morewords'&&state.unit!==null){var a=units.filter(x=>x.unit===state.unit);return R('Unit '+state.unit+' vocabulary',a.map(w=>w.es+' — '+w.en).join('\n'),[['Quiz this unit','v5:unit:'+state.unit],['Open vocabulary','open:vocabulary']])}return null}
-return {route:route,action:action,reset:reset,stats:{verbs:Object.keys(verbs).length,generatedVerbExercises:Object.keys(verbs).length*6,grammarTopics:Object.keys(lessons).length,vocabularyRows:dictionary.length,roleplays:Object.keys(roleplays).length,phrasePairs:phrasePairs.length,proofRules:20}}
+function action(k){if(api.locked())return null;if(k.indexOf('v5:recover:')===0)return recoveryAction(k.slice(11));if(k.indexOf('v5:study:')===0)return studyAction(k.slice(9));if(k.indexOf('v5:lookup:')===0){if(api.lookup)api.lookup(k.slice(10));return null}if(k.indexOf('v5:word:')===0)return wordReply(k.slice(8),'es');if(k.indexOf('v5:dict:')===0){if(api.dictionary)api.dictionary(k.slice(8));return null}if(k==='v5:reset'){reset();api.auto();return api.welcome()}if(k==='v5:topics')return R('Grammar topics',say('Choose a topic.','Elige un tema.','选择语法主题。'),Object.keys(lessons).map(x=>[x,'v5:lesson:'+x]));if(k.indexOf('v5:lesson:')===0&&own(lessons,k.slice(10)))return showLesson(k.slice(10),false);if(k==='v5:irregular')return R('Irregular present-tense verbs','Try ser, estar, tener, ir, poder, querer, hacer or venir.',[['Practice','v5:quiz']]);if(k==='v5:quiz')return quiz();if(k.indexOf('v5:unit:')===0){var u=Number(k.slice(8));if(Number.isInteger(u)&&u>=0&&u<=9){state.topic={type:'unit',key:u};state.unit=u;return quiz(u)}}if(k==='v5:hint'&&state.exercise)return R('Una pista',state.exercise[2],[['Show explanation','v5:reveal']]);if(k==='v5:reveal'&&state.exercise){var q=state.exercise;state.exercise=null;return R('Explanation',q[3]+'\n'+q[2],[['Next exercise','v5:quiz']])}if(k==='v5:examples')return examples();if(k==='v5:simple'){var t=state.topic;return t&&t.type==='lesson'?showLesson(t.key,true):t&&t.type==='verb'?showVerb(t.key,-1):examples()}if(k==='v5:roles')return roleMenu();if(k.indexOf('v5:role:')===0&&own(roleplays,k.slice(8)))return startRole(k.slice(8));if(k==='v5:rolehint'&&state.role)return R('Una pista',roleplays[state.role].steps[state.step][2]);if(k==='v5:morewords'&&state.unit!==null){var a=units.filter(x=>x.unit===state.unit);return R('Unit '+state.unit+' vocabulary',a.map(w=>w.es+' — '+w.en).join('\n'),[['Quiz this unit','v5:unit:'+state.unit],['Open vocabulary','open:vocabulary']])}return null}
+function routed(text){var before=recovery.count,r=route(text);if(recovery.pending&&recovery.count===before&&r&&r.buttons&&!r.buttons.some(b=>b[1].indexOf('v5:recover:')===0)){r.buttons=r.buttons.concat([[say('Still not answered','Sigo sin respuesta','仍未解决'),'v5:recover:failed'],[say('That helped','Eso me ayudó','有帮助'),'v5:recover:new']])}return r}
+return {route:routed,action:action,reset:reset,recover:recover,stats:{verbs:Object.keys(verbs).length,generatedVerbExercises:Object.keys(verbs).length*6,grammarTopics:Object.keys(lessons).length,vocabularyRows:dictionary.length,roleplays:Object.keys(roleplays).length,phrasePairs:phrasePairs.length,proofRules:20}}
 }
 global.AkitoV5={create:create};
 })(window);
