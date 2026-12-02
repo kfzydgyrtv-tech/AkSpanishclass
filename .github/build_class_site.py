@@ -181,6 +181,14 @@ def copy_site(source, destination):
         copytree(dictionary, destination / "dictionary", dirs_exist_ok=True,
                  ignore=lambda folder, names: [n for n in names if n.endswith(".src.tar.xz")
                           or n == "build_data.py" or n == "__pycache__"])
+    # Akito is a nested static application, not a root-level web asset.
+    akito = source / "akito"
+    if (akito / "assistant.html").is_file():
+        copytree(akito, destination / "akito", dirs_exist_ok=True,
+                 ignore=lambda _, names: [n for n in names if n.startswith(".") or n.endswith(".py") or n == "__pycache__"])
+        if (akito / "build_v6.py").is_file():
+            subprocess.run(["python3", str(akito / "build_v6.py"),
+                            str(dictionary / "data"), str(destination / "akito")], check=True)
     render_resources(destination)
 
 
