@@ -66,7 +66,7 @@
       applyTheme();
     });
   });
-  systemTheme.addEventListener('change', applyTheme);
+  if(systemTheme.addEventListener)systemTheme.addEventListener('change',applyTheme);else if(systemTheme.addListener)systemTheme.addListener(applyTheme);
   window.addEventListener('storage', (event) => {
     if (event.key === storageKey || event.key === null) {
       preference = readPreference();
@@ -109,56 +109,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-/* Akito V4: isolated local assistant; enabled only on verified student pages. */
-(() => {
-  'use strict';
-  if (window.top !== window || !document.currentScript) return;
-  const root = new URL('.',document.currentScript.src);
-  const relative = location.pathname.startsWith(root.pathname) ? location.pathname.slice(root.pathname.length) : null;
-  const pages = {'':'home','index.html':'home','aula-1.html':'book','class-slides.html':'slides','vocabulary.html':'vocabulary','review.html':'resources','practice.html':'practicepage','language-lab.html':'lab','dictionary/':'dictionary','dictionary/index.html':'dictionary','dictionary/phonetics.html':'dictionary','arcade.html':'arcade','contact.html':'contact'};
-  if(relative===null || !Object.prototype.hasOwnProperty.call(pages,relative))return;
-  const destinations={home:['index.html','Home'],bulletin:['index.html#weekly-board','Weekly Bulletin'],vocabulary:['vocabulary.html','Vocabulary Sheets'],lab:['language-lab.html','Language Lab'],audio:['aula-1.html','Aula 1 audio and unit index'],book:['aula-1.html','Aula 1'],slides:['class-slides.html','Class Slides'],resources:['review.html','Review Materials'],practicepage:['practice.html','Extra Practice'],dictionary:['dictionary/index.html','Dictionary'],arcade:['arcade.html','Arcade'],contact:['contact.html','Contact Me']};
-  const allowed=k=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(destinations,k);
-  function init(){
-    if(document.getElementById('akito-frame'))return;
-    const frame=document.createElement('iframe');
-    frame.id='akito-frame';frame.title='Akito — Spanish class assistant';frame.setAttribute('translate','no');frame.className='notranslate';frame.referrerPolicy='no-referrer';
-    frame.src=new URL('akito/assistant.html#page='+encodeURIComponent(pages[relative]),root).href;
-    frame.style.cssText='position:fixed;right:0;bottom:52px;border:0;background:transparent;z-index:1200;display:block;max-width:100vw;max-height:100dvh;overflow:hidden;color-scheme:normal;';
-    let expanded=false,ready=false,guide=null,highlight=null,oldOutline='',oldOffset='',guideTimer=0,highlightTimer=0;
-    const motion=matchMedia('(prefers-reduced-motion: reduce)');
-    function appearance(){if(ready)frame.contentWindow?.postMessage({channel:'akito-host',type:'appearance',dark:document.documentElement.dataset.theme==='dark',mobile:innerWidth<=650},location.origin)}
-    function resize(){const mobile=innerWidth<=650,viewH=window.visualViewport?.height||innerHeight;frame.style.width=(expanded?Math.min(460,innerWidth):mobile?90:118)+'px';frame.style.height=(expanded?Math.min(680,Math.max(180,viewH-12)):mobile?102:134)+'px';frame.style.bottom=(expanded?0:mobile?64:52)+'px';appearance()}
-    function clearHighlight(){clearTimeout(highlightTimer);if(highlight){highlight.style.outline=oldOutline;highlight.style.outlineOffset=oldOffset;highlight=null}}
-    function clearGuide(){clearTimeout(guideTimer);clearHighlight();guide?.remove();guide=null}
-    function urlFor(k){return new URL(destinations[k][0],root)}
-    function samePage(u){const norm=p=>p.endsWith('/')?p+'index.html':p;return norm(u.pathname)===norm(location.pathname)}
-    function navigate(k){if(!allowed(k))return;const u=urlFor(k);clearGuide();if(samePage(u)&&u.hash){const node=document.getElementById(u.hash.slice(1));if(node){node.scrollIntoView({behavior:motion.matches?'auto':'smooth',block:'start'});history.replaceState(null,'',u.hash);return}}location.assign(u.href)}
-    function guideTo(k){
-      if(!allowed(k))return;
-      clearGuide();const u=urlFor(k);
-      let el=samePage(u)&&u.hash?document.getElementById(u.hash.slice(1)):null;
-      if(!el)el=[...document.querySelectorAll('main a[href],nav a[href]')].find(a=>{try{return new URL(a.href).pathname===u.pathname}catch{return false}});
-      if(el){highlight=el;oldOutline=el.style.outline;oldOffset=el.style.outlineOffset;el.style.outline='3px solid #e8ad38';el.style.outlineOffset='4px';el.scrollIntoView({behavior:motion.matches?'auto':'smooth',block:'center',inline:'nearest'});highlightTimer=setTimeout(clearHighlight,12000)}
-      guide=document.createElement('aside');guide.setAttribute('role','region');guide.setAttribute('aria-label','Akito guided navigation');guide.setAttribute('translate','no');
-      guide.style.cssText='position:fixed;left:12px;bottom:14px;max-width:calc(100vw - 28px);width:310px;box-sizing:border-box;padding:14px;z-index:1201;background:#fff5de;color:#282137;border:2px solid #77669a;border-radius:8px;box-shadow:4px 4px #302840;font:14px/1.45 Arial,sans-serif;';
-      const title=document.createElement('strong');title.textContent='Akito · '+destinations[k][1];const msg=document.createElement('p');msg.style.margin='8px 0';msg.textContent=el?'¡Aquí está! I highlighted the relevant link or section.':'Open the class section using the button below.';
-      const go=document.createElement('button'),dismiss=document.createElement('button');go.type=dismiss.type='button';go.textContent='Open section';dismiss.textContent='Dismiss';for(const b of [go,dismiss])b.style.cssText='font:inherit;cursor:pointer;padding:7px 10px;border:1px solid #77669a;border-radius:4px;background:white;color:#302840;margin-right:5px;';go.onclick=()=>navigate(k);dismiss.onclick=clearGuide;guide.append(title,msg,go,dismiss);document.body.append(guide);go.focus({preventScroll:true});guideTimer=setTimeout(clearGuide,30000)
-    }
-    window.addEventListener('message',event=>{
-      if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.channel!=='akito-v4')return;
-      const d=event.data;
-      if(d.type==='ready'){ready=true;expanded=false;resize()}
-      else if(d.type==='resize'&&typeof d.expanded==='boolean'){expanded=d.expanded;resize()}
-      else if(d.type==='navigate'&&allowed(d.destination))navigate(d.destination);
-      else if(d.type==='guide'&&allowed(d.destination))guideTo(d.destination);
-      else if(d.type==='dismiss-guide')clearGuide()
-    });
-    frame.addEventListener('load',()=>{ready=true;appearance()});
-    window.addEventListener('resize',resize,{passive:true});window.visualViewport?.addEventListener('resize',resize,{passive:true});
-    new MutationObserver(appearance).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&guide)clearGuide()});
-    resize();document.body.append(frame)
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+/* Older cached pages can load the new assistant even before their HTML refreshes. */
+(function(){
+  var s=document.currentScript;if(!s)return;
+  var root=new URL('.',s.src),p=location.pathname.indexOf(root.pathname)===0?location.pathname.slice(root.pathname.length):null;
+  var pages=['','index.html','aula-1.html','class-slides.html','vocabulary.html','review.html','practice.html','language-lab.html','dictionary/','dictionary/index.html','dictionary/phonetics.html','arcade.html','contact.html'];
+  if(pages.indexOf(p)<0)return;
+  function load(){if(document.querySelector('script[data-akito-loader]')||window.__akitoV41)return;var loader=document.createElement('script');loader.setAttribute('data-akito-loader','');loader.src=new URL('akito-loader.js?v=4.1',root).href;document.head.appendChild(loader)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
 })();
