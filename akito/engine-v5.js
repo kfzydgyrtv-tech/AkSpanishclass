@@ -164,15 +164,15 @@ var culture=[
 ];
 function create(api){
 var state={topic:null,word:null,unit:null,exercise:null,role:null,step:0,last:null,language:'en',round:0};
-var study={minutes:15,goal:'balanced',unit:null,weekly:false,active:false,done:0,plan:null,results:Object.create(null),attempt:null};
-function studyReset(){study.active=false;study.plan=null;study.done=0;study.attempt=null}
+var study={minutes:15,goal:'balanced',unit:null,weekly:false,active:false,guided:false,focus:null,done:0,plan:null,results:Object.create(null),attempt:null};
+function studyReset(){study.active=false;study.guided=false;study.plan=null;study.done=0;study.attempt=null;study.focus=null}
 function practiceLabel(){var t=state.topic;return t&&t.type==='lesson'?'lesson:'+t.key:t&&t.type==='verb'?'verb:'+t.key:t&&t.type==='word'?'word:'+t.key:typeof state.unit==='number'?'unit:'+state.unit:'verbs'}
 function recordAttempt(correct){var a=study.attempt;if(!a||a.recorded)return;a.recorded=true;var stat=study.results[a.key]||(study.results[a.key]={total:0,correct:0});stat.total++;if(correct)stat.correct++}
 
 function reset(){studyReset();state.topic=state.word=state.unit=state.exercise=state.role=state.last=null;state.step=state.round=0}
 function lang(n){return /[\u3400-\u9fff]/.test(n)?'zh':/\b(?:explica|explicame|como se|que significa|donde|quiero|conjuga|dame|cual es|corrige|ensename|por que|ejemplos)\b/.test(n)?'es':'en'}
 function say(en,es,zh){return state.language==='zh'?(zh||en):state.language==='es'?(es||en):en}
-function R(title,body,buttons,frame){var r=api.result(title,body,frame||5,buttons||[]);state.last=r;return r}
+function R(title,body,buttons,frame){buttons=buttons||[];if(study.guided&&!buttons.some(b=>b[1].indexOf('v5:study:')===0))buttons=buttons.concat([[say('Return to study step','Volver al paso','返回学习步骤'),'v5:study:step']]);var r=api.result(title,body,frame||5,buttons);state.last=r;return r}
 function followButtons(){return [[say('More examples','Más ejemplos','更多例句'),'v5:examples'],[say('Test me','Ponme a prueba','练习'),'v5:quiz'],[say('Explain simply','Explica de forma sencilla','简单解释'),'v5:simple']]}
 function showLesson(k,simple){var g=lessons[k];state.topic={type:'lesson',key:k};state.word=null;return R(k.charAt(0).toUpperCase()+k.slice(1),say(g.en,g.es,g.zh)+(simple?'':'\n\n'+(g.examples||[]).join('\n')),followButtons())}
 function showVerb(v,person){var o=verbs[v];state.topic={type:'verb',key:v};state.word=null;var intro=say('Meaning: ','Significado: ','含义：')+o.en;var title=v+' — '+say('present tense','presente','现在时');var body=person>=0?subjects[person]+' → '+o.forms[person]:subjects.map((s,i)=>s+' → '+o.forms[i]).join('\n');return R(title,intro+'\n'+body,followButtons())}
@@ -237,7 +237,7 @@ var studyUnits=[
 ];
 function weakTopic(){var keys=Object.keys(study.results).filter(k=>study.results[k].total>=2&&study.results[k].correct<study.results[k].total);keys.sort((a,b)=>(study.results[a].correct/study.results[a].total-study.results[b].correct/study.results[b].total)||(study.results[b].total-study.results[a].total));return keys[0]||null}
 function studyLabel(k){return k.indexOf(':')<0?k:k.replace(/^lesson:|^verb:|^word:/,'').replace(/^unit:/,'Unit ')}
-function focusStudy(){var w=weakTopic();if(w&&study.goal==='balanced')return w;return study.unit!==null?'lesson:'+studyUnits[study.unit][2]:'lesson:'+(api.level()==='A1'?'present tense':api.level()==='A1.5'?'ser vs estar':'comparisons')}
+function focusStudy(){if(study.focus)return study.focus;var w=weakTopic();if(w&&study.goal==='balanced'&&study.unit===null)return w;return study.unit!==null?'lesson:'+studyUnits[study.unit][2]:'lesson:'+(api.level()==='A1'?'present tense':api.level()==='A1.5'?'ser vs estar':'comparisons')}
 function makeStudyPlan(){
  var total=study.minutes,goal=study.goal,u=study.unit,level=api.level(),weak=weakTopic(),focus=focusStudy(),target=studyLabel(focus),unitText=u!==null?'Unit '+u+' · '+studyUnits[u][0]:'your current class unit',vocab=u!==null?studyUnits[u][1]:'words from your current class vocabulary sheet';
  var t=(en,es,zh)=>say(en,es,zh);
@@ -255,7 +255,7 @@ function makeStudyPlan(){
  return {level:level,goal:goal,unit:u,total:total,steps:main.map((x,i)=>({text:x.text,action:x.action,minutes:mins[i]})),weak:weak};
 }
 function planButtons(){return [[say('Start guided plan','Empezar plan','开始计划'),'v5:study:start'],[say('Change time','Cambiar tiempo','调整时间'),'v5:study:time'],[say('Change focus','Cambiar objetivo','调整目标'),'v5:study:goals'],[say('Choose unit','Elegir unidad','选择单元'),'v5:study:units'],[say('7-day revision','Repaso de 7 días','七天复习'),'v5:study:week'],[say('My practice progress','Mi progreso','练习进度'),'v5:study:progress']]}
-function showStudy(){study.active=true;study.plan=makeStudyPlan();study.done=0;var p=study.plan;
+function showStudy(){study.active=true;study.guided=false;study.plan=makeStudyPlan();study.done=0;var p=study.plan;
  var detail=p.steps.map((s,i)=>(i+1)+'. '+s.minutes+' min — '+s.text).join('\n\n');
  var note=p.weak?say('\n\nSuggested review from this session: ','\n\nRepaso sugerido en esta sesión: ','\n\n根据本次练习建议复习：')+studyLabel(p.weak)+say('. Based on a small number of first attempts, not a grade.','. Basado en pocos intentos, no es una nota.','。仅依据少量首次作答，不是成绩。'):'';
  return R(say('Your study plan','Tu plan de estudio','你的学习计划')+' · '+p.total+' min · '+p.level,studyName(p.goal)+(p.unit!==null?' · Unit '+p.unit:'')+'\n\n'+detail+note+'\n\n'+say('Tomorrow: recall the missed items again before opening notes.','Mañana: vuelve a recordar los errores sin mirar los apuntes.','明天先不看笔记，回忆今天的错题。'),planButtons());
@@ -263,7 +263,7 @@ function showStudy(){study.active=true;study.plan=makeStudyPlan();study.done=0;v
 function studyMenu(){study.active=true;return R(say('Study coach','Orientador de estudio','学习助手'),say('Choose a focus, available time or unit. I can make a short routine, a seven-day revision plan, or suggest what to revisit from this chat’s practice.','Elige un objetivo, el tiempo o la unidad. Puedo preparar una rutina breve, un repaso semanal o sugerencias según la práctica de este chat.','选择目标、时间或单元。我可以制定短时计划、七天复习，或根据本次聊天练习提出建议。'),[[say('Quick 15-minute plan','Plan rápido de 15 min','15 分钟计划'),'v5:study:plan'],[say('Choose focus','Elegir objetivo','选择目标'),'v5:study:goals'],[say('Choose time','Elegir tiempo','选择时间'),'v5:study:time'],[say('Choose unit','Elegir unidad','选择单元'),'v5:study:units'],[say('7-day revision','Repaso de 7 días','七天复习'),'v5:study:week'],[say('My practice progress','Mi progreso','练习进度'),'v5:study:progress']])}
 function studyWeek(){study.active=true;var total=study.minutes;var f=studyLabel(focusStudy());var lines=say('Day 1: recall vocabulary, then check the unit sheet.\nDay 2: review '+f+'; write three examples.\nDay 3: listen and repeat from an available unit audio.\nDay 4: revisit Day 1 words without notes; write short sentences.\nDay 5: practise a dialogue or read aloud.\nDay 6: attempt review exercises without notes; record errors.\nDay 7: retest the mistakes from Days 2 and 6; plan next week.','Día 1: vocabulario sin apuntes.\nDía 2: repasa '+f+' y escribe ejemplos.\nDía 3: escucha y repite audio de la unidad.\nDía 4: recupera palabras del día 1 y escribe frases.\nDía 5: practica un diálogo o lee en voz alta.\nDía 6: ejercicios sin apuntes; anota errores.\nDía 7: repite los errores y planifica la semana siguiente.','第1天：闭卷回忆词汇。\n第2天：复习 '+f+'，写例句。\n第3天：听单元音频并跟读。\n第4天：复习第1天的词并造句。\n第5天：对话或朗读。\n第6天：闭卷练习，记录错题。\n第7天：重做错题，安排下周。');
 return R(say('7-day revision plan','Plan de repaso de 7 días','七天复习计划'),total+' min / '+say('day','día','天')+' · '+api.level()+(study.unit!==null?' · Unit '+study.unit:'')+'\n\n'+lines+'\n\n'+say('Use the daily plan to divide each session into timed steps.','Usa el plan diario para repartir el tiempo.','用每日计划划分每次练习时间。'),[[say('Daily plan','Plan diario','每日计划'),'v5:study:plan'],[say('Change time','Cambiar tiempo','调整时间'),'v5:study:time'],['Review materials','open:resources']])}
-function studyProgress(){study.active=true;var keys=Object.keys(study.results);if(!keys.length)return R(say('Practice progress','Progreso','练习进度'),say('No answered practice questions in this chat yet. Try a few exercises first so I can suggest a focus.','Aún no has respondido ejercicios en este chat. Practica primero.','本次聊天还没有作答记录。先做几道练习。'),[['Start practice','v5:study:focusquiz'],['Study menu','v5:study:menu']]);var total=keys.reduce((n,k)=>n+study.results[k].total,0),correct=keys.reduce((n,k)=>n+study.results[k].correct,0);return R(say('Practice progress','Progreso de práctica','练习进度'),say('First attempts correct: ','Primeros intentos correctos: ','首次作答正确：')+correct+' / '+total+'\n'+keys.map(k=>studyLabel(k)+': '+study.results[k].correct+'/'+study.results[k].total).join('\n')+'\n\n'+say('These are local practice counts from this chat, not school grades or a proficiency assessment.','Son recuentos de este chat, no notas ni una evaluación de nivel.','仅统计本次聊天练习，不是学校成绩或水平评估。'),[['Targeted plan','v5:study:plan'],['Continue practice','v5:study:focusquiz']])}
+function studyProgress(){study.active=true;var keys=Object.keys(study.results);if(!keys.length)return R(say('Practice progress','Progreso','练习进度'),say('No answered practice questions in this chat yet. Try a few exercises first so I can suggest a focus.','Aún no has respondido ejercicios en este chat. Practica primero.','本次聊天还没有作答记录。先做几道练习。'),[['Start practice','v5:study:focusquiz'],['Study menu','v5:study:menu']]);var total=keys.reduce((n,k)=>n+study.results[k].total,0),correct=keys.reduce((n,k)=>n+study.results[k].correct,0);return R(say('Practice progress','Progreso de práctica','练习进度'),say('First attempts correct: ','Primeros intentos correctos: ','首次作答正确：')+correct+' / '+total+'\n'+keys.map(k=>studyLabel(k)+': '+study.results[k].correct+'/'+study.results[k].total).join('\n')+'\n\n'+say('These are local practice counts from this chat, not school grades or a proficiency assessment.','Son recuentos de este chat, no notas ni una evaluación de nivel.','仅统计本次聊天练习，不是学校成绩或水平评估。'),[['Targeted plan','v5:study:plan'],['Continue practice','v5:study:focusquiz'],['Clear local practice counts','v5:study:clear']])}
 function setStudyFocus(asQuiz){state.exercise=null;state.role=null;state.unit=null;var key=focusStudy(),parts=key.split(':'),kind=parts.shift(),topic=parts.join(':');
 if(kind==='verb'&&own(verbs,topic)){state.topic={type:'verb',key:topic};return asQuiz?quiz():showVerb(topic,-1)}
 if(kind==='lesson'&&own(lessons,topic)){state.topic={type:'lesson',key:topic};return asQuiz?quiz():showLesson(topic,false)}
@@ -272,7 +272,7 @@ if(kind==='word'){var found=lookup(topic,'es')[0];if(found){state.word=found;sta
 state.topic={type:'lesson',key:'present tense'};return asQuiz?quiz():showLesson('present tense',false)}
 function studyAction(k){
  if(api.locked())return null;
- if(k==='menu')return studyMenu();
+ if(k==='clear'){study.results=Object.create(null);study.attempt=null;return studyProgress()}if(k==='menu')return studyMenu();
  if(k==='plan')return showStudy();
  if(k==='week')return studyWeek();
  if(k==='progress')return studyProgress();
@@ -280,19 +280,19 @@ function studyAction(k){
  if(k==='goals')return R(say('What do you want to improve?','¿Qué quieres mejorar?','想提高什么？'),say('Choose one main focus.','Elige un objetivo principal.','选择一个主要目标。'),Object.keys(studyGoals).map(g=>[studyName(g),'v5:study:goal:'+g]));
  if(k==='units')return R(say('Choose a class unit','Elige una unidad','选择单元'),say('Select the unit your teacher assigned.','Elige la unidad asignada.','请选择老师指定的单元。'),studyUnits.map((x,i)=>['Unit '+i+' · '+x[0],'v5:study:unit:'+i]).concat([['Current class unit','v5:study:unit:all']]));
  if(k.indexOf('minutes:')===0){var m=Number(k.slice(8));if(Number.isInteger(m)&&m>=5&&m<=120){study.minutes=m;return showStudy()}}
- if(k.indexOf('goal:')===0&&own(studyGoals,k.slice(5))){study.goal=k.slice(5);return showStudy()}
- if(k.indexOf('unit:')===0){var raw=k.slice(5),u=Number(raw);if(raw==='all'||(Number.isInteger(u)&&u>=0&&u<=9)){study.unit=raw==='all'?null:u;return showStudy()}}
- if(k==='start'){if(!study.plan)study.plan=makeStudyPlan();study.done=0;return studyAction('step')}
- if(k==='step'){if(!study.plan)return showStudy();var s=study.plan.steps[study.done];if(!s)return R(say('Session complete','Sesión terminada','学习完成'),say('You marked all steps complete. Revisit difficult items tomorrow.','Has marcado todos los pasos como completos. Repasa lo difícil mañana.','你已标记所有步骤完成，明天复习难点。'),[['Practice progress','v5:study:progress'],['New plan','v5:study:plan']]);return R(say('Step','Paso','步骤')+' '+(study.done+1)+' / '+study.plan.steps.length+' · '+s.minutes+' min',s.text+'\n\n'+say('Use your own timer, then mark this step complete.','Usa tu propio temporizador y marca el paso al terminar.','使用自己的计时器，完成后标记。'),[[say('Open activity','Abrir actividad','打开活动'),s.action],[say('Mark complete','Marcar completo','标记完成'),'v5:study:done'],['Back to plan','v5:study:plan']])}
- if(k==='done'){if(study.plan&&study.done<study.plan.steps.length)study.done++;return studyAction('step')}
+ if(k.indexOf('goal:')===0&&own(studyGoals,k.slice(5))){study.goal=k.slice(5);study.focus=null;return showStudy()}
+ if(k.indexOf('unit:')===0){var raw=k.slice(5),u=Number(raw);if(raw==='all'||(Number.isInteger(u)&&u>=0&&u<=9)){study.unit=raw==='all'?null:u;study.focus=null;return showStudy()}}
+ if(k==='start'){if(!study.plan)study.plan=makeStudyPlan();study.done=0;study.guided=true;return studyAction('step')}
+ if(k==='step'){state.exercise=null;state.role=null;if(!study.plan)return showStudy();var s=study.plan.steps[study.done];if(!s){study.guided=false;return R(say('Session complete','Sesión terminada','学习完成'),say('You marked all steps complete. Revisit difficult items tomorrow.','Has marcado todos los pasos como completos. Repasa lo difícil mañana.','你已标记所有步骤完成，明天复习难点。'),[['Practice progress','v5:study:progress'],['New plan','v5:study:plan']]);}return R(say('Step','Paso','步骤')+' '+(study.done+1)+' / '+study.plan.steps.length+' · '+s.minutes+' min',s.text+'\n\n'+say('Use your own timer, then mark this step complete.','Usa tu propio temporizador y marca el paso al terminar.','使用自己的计时器，完成后标记。'),[[say('Open activity','Abrir actividad','打开活动'),s.action],[say('Mark complete','Marcar completo','标记完成'),'v5:study:done'],['Back to plan','v5:study:plan']])}
+ if(k==='done'){if(study.guided&&study.plan&&study.done<study.plan.steps.length)study.done++;return studyAction('step')}
  if(k==='focus'||k==='focusquiz')return setStudyFocus(k==='focusquiz');
- if(k==='unitquiz'){state.exercise=null;state.role=null;var u=study.unit===null?1:study.unit;state.topic={type:'unit',key:u};state.unit=u;return quiz(u)}
+ if(k==='unitquiz'){state.exercise=null;state.role=null;if(study.unit===null){var list=curated.filter(w=>w.es&&w.en&&w.en.length&&(!w.level||w.level==='A1'||api.level()!=='A1'));var w=list[state.round%list.length];if(w){state.unit=null;state.word={es:w.es,en:w.en.join('; ')};state.topic={type:'word',key:w.es};return quiz()}}var u=study.unit===null?1:study.unit;state.topic={type:'unit',key:u};state.unit=u;return quiz(u)}
  if(k==='role'){state.exercise=null;return startRole(study.unit!==null?studyUnits[study.unit][3]:'intro')}
  if(k==='writing'){return R(say('Writing practice','Práctica escrita','写作练习'),say('Write a sentence of your own, then type “Correct:” followed by the sentence. My local rules can flag some errors but cannot verify every sentence.','Escribe una frase y escribe “Corrige:” antes de ella. Mis reglas no detectan todos los errores.','自己写一句，在句子前加“Correct:”。本地规则无法检查所有错误。'),[['Return to step','v5:study:step']])}
  return studyMenu();
 }
 function studyIntent(n){
- var explicit=/\bstudy (?:plan|coach|schedule|suggestions?|routine|tips)\b|\brevision (?:plan|schedule|tips)\b|\breview plan\b|\bhow (?:can|do) i (?:improve|study|revise|prepare)\b|\b(?:help me|need to|want to) (?:study|revise|prepare for)\b|\b(?:prepare|study|revise|review) for (?:my |the |a )?(?:exam|test|quiz|midterm|final)\b|\b(?:plan de estudio|como estudiar|como mejorar|preparar (?:el|un) examen|repaso semanal)\b|学习计划|复习计划|怎么提高|如何学习|备考计划/.test(n);
+ var explicit=/\b(?:i (?:struggle|have trouble) with|i am struggling with|i need help studying)\b|\bstudy (?:plan|coach|schedule|suggestions?|routine|tips)\b|\brevision (?:plan|schedule|tips)\b|\breview plan\b|\bhow (?:can|do) i (?:improve|study|revise|prepare)\b|\b(?:help me|need to|want to) (?:study|revise|prepare for)\b|\b(?:prepare|study|revise|review) for (?:my |the |a )?(?:exam|test|quiz|midterm|final)\b|\b(?:plan de estudio|como estudiar|como mejorar|preparar (?:el|un) examen|repaso semanal)\b|学习计划|复习计划|怎么提高|如何学习|备考计划/.test(n);
  var time=n.match(/(?:^|\s)(\d{1,3})\s*(?:min(?:ute)?s?|mins|minutos?)\b|(\d{1,3})\s*分钟/);
  var goal=Object.keys(studyGoals).find(g=>studyGoals[g].rx.test(n));
  var um=n.match(/(?:unit|unidad)\s*([0-9])\b|第?\s*([0-9])\s*单元/);
@@ -303,12 +303,15 @@ function studyIntent(n){
  if(!wantsStudy)return null;
  if(/^(?:my (?:study |practice )?progress|mi progreso|我的进度|我的错题)$/.test(n))return studyProgress();
  if(time){var m=Number(time[1]||time[2]);if(m<5||m>120)return R(say('Choose a study duration','Elige una duración','选择学习时长'),say('Choose 5–120 minutes for one session.','Elige entre 5 y 120 minutos.','每次请选择 5–120 分钟。'),[['Choose time','v5:study:time']]);study.minutes=m}
- if(goal)study.goal=goal;if(um)study.unit=Number(um[1]||um[2]);
+ if(goal){study.goal=goal;study.focus=null}if(um){study.unit=Number(um[1]||um[2]);study.focus=null}
+ var explicitTopic=Object.keys(lessons).find(k=>lessons[k].aliases.some(a=>has(n,a)));
+ if(/\bser\b/.test(n)&&/\bestar\b/.test(n))explicitTopic='ser vs estar';
+ if(explicitTopic){study.goal='grammar';study.focus='lesson:'+explicitTopic}else if(goal==='grammar'){var selected=verbIn(n,false);if(selected)study.focus='verb:'+selected}
  state.exercise=null;state.role=null;study.active=true;
  if(weekly)return studyWeek();if(explicit||time||goal||um||progress)return showStudy();return studyMenu()
 }
 function route(text){
-var n=norm(text), l=lang(n);if(l!=='en'||!state.topic||/^(?:what|where|how|explain|give|teach|correct|why)\b/.test(n))state.language=l;
+var n=norm(text), l=lang(n);if(/\b(?:plan de estudio|repaso|como estudiar|como mejorar|minutos|mi progreso)\b/.test(n))l='es';if(l!=='en'||!state.topic||/^(?:what|where|how|explain|give|teach|correct|why)\b/.test(n))state.language=l;
 if(api.locked()){var p=nav(n);if(/rules?|reglas?|规则/.test(n))return api.legacyRoute('Arcade rules');if(p&&/where|find|open|locate|donde|buscar|abrir|哪里|在哪|打开|^hw$/.test(n))return api.nav(p);return api.legacyRoute(text)}
 if(/^(cancel|stop|reset|exit|quit|main menu|salir|menu|停止|退出|取消)$/.test(n)){reset();api.auto();return api.welcome()}
 var studyResponse=studyIntent(n);if(studyResponse)return studyResponse;
