@@ -181,6 +181,11 @@ def copy_site(source, destination):
         copytree(dictionary, destination / "dictionary", dirs_exist_ok=True,
                  ignore=lambda folder, names: [n for n in names if n.endswith(".src.tar.xz")
                           or n == "build_data.py" or n == "__pycache__"])
+    # The assistant is a nested static application. Publish all of its assets.
+    akito = source / "akito"
+    if (akito / "assistant.html").is_file():
+        copytree(akito, destination / "akito", dirs_exist_ok=True,
+                 ignore=lambda _, names: [n for n in names if n.startswith(".") or n.endswith(".py") or n == "__pycache__"])
     render_resources(destination)
 
 
