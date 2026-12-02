@@ -1,23 +1,29 @@
 {
-  "weekLabel": "23–27 November 2026",
+  "weekLabel": "30 November – 4 December 2026",
   "announcements": [
     {
-      "category": "This week's topic",
-      "date": "23–27 November",
-      "title": "Países, nacionalidades y lenguas",
-      "message": "Esta semana estamos estudiando los diferentes países, las nacionalidades y los idiomas que se hablan en ellos.\n\nThis week we are learning about countries, nationalities, and the languages spoken around the world.",
-      "href": "vocabulary.html",
-      "linkText": "Open vocabulary resources"
+      "category": "First class · Classwork",
+      "title": "Celebrity Interviews & Arcade Challenge",
+      "message": "Arcade Challenge: Unlock Free Play mode in the Spanish Arcade and aim to achieve the highest score possible.\n\nInterview Preparation: Prepare an interview questionnaire in Spanish. Imagine you have the opportunity to interview another celebrity. What questions would you ask them?",
+      "href": "arcade.html",
+      "linkText": "Open the Spanish Arcade"
     },
     {
-      "category": "1st class · Homework",
-      "title": "Research your assigned country and a celebrity",
-      "message": "You will be assigned a country. Research its name, nationality, and the languages spoken there. Choose a celebrity from that country and collect information to introduce them.\n\nWrite your notes about the celebrity IN SPANISH in your notebook."
+      "category": "First class · Homework",
+      "title": "Record your celebrity interview",
+      "message": "Create an audio or video recording of your simulated celebrity interview in Spanish."
     },
     {
-      "category": "2nd class · Classwork",
-      "title": "Design your country and celebrity poster",
-      "message": "Use the information you researched to create your poster. Include the country, nationality, languages, and information about your chosen celebrity.\n\nYou will use this poster in class NEXT WEEK."
+      "category": "Second class · Classwork",
+      "title": "Poster Submission & Question Formation",
+      "message": "Poster Submission: Submit your completed celebrity research poster.\n\nQuestion Formation: Learn how to break down questions in Spanish, understand their structure, identify question words and construct grammatically correct questions."
+    },
+    {
+      "category": "Second class · Homework",
+      "title": "Enter next week's Arcade Competition",
+      "message": "Submit your arcade high scores to enter next week's Arcade Competition. Make sure to follow the competition rules displayed on the website.\n\n¡Buena suerte a todos!",
+      "href": "arcade.html#arcade-rules-widget",
+      "linkText": "View the Arcade and competition rules"
     }
   ],
   "pinnedLinks": [
@@ -32,6 +38,10 @@
     {
       "label": "Review materials",
       "href": "review.html"
+    },
+    {
+      "label": "Spanish Arcade",
+      "href": "arcade.html"
     }
   ]
 }
