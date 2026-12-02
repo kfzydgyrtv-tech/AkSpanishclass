@@ -184,3 +184,10 @@ vocab_html = (ROOT / "vocabulary.html").read_text(encoding="utf-8")
 assert vocab_html.count('class="unit-cover"') == 10, "Missing vocabulary unit artwork"
 assert "prefers-reduced-motion" in (ROOT / "style.css").read_text(encoding="utf-8")
 print("PASS: all 15 pages, consistent navigation, local links, anchors, brand and unit covers.")
+
+# Akito is a nested application; assert the actual published assets exist.
+for name in ("akito/assistant.html", "akito/engine-v5.js", "akito/knowledge-v5.js", "akito/visual-v58.js", "akito-loader.js"):
+    assert (ROOT / name).is_file(), f"Missing deployed Akito asset: {name}"
+assert "v5:study:menu" in (ROOT / "akito/assistant.html").read_text(encoding="utf-8")
+assert "function studyAction" in (ROOT / "akito/engine-v5.js").read_text(encoding="utf-8")
+print("PASS: Akito nested assets and Study Coach entry point.")
