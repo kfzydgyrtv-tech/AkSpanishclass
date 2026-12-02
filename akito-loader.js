@@ -11,7 +11,7 @@
   var current=pages[relative];
   var destinations={home:['index.html','Home'],bulletin:['index.html#weekly-board','Weekly Bulletin'],vocabulary:['vocabulary.html','Vocabulary Sheets'],lab:['language-lab.html','Language Lab'],audio:['aula-1.html','Aula 1 audio and unit index'],book:['aula-1.html','Aula 1'],slides:['class-slides.html','Class Slides'],resources:['review.html','Review Materials'],practicepage:['practice.html','Extra Practice'],dictionary:['dictionary/index.html','Dictionary'],arcade:['arcade.html','Arcade'],contact:['contact.html','Contact Me']};
   var allowed=function(k){return typeof k==='string'&&own(destinations,k)};
-  var assistantURL=new URL('akito/assistant.html?v=5.8.0#page='+encodeURIComponent(current),root).href;
+  var assistantURL=new URL('akito/assistant.html?v=5.9.0#page='+encodeURIComponent(current),root).href;
   function init(){
     if(document.getElementById('akito-frame'))return;
     var fallback=document.getElementById('akito-fallback');
