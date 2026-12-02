@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if(document.getElementById('akito-frame'))return;
     const frame=document.createElement('iframe');
     frame.id='akito-frame';frame.title='Akito — Spanish class assistant';frame.setAttribute('translate','no');frame.className='notranslate';frame.referrerPolicy='no-referrer';
-    frame.src=new URL('akito/assistant.html?page='+encodeURIComponent(pages[relative]),root).href;
+    frame.src=new URL('akito/assistant.html#page='+encodeURIComponent(pages[relative]),root).href;
     frame.style.cssText='position:fixed;right:0;bottom:52px;border:0;background:transparent;z-index:1200;display:block;max-width:100vw;max-height:100dvh;overflow:hidden;color-scheme:normal;';
     let expanded=false,ready=false,guide=null,highlight=null,oldOutline='',oldOffset='',guideTimer=0,highlightTimer=0;
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
