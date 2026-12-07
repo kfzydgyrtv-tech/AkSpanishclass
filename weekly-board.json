@@ -1,29 +1,25 @@
 {
-  "weekLabel": "30 November – 4 December 2026",
+  "weekLabel": "7–11 December 2026",
   "announcements": [
     {
       "category": "First class · Classwork",
-      "title": "Celebrity Interviews & Arcade Challenge",
-      "message": "Arcade Challenge: Unlock Free Play mode in the Spanish Arcade and aim to achieve the highest score possible.\n\nInterview Preparation: Prepare an interview questionnaire in Spanish. Imagine you have the opportunity to interview another celebrity. What questions would you ask them?",
-      "href": "arcade.html",
-      "linkText": "Open the Spanish Arcade"
+      "title": "Verb Review: ser, estar, llamarse and gustar",
+      "message": "We will review the verbs ser, estar, llamarse and gustar, focusing on their conjugations, correct usage and sentence formation."
     },
     {
       "category": "First class · Homework",
-      "title": "Record your celebrity interview",
-      "message": "Create an audio or video recording of your simulated celebrity interview in Spanish."
+      "title": "Verb Review Worksheet",
+      "message": "Complete the assigned verb review worksheet to reinforce your understanding of the four verbs."
     },
     {
       "category": "Second class · Classwork",
-      "title": "Poster Submission & Question Formation",
-      "message": "Poster Submission: Submit your completed celebrity research poster.\n\nQuestion Formation: Learn how to break down questions in Spanish, understand their structure, identify question words and construct grammatically correct questions."
+      "title": "Vocabulary Practice",
+      "message": "We will expand and reinforce our Spanish vocabulary through classroom exercises and practical activities. The vocabulary list will be provided later."
     },
     {
       "category": "Second class · Homework",
-      "title": "Enter next week's Arcade Competition",
-      "message": "Submit your arcade high scores to enter next week's Arcade Competition. Make sure to follow the competition rules displayed on the website.\n\n¡Buena suerte a todos!",
-      "href": "arcade.html#arcade-rules-widget",
-      "linkText": "View the Arcade and competition rules"
+      "title": "Vocabulary Homework",
+      "message": "Complete the assigned vocabulary exercises and revise the vocabulary covered in class."
     }
   ],
   "pinnedLinks": [
