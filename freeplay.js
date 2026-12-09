@@ -1,5 +1,5 @@
 "use strict";
-/* Mixed-topic arcade challenge, A1 → A1+ → A2. Original questions, no backend. */
+/* Mixed-topic arcade challenge A1–C2. Classroom revision followed by extension. */
 (function(){
   const $=id=>document.getElementById(id);
   const items=[
@@ -62,8 +62,20 @@
   // A2–C2 legacy extension is retained to preserve the original endless progression.
   const legacy=items.concat(ArcadeQuestionBank.all,ArcadeAdvancedBank.all);
   const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(36)};
+  const legacyTopic=q=>{
+    const p=(q.prompt+" "+q.explanation).toLowerCase();
+    if(/subjuntiv|subjunctiv/.test(p))return "extension-subjunctive";
+    if(/imperativ|command/.test(p))return "extension-imperative";
+    if(/past|pretérito|imperfect|perfecto|participle/.test(p))return "extension-past";
+    if(/reading|lee el texto|context|texto|passage/.test(p))return "extension-context";
+    if(/conditional|condicional|hypothetical/.test(p))return "extension-conditional";
+    if(/connector|conector|discourse|registro|register/.test(p))return "extension-discourse";
+    if(/conjug|tense|verb|verbo|present/.test(p))return "extension-verbs";
+    if(/agreement|adjective|article|género|plural/.test(p))return "extension-agreement";
+    return "extension-language";
+  };
   const unique=new Map();
-  for(const q of ArcadeCurriculumBank.all.filter(eligible).concat(legacy.filter(q=>q.level>=2).map(q=>({...q,id:"legacy-"+hash(q.level+"|"+q.prompt),unit:null,topic:"extension"})))){
+  for(const q of ArcadeCurriculumBank.all.filter(eligible).concat(legacy.filter(q=>q.level>=2).map(q=>({...q,id:"legacy-"+hash(q.level+"|"+q.prompt),unit:null,topic:legacyTopic(q)})))){
     const key=q.level+"|"+q.prompt.normalize("NFC").toLowerCase().replace(/\s+/g," ").trim();
     if(!unique.has(key))unique.set(key,q);
   }
