@@ -1,22 +1,6 @@
 {
-  "schema": 1,
-  "notes": "Teacher-approved class high scores",
-  "scores": [
-    {
-      "initials": "SHA",
-      "score": 10112
-    },
-    {
-      "initials": "SRQ",
-      "score": 3005
-    },
-    {
-      "initials": "WIL",
-      "score": 5164
-    },
-    {
-      "initials": "TRT",
-      "score": 400
-    }
-  ]
+  "schema": 2,
+  "season": "2026-12-09",
+  "notes": "Teacher-approved current-season class scores",
+  "scores": []
 }
