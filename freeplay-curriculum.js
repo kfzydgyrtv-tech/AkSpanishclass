@@ -4,10 +4,10 @@ const ArcadeCurriculumBank=(()=>{
  const all=[];
  function add(unit,topic,level,key,prompt,answer,options=null,explanation="Check the form and meaning in context."){
    if(options && (new Set(options).size!==options.length || !options.includes(answer)))throw Error("Invalid choices "+key);
-   all.push(Object.freeze({id:"curr-"+unit+"-"+topic+"-"+key,unit,topic,level,type:options?"choice":"type",prompt,answer,options,explanation}));
+   all.push(Object.freeze({id:"curr-"+unit+"-"+topic+"-"+key,unit,topic,sourceUnit:topic==="gustar-review"?5:(topic==="estar"||topic==="ser-estar")?3:unit,review:topic==="gustar-review"||topic==="estar"||topic==="ser-estar",level,type:options?"choice":"type",prompt,answer,options,explanation}));
  }
  function choice(u,t,l,k,p,a,wrong,e){add(u,t,l,k,p,a,[a,...wrong],e)}
- const greetings=[["morning","Buenos días","Buenas tardes","Buenas noches","Hasta luego"],["afternoon","Buenas tardes","Buenos días","Buenas noches","Hasta mañana"],["night","Buenas noches","Buenos días","Buenas tardes","Mucho gusto"],["see you tomorrow","Hasta mañana","Buenos días","Buenas tardes","Mucho gusto"],["nice to meet you","Mucho gusto","Hasta mañana","Buenas noches","Adiós"]];
+ const greetings=[["good morning","Buenos días","Buenas tardes","Buenas noches","Hasta luego"],["good afternoon","Buenas tardes","Buenos días","Buenas noches","Hasta mañana"],["good evening / good night","Buenas noches","Buenos días","Buenas tardes","Mucho gusto"],["see you tomorrow","Hasta mañana","Buenos días","Buenas tardes","Mucho gusto"],["nice to meet you","Mucho gusto","Hasta mañana","Buenas noches","Adiós"]];
  greetings.forEach(([en,a,...d],i)=>choice(0,"greetings",1,i,"Choose the Spanish expression: "+en,a,d,"Match the expression to the situation."));
  const numbers=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve","treinta"];
  numbers.forEach((a,i)=>add(0,"numbers",1,i,"Write this number in Spanish: "+i,a,null,"Use the Spanish cardinal number, including any accent."));
