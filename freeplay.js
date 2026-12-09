@@ -1,5 +1,5 @@
 "use strict";
-/* Mixed-topic arcade challenge, A1 → A1+ → A2. Original questions, no backend. */
+/* Mixed-topic arcade challenge A1–C2. Classroom revision followed by extension. */
 (function(){
   const $=id=>document.getElementById(id);
   const items=[
@@ -57,7 +57,31 @@
   ].map(([level,type,prompt,answer,options,explanation])=>({level,type,prompt,answer,options,explanation}));
 
 
-  const questions=items.concat(ArcadeQuestionBank.all,ArcadeAdvancedBank.all);
+  const eligible=q=>ArcadeSeason.enabledUnits.includes(q.unit)&&(!ArcadeSeason.enabledTopics||ArcadeSeason.enabledTopics.includes(q.topic));
+  // Legacy A1 items remain available in source; classroom bank is used for the opening stage.
+  // A2–C2 legacy extension is retained to preserve the original endless progression.
+  const legacy=items.concat(ArcadeQuestionBank.all,ArcadeAdvancedBank.all);
+  const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(36)};
+  const legacyTopic=q=>{
+    const p=(q.prompt+" "+q.explanation).toLowerCase();
+    if(/subjuntiv|subjunctiv/.test(p))return "extension-subjunctive";
+    if(/imperativ|command/.test(p))return "extension-imperative";
+    if(/past|pretérito|imperfect|perfecto|participle/.test(p))return "extension-past";
+    if(/reading|lee el texto|context|texto|passage/.test(p))return "extension-context";
+    if(/conditional|condicional|hypothetical/.test(p))return "extension-conditional";
+    if(/connector|conector|discourse|registro|register/.test(p))return "extension-discourse";
+    if(/conjug|tense|verb|verbo|present/.test(p))return "extension-verbs";
+    if(/agreement|adjective|article|género|plural/.test(p))return "extension-agreement";
+    return "extension-language";
+  };
+  const unique=new Map();
+  for(const q of ArcadeCurriculumBank.all.filter(eligible).concat(legacy.filter(q=>q.level>=2).map(q=>({...q,id:"legacy-"+hash(q.level+"|"+q.prompt),unit:null,topic:legacyTopic(q)})))){
+    const key=q.level+"|"+q.prompt.normalize("NFC").toLowerCase().replace(/\s+/g," ").trim();
+    if(!unique.has(key))unique.set(key,q);
+  }
+  const questions=[...unique.values()];
+  const classroom=questions.filter(q=>q.level===1);
+  if(!classroom.length)throw Error("Enable at least one A1 classroom topic.");
   const MAX_MISSES=3, BASE_TIME_MS=45000, STEP=1.003, C2_STEP=5;
   const norm=s=>String(s).normalize("NFC").toLocaleLowerCase("es")
     .replace(/[¿?¡!.,]/g,"").replace(/\s+/g," ").trim();
@@ -66,6 +90,7 @@
   const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node};
   let deck={1:[],2:[],3:[],4:[],5:[],6:[]},index=0,misses=0,points=0,streak=0,answered=false,active=null,initials=["A","A","A"],selected=0;
   let initialKeyHandler=null,clock=null,deadline=0,questionTime=BASE_TIME_MS;
+  let runTopics={},lastTopic=null;
   const stage=()=>Math.min(6,1+Math.floor(index/10));
   const stepIndex=()=>Math.min(C2_STEP,Math.floor(index/10));
   const multiplier=()=>Math.pow(STEP,stepIndex());
@@ -110,7 +135,7 @@
   }
   function begin(){
     if(!ArcadeProgress.status().unlocked){setup();return;}
-    deck={1:[],2:[],3:[],4:[],5:[],6:[]};
+    deck={1:[],2:[],3:[],4:[],5:[],6:[]};runTopics={};lastTopic=null;
     index=0;misses=0;points=0;streak=0;answered=false;active=null;
     stopClock();stopInitialKeys();panel("freeplay-board");question();
   }
@@ -120,7 +145,21 @@
       if(!pool.length)throw Error("No questions available for stage "+level);
       deck[level]=mix(pool);
     }
-    return deck[level].pop();
+    const history=ArcadeProgress.history(),recent=new Set(history.slice(-ArcadeSeason.cooldown));
+    const lastSeen=new Map(),count=new Map();
+    history.forEach((id,i)=>{lastSeen.set(id,i);count.set(id,(count.get(id)||0)+1)});
+    let candidates=deck[level].filter(q=>!recent.has(q.id));
+    if(!candidates.length)candidates=deck[level];
+    const varied=candidates.filter(q=>q.topic!==lastTopic);
+    if(varied.length)candidates=varied;
+    // Prefer unseen items, then rarely used items, then underrepresented topics.
+    const priority=q=>[count.get(q.id)||0,runTopics[q.topic]||0,lastSeen.get(q.id)??-1];
+    const compare=(a,b)=>{const x=priority(a),y=priority(b);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]};
+    const picked=mix(candidates).sort(compare)[0];
+    deck[level].splice(deck[level].indexOf(picked),1);
+    lastTopic=picked.topic;runTopics[picked.topic]=(runTopics[picked.topic]||0)+1;
+    ArcadeProgress.seen(picked.id);
+    return picked;
   }
   function addAccentToolbar(input,container){
     const toolbar=el("div",undefined,"accent-toolbar");
@@ -243,10 +282,11 @@
     const ok=ArcadeProgress.addScore(initials.join(""),points);
     stopInitialKeys();$("freeplay-initials-entry").hidden=true;
     $("freeplay-saved-message").textContent=ok?
-      "SCORE SAVED ON THIS DEVICE! "+initials.join("")+" — "+fmt(points):
-      "This score no longer qualifies for the device top ten.";
-    const slip=$("freeplay-score-slip");if(slip){
-      slip.value="AK'S SPANISH ARCADE | "+initials.join("")+" | SCORE "+points+
+      "SEASONAL RUN RECORDED! "+initials.join("")+" — "+fmt(points):
+      "Score could not be saved. Check Free Play access.";
+    const slip=$("freeplay-score-slip");if(slip&&ok){
+      slip.value="AK'S SPANISH ARCADE | SEASON "+ArcadeSeason.id+" | BANK "+ArcadeSeason.bankVersion+
+        " | "+initials.join("")+" | SCORE "+points+
         " | SURVIVED "+index+" ROUNDS | STRICT ACCENTS | "+new Date().toISOString().slice(0,10);
       $("score-slip-panel").hidden=false;
     }
@@ -261,7 +301,7 @@
     $("score-slip-panel").hidden=true;
     if(ArcadeProgress.qualifies(points))showInitials();
     else $("freeplay-saved-message").textContent="You survived "+index+
-      " rounds. No top-ten device record this time. Try another run!";
+      " rounds. No positive score to submit this time. Try another run!";
   }
   $("freeplay-start").addEventListener("click",begin);
   $("freeplay-next").addEventListener("click",next);

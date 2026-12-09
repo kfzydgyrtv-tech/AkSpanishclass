@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#f8f3e9"><title>Free Play | Ak's Arcade</title>
 <script src="theme.js?v=3"></script><link rel="stylesheet" href="style.css?v=5">
 <link rel="stylesheet" href="arcade.css?v=2"><link rel="stylesheet" href="freeplay.css?v=2">
-<script src="arcade-progress.js?v=2" defer></script><script src="arcade-leaderboard.js?v=2" defer></script><script src="freeplay-bank.js?v=1" defer></script><script src="freeplay-advanced.js?v=1" defer></script><script src="freeplay.js?v=3" defer></script>
+<script src="arcade-season.js?v=20261209" defer></script><script src="arcade-progress.js?v=20261209" defer></script><script src="arcade-leaderboard.js?v=20261209" defer></script><script src="freeplay-bank.js?v=1" defer></script><script src="freeplay-advanced.js?v=1" defer></script><script src="freeplay-curriculum.js?v=2.0.0" defer></script><script src="freeplay.js?v=20261209" defer></script>
 <link rel="icon" href="brand.svg" type="image/svg+xml">
 </head>
 <body><a class="skip" href="#content">Skip to content</a>
@@ -16,7 +16,7 @@
 <div class="freeplay-shell">
  <div class="freeplay-topline"><span>AK'S ARCADE / BONUS ROUND</span><span>★ FREE PLAY ★</span></div>
  <h1 class="freeplay-title">FREE <span>PLAY</span></h1>
- <p class="freeplay-intro">Three lives. Accent marks required. A1–C2.</p>
+ <p class="freeplay-intro">Three lives. Accent marks required. A1 classroom revision, then A2–C2 extension.</p>
  <section id="freeplay-locked" class="freeplay-panel" hidden aria-live="polite">
   <h2>MODE LOCKED</h2><p id="freeplay-lock-copy">Complete 30 different answers across three games to unlock Free Play.</p>
   <div class="freeplay-meter"><span id="freeplay-meter-fill"></span></div>
@@ -44,10 +44,10 @@
   <h2 id="freeplay-result">YOUR SCORE</h2>
   <p id="freeplay-final-score" class="freeplay-total">000000</p>
   <div id="freeplay-initials-entry" hidden>
-   <p class="freeplay-initials-title">NEW HIGH SCORE! ENTER INITIALS</p>
+   <p class="freeplay-initials-title">RECORD THIS SEASON'S RUN — ENTER INITIALS</p>
    <p class="freeplay-help">Choose 3 letters. Use ▲ ▼ buttons, or your keyboard: letters, ← →, ↑ ↓, Enter.</p>
    <div id="initials-slots" translate="no" class="initials-slots notranslate" role="group" aria-label="Three-letter arcade initials"></div>
-   <button id="freeplay-save-score" type="button" class="freeplay-action">SAVE HIGH SCORE</button>
+   <button id="freeplay-save-score" type="button" class="freeplay-action">SAVE RUN &amp; CREATE SCORE SLIP</button>
   </div>
   <p id="freeplay-saved-message" role="status"></p>
   <div id="score-slip-panel" class="score-slip" hidden>
@@ -59,9 +59,15 @@
  </section>
 </div>
 <section class="arcade-highscore-panel" aria-labelledby="freeplay-leaders">
- <div class="arcade-score-heading"><h2 id="freeplay-leaders">HIGH SCORES</h2><span>TOP TEN / THIS DEVICE</span></div>
+ <div class="arcade-score-heading"><h2 id="freeplay-leaders">LIFETIME HIGH SCORES</h2><span>TOP TEN / THIS DEVICE</span></div>
  <div id="arcade-highscores" translate="no" class="notranslate"></div>
  <p class="arcade-local-note">Scores saved on this device.</p>
+</section>
+<section class="arcade-highscore-panel" aria-labelledby="season-local-heading">
+ <div class="arcade-score-heading"><h2 id="season-local-heading">SEASONAL BEST</h2><span>THIS DEVICE / CURRENT COMPETITION</span></div>
+ <div id="season-highscores" translate="no" class="notranslate"></div>
+ <p class="arcade-local-note" id="arcade-season-label"></p>
+ <p class="arcade-local-note">Current competition only. Lifetime highscores are preserved above.</p>
 </section>
 <section class="arcade-highscore-panel" aria-labelledby="class-freeplay-leaders">
  <div class="arcade-score-heading"><h2 id="class-freeplay-leaders">CLASS RECORDS</h2><span>PUBLISHED ON THIS WEBSITE</span></div>
