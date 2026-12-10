@@ -12,6 +12,18 @@
 <script src="weekly-board.js?v=3" defer></script>
 <link rel="icon" href="brand.svg" type="image/svg+xml">
 <script defer data-akito-loader src="akito-loader.js?v=5.9.1"></script>
+<style id="exam-flames-style">
+@media screen {
+  .weekly-board[data-exam-flames="on"]{position:relative;isolation:isolate;border-color:#bd5628;box-shadow:0 0 12px rgba(240,104,40,.16)}
+  .weekly-board[data-exam-flames="on"] .exam-flame-canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;image-rendering:pixelated;z-index:0}
+  .weekly-board[data-exam-flames="on"] > :not(.exam-flame-canvas){position:relative;z-index:1}
+  .weekly-board .exam-flame-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .weekly-board .exam-flame-toggle{font:inherit;font-size:.75rem;font-weight:650;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+  .weekly-board .exam-flame-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .weekly-board .exam-flame-toggle[hidden]{display:none}
+}
+@media print{.exam-flame-canvas,.exam-flame-toggle{display:none!important}}
+</style>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -41,13 +53,13 @@
         </div><span class="hero-spark">✳</span><span class="hero-dot"></span>
       </div>
     </section>
-    <section class="weekly-board" id="weekly-board" aria-labelledby="weekly-board-title">
+    <section class="weekly-board" id="weekly-board" data-exam-flames="on" aria-labelledby="weekly-board-title">
       <div class="weekly-board-head">
         <div><span class="weekly-eyebrow"><span class="weekly-dot" aria-hidden="true"></span> CLASS BULLETIN</span>
           <h2 id="weekly-board-title">This Week</h2>
           <p>Announcements and reminders.</p>
         </div>
-        <span class="weekly-board-period" id="weekly-board-period">Class updates</span>
+        <div class="exam-flame-controls"><span class="weekly-board-period" id="weekly-board-period">Class updates</span><button type="button" class="exam-flame-toggle" hidden>Pause flames</button></div>
       </div>
       <div id="weekly-board-status" class="weekly-board-status" role="status" aria-live="polite"></div>
       <div class="weekly-board-grid">
@@ -138,5 +150,64 @@
 })();
 </script>
 <a id="akito-fallback" href="akito/assistant.html?v=5.9.1#page=home" class="notranslate" translate="no" aria-label="Open Akito class help" style="position:fixed;right:10px;bottom:64px;z-index:1202;padding:10px 13px;border:2px solid #77669a;border-radius:8px;background:#fff6e8;color:#302840;font:bold 14px Arial,sans-serif;text-decoration:none;box-shadow:3px 3px #302840;">Akito · Help</a>
+<script id="exam-flames-script">
+(()=>{
+  "use strict";
+  const board=document.querySelector('.weekly-board[data-exam-flames="on"]');
+  if(!board)return;
+  const canvas=document.createElement('canvas');
+  canvas.className='exam-flame-canvas';
+  canvas.setAttribute('aria-hidden','true');
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  board.prepend(canvas);
+  const toggle=board.querySelector('.exam-flame-toggle');
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=motion.matches,visible=true,phase=0,timer=null;
+  const pixel=3;
+  function draw(){
+    const w=Math.round(canvas.clientWidth/pixel),h=Math.round(canvas.clientHeight/pixel);
+    if(w<16||h<16)return;
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+    ctx.clearRect(0,0,w,h);
+    const inset=5,x0=inset,y0=inset,x1=w-inset-1,y1=h-inset-1;
+    const t=phase*.23;
+    function edge(length,point,seed){
+      for(let i=0;i<length;i++){
+        const s=i+seed;
+        const wave=Math.pow(Math.max(0,Math.sin(s*.69+t*.82+Math.sin(s*.25-t*.4)*.8)),1.45);
+        const peak=Math.pow(Math.max(0,Math.sin(s*.27-t*.7)),3);
+        const height=Math.min(inset,2+Math.floor(wave*3+peak*2));
+        for(let d=0;d<=height;d++){
+          ctx.fillStyle=d===0?'#ffd453':d===height?'#b82c20':d>=height-1?'#f64a1c':d>=height*.43?'#ff9026':'#ffd453';
+          const xy=point(i,d);ctx.fillRect(xy[0],xy[1],1,1);
+        }
+        if(height<inset&&height>=3&&Math.sin(s*2.78+t*1.9)>.91){
+          const a=point(i,height+1);ctx.fillStyle='#ff9e31';ctx.fillRect(a[0],a[1],1,1);
+        }
+      }
+    }
+    edge(x1-x0+1,(i,d)=>[x0+i,y0-d],1);
+    edge(x1-x0+1,(i,d)=>[x0+i,y1+d],32);
+    edge(y1-y0+1,(i,d)=>[x0-d,y0+i],19);
+    edge(y1-y0+1,(i,d)=>[x1+d,y0+i],42);
+  }
+  function sync(){
+    if(toggle)toggle.textContent=paused?'Play flames':'Pause flames';
+    const run=!paused&&visible&&!document.hidden;
+    if(run&&timer===null)timer=setInterval(()=>{phase++;draw();},120);
+    if(!run&&timer!==null){clearInterval(timer);timer=null;}
+  }
+  if(toggle){toggle.hidden=false;toggle.addEventListener('click',()=>{paused=!paused;sync();});}
+  const motionChanged=e=>{paused=e.matches;sync();};
+  if(motion.addEventListener)motion.addEventListener('change',motionChanged);
+  else if(motion.addListener)motion.addListener(motionChanged);
+  document.addEventListener('visibilitychange',sync);
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();}).observe(board);
+  if('ResizeObserver' in window)new ResizeObserver(draw).observe(board);
+  else window.addEventListener('resize',draw);
+  draw();sync();
+})();
+</script>
 </body>
 </html>
