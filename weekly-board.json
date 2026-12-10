@@ -2,6 +2,13 @@
   "weekLabel": "7–11 December 2026",
   "announcements": [
     {
+      "category": "Weekend · Homework",
+      "title": "Weekend revision — Units 0–2",
+      "message": "Complete all nine handwritten notebook checkpoints, then take the 100-question, 60-minute online assessment independently. Review your results, complete the targeted corrections, celebrity profile and final reflection. Save your completion report and bring your notebook to your next Spanish lesson.",
+      "href": "homework/units-0-2/index.html",
+      "linkText": "Start weekend homework"
+    },
+    {
       "category": "First class · Classwork",
       "title": "Verb Review: ser, estar, llamarse and gustar",
       "message": "We will review the verbs ser, estar, llamarse and gustar, focusing on their conjugations, correct usage and sentence formation."
@@ -23,6 +30,10 @@
     }
   ],
   "pinnedLinks": [
+    {
+      "label": "Weekend homework & assessment",
+      "href": "homework/units-0-2/index.html"
+    },
     {
       "label": "Class slides",
       "href": "class-slides.html"
