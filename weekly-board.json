@@ -2,37 +2,38 @@
   "weekLabel": "7–11 December 2026",
   "announcements": [
     {
-      "category": "Weekend · Homework",
-      "title": "Weekend revision — Units 0–2",
-      "message": "Complete all nine handwritten notebook checkpoints, then take the 100-question, 60-minute online assessment independently. Review your results, complete the targeted corrections, celebrity profile and final reflection. Save your completion report and bring your notebook to your next Spanish lesson.",
+      "category": "Homework",
+      "date": "2026-12-10",
+      "title": "HOMEWORK – Units 0–2 Revision",
+      "message": "1. Read through the revision materials carefully before beginning your homework.\n2. Go to the Homework section of our website and follow the instructions to complete all nine handwritten notebook checkpoints.\n3. Only after completing your notes should you move on to the online assessment: 100 questions in 60 minutes.\n4. Once you have completed your first assessment, take a screenshot of your score and upload it to Xiaobao.\n5. Use the personalised feedback and revision recommendations to review your mistakes.",
       "href": "homework/units-0-2/index.html",
-      "linkText": "Start weekend homework"
+      "linkText": "Open homework and assessment"
     },
     {
-      "category": "First class · Classwork",
-      "title": "Verb Review: ser, estar, llamarse and gustar",
-      "message": "We will review the verbs ser, estar, llamarse and gustar, focusing on their conjugations, correct usage and sentence formation."
-    },
-    {
-      "category": "First class · Homework",
-      "title": "Verb Review Worksheet",
-      "message": "Complete the assigned verb review worksheet to reinforce your understanding of the four verbs."
-    },
-    {
-      "category": "Second class · Classwork",
-      "title": "Vocabulary Practice",
-      "message": "We will expand and reinforce our Spanish vocabulary through classroom exercises and practical activities. The vocabulary list will be provided later."
-    },
-    {
-      "category": "Second class · Homework",
-      "title": "Vocabulary Homework",
-      "message": "Complete the assigned vocabulary exercises and revise the vocabulary covered in class."
+      "category": "Reminders",
+      "date": "2026-12-10",
+      "title": "Important reminders",
+      "message": "Make sure your Spanish notebook is complete and up to date. Do not refer to your textbook, notebook or other resources while completing the online assessment. Try your best to answer independently, and do not worry about making mistakes. The purpose is not simply to achieve a high score, but to identify the areas in which you need further practice. The website will analyse your performance and provide personalised revision recommendations to help you improve. Your effort, honesty and progress are more important than your score.",
+      "href": "homework/units-0-2/review-booklet.html",
+      "linkText": "Open review booklet"
     }
   ],
   "pinnedLinks": [
     {
-      "label": "Weekend homework & assessment",
+      "label": "Review booklet – Units 0–2",
+      "href": "homework/units-0-2/review-booklet.html"
+    },
+    {
+      "label": "Notebook instructions",
+      "href": "homework/units-0-2/notebook-instructions.html"
+    },
+    {
+      "label": "Online homework & assessment",
       "href": "homework/units-0-2/index.html"
+    },
+    {
+      "label": "Additional review materials",
+      "href": "review.html"
     },
     {
       "label": "Class slides",
@@ -41,10 +42,6 @@
     {
       "label": "Vocabulary banks",
       "href": "vocabulary.html"
-    },
-    {
-      "label": "Review materials",
-      "href": "review.html"
     },
     {
       "label": "Spanish Arcade",
