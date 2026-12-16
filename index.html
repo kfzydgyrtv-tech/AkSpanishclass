@@ -24,6 +24,34 @@
 }
 @media print{.exam-flame-canvas,.exam-flame-toggle{display:none!important}}
 </style>
+<style id="bulletin-manuscript-style">
+/* Temporary manuscript theme. Scoped to the classroom bulletin only. */
+#weekly-board[data-manuscript="on"] .weekly-notice-list {display:block}
+#weekly-board[data-manuscript="on"] .weekly-notice {
+  box-sizing:border-box; position:relative; min-width:0;
+  padding:clamp(19px,4vw,42px) clamp(14px,3vw,35px);
+  border:1px solid #c8bda4; border-radius:2px;
+  background-color:#eee4cc;
+  background-image:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,rgba(100,76,45,.025) 4px),radial-gradient(ellipse at 48% 40%,#f7efd9 0%,#eee4cc 65%,#dfd0b2 100%);
+  color:#302b23; box-shadow:2px 4px 8px #0002, inset 0 0 22px #8d755024;
+  transform:rotate(-.35deg);
+}
+#weekly-board[data-manuscript="on"] .weekly-notice h4,
+#weekly-board[data-manuscript="on"] .weekly-notice p {
+  color:#302b23; font-family:"Courier New",Courier,monospace;
+  font-size:clamp(.76rem,1.35vw,.94rem); font-weight:400;
+  line-height:1.55; letter-spacing:-.025em; margin:0;
+  white-space:pre-wrap; overflow-wrap:break-word;
+  text-shadow:.2px .15px #302b2333;
+}
+#weekly-board[data-manuscript="on"] .weekly-notice h4 {margin:0 0 .05em}
+@media(max-width:750px){
+  #weekly-board[data-manuscript="on"] .weekly-notice {transform:none}
+}
+@media print{
+  #weekly-board[data-manuscript="on"] .weekly-notice{transform:none;box-shadow:none;background:#fff;color:#222}
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -53,7 +81,7 @@
         </div><span class="hero-spark">✳</span><span class="hero-dot"></span>
       </div>
     </section>
-    <section class="weekly-board" id="weekly-board" data-exam-flames="on" aria-labelledby="weekly-board-title">
+    <section class="weekly-board" id="weekly-board" data-exam-flames="off" data-manuscript="on" aria-labelledby="weekly-board-title">
       <div class="weekly-board-head">
         <div><span class="weekly-eyebrow"><span class="weekly-dot" aria-hidden="true"></span> CLASS BULLETIN</span>
           <h2 id="weekly-board-title">This Week</h2>
