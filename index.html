@@ -300,7 +300,7 @@
       parts[0].node.append(cursor);
       stage.append(copy);stage.classList.add('is-typing');
       running=true;segment=0;index=0;button.textContent='Show full text';
-      timer=setTimeout(tick,160);
+      timer=setTimeout(tick,850);
     }
     function tick(){
       if(!running)return;
@@ -308,13 +308,14 @@
       if(document.hidden){timer=setTimeout(tick,220);return;}
       const s=source[segment];
       if(index>=s.length){
-        if(segment===source.length-1){timer=setTimeout(finish,380);return;}
+        if(segment===source.length-1){timer=setTimeout(finish,1200);return;}
         segment++;index=0;parts[segment].node.append(cursor);
-        timer=setTimeout(tick,200);return;
+        timer=setTimeout(tick,1450);return;
       }
       const char=s.charAt(index++);
       parts[segment].value.appendData(char);
-      const delay=char==='\n'? (s.charAt(index)==='\n'?350:150) : char===' '?24:16+(index*13%23);
+      const hesitation=index%37===0?700:index%19===0?340:0;
+      const delay=char==='\n'? (s.charAt(index)==='\n'?2200:1450) : char===' '?310+(index*17%150):350+(index*73%240)+hesitation;
       timer=setTimeout(tick,delay);
     }
     button.addEventListener('click',()=>{if(running){finish();}else{start();}});
