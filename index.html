@@ -52,6 +52,24 @@
   #weekly-board[data-manuscript="on"] .weekly-notice{transform:none;box-shadow:none;background:#fff;color:#222}
 }
 </style>
+<style id="bulletin-typing-style">
+#weekly-board[data-manuscript="on"] .manuscript-type-stage {position:relative;min-width:0}
+#weekly-board[data-manuscript="on"] .manuscript-type-stage.is-typing .manuscript-original {opacity:0}
+#weekly-board[data-manuscript="on"] .manuscript-typing-copy {position:absolute;inset:0;pointer-events:none;user-select:none}
+#weekly-board[data-manuscript="on"] .manuscript-cursor {display:inline-block;width:0;height:1em;border-left:1.5px solid #302b23;vertical-align:-.13em;animation:manuscript-blink .85s steps(1,end) infinite}
+@keyframes manuscript-blink {50%{opacity:0}}
+#weekly-board .manuscript-control {font:inherit;font-size:.75rem;font-weight:650;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+#weekly-board .manuscript-control:focus-visible {outline:2px solid var(--focus);outline-offset:2px}
+#weekly-board .manuscript-control[hidden] {display:none}
+@media(prefers-reduced-motion:reduce){
+  #weekly-board[data-manuscript="on"] .manuscript-type-stage.is-typing .manuscript-original {opacity:1}
+  #weekly-board .manuscript-typing-copy,#weekly-board .manuscript-control {display:none!important}
+}
+@media print {
+  #weekly-board[data-manuscript="on"] .manuscript-type-stage.is-typing .manuscript-original {opacity:1}
+  #weekly-board .manuscript-typing-copy,#weekly-board .manuscript-control {display:none!important}
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -235,6 +253,81 @@
   if('ResizeObserver' in window)new ResizeObserver(draw).observe(board);
   else window.addEventListener('resize',draw);
   draw();sync();
+})();
+</script>
+<script id="bulletin-typing-script">
+(()=>{
+  "use strict";
+  const board=document.querySelector('#weekly-board[data-manuscript="on"]');
+  if(!board)return;
+  const host=board.querySelector('#weekly-board-notices');
+  const controls=board.querySelector('.exam-flame-controls');
+  if(!host||!controls)return;
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const phrase="All work and no play makes Ak a dull boy";
+  const observer=new MutationObserver(setup);
+  observer.observe(host,{childList:true,subtree:true});
+  setup();
+  function setup(){
+    const articles=host.querySelectorAll('.weekly-notice');
+    if(articles.length!==1)return;
+    const article=articles[0], heading=article.querySelector('h4'), body=article.querySelector('p');
+    if(!heading||!body||heading.textContent!==phrase||
+       !body.textContent.split('\n').every(line=>!line.trim()||line.trim()===phrase))return;
+    observer.disconnect();
+    const source=[heading.textContent,body.textContent];
+    const stage=document.createElement('div'), original=document.createElement('div');
+    stage.className='manuscript-type-stage';
+    original.className='manuscript-original';
+    article.insertBefore(stage,heading);stage.append(original);original.append(heading,body);
+    const button=document.createElement('button');
+    button.type='button';button.className='manuscript-control';button.textContent='Replay typing';
+    button.hidden=motion.matches;controls.append(button);
+    let timer=null,copy=null,running=false,segment=0,index=0,parts=[],cursor=null,visibilityObserver=null;
+    function stopWatching(){if(visibilityObserver){visibilityObserver.disconnect();visibilityObserver=null;}}
+    function finish(){
+      clearTimeout(timer);timer=null;running=false;
+      if(copy){copy.remove();copy=null;}
+      stage.classList.remove('is-typing');
+      button.textContent='Replay typing';
+    }
+    function start(){
+      stopWatching();finish();
+      if(motion.matches)return;
+      copy=document.createElement('div');copy.className='manuscript-typing-copy';copy.setAttribute('aria-hidden','true');
+      parts=['h4','p'].map(tag=>{const node=document.createElement(tag),value=document.createTextNode('');node.append(value);copy.append(node);return {node,value};});
+      cursor=document.createElement('span');cursor.className='manuscript-cursor';
+      parts[0].node.append(cursor);
+      stage.append(copy);stage.classList.add('is-typing');
+      running=true;segment=0;index=0;button.textContent='Show full text';
+      timer=setTimeout(tick,160);
+    }
+    function tick(){
+      if(!running)return;
+      if(motion.matches){finish();return;}
+      if(document.hidden){timer=setTimeout(tick,220);return;}
+      const s=source[segment];
+      if(index>=s.length){
+        if(segment===source.length-1){timer=setTimeout(finish,380);return;}
+        segment++;index=0;parts[segment].node.append(cursor);
+        timer=setTimeout(tick,200);return;
+      }
+      const char=s.charAt(index++);
+      parts[segment].value.appendData(char);
+      const delay=char==='\n'? (s.charAt(index)==='\n'?350:150) : char===' '?24:16+(index*13%23);
+      timer=setTimeout(tick,delay);
+    }
+    button.addEventListener('click',()=>{if(running){finish();}else{start();}});
+    function onMotionChange(){button.hidden=motion.matches;if(motion.matches){stopWatching();finish();}}
+    if(motion.addEventListener)motion.addEventListener('change',onMotionChange);
+    else if(motion.addListener)motion.addListener(onMotionChange);
+    if(!motion.matches){
+      if('IntersectionObserver' in window){
+        visibilityObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))start();},{threshold:0.05});
+        visibilityObserver.observe(stage);
+      }else{start();}
+    }
+  }
 })();
 </script>
 </body>
