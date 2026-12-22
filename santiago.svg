@@ -1,0 +1,36 @@
+<svg width="540" height="320" viewBox="0 0 540 320" xmlns="http://www.w3.org/2000/svg"><defs>
+<clipPath id="arch"><path d="M78 325V223a192 192 0 0 1 384 0v102z"/></clipPath>
+<path id="star" d="M0 -13 Q1 -1 10 0 Q1 1 0 13 Q-1 1 -10 0 Q-1 -1 0 -13" fill="#ffe595"/>
+<pattern id="lit" width="8" height="9" patternUnits="userSpaceOnUse"><path fill="#ffe39d" d="M1 1h4v4H1z"/></pattern>
+<pattern id="tile" width="8" height="9" patternUnits="userSpaceOnUse"><path fill="#9a4737" d="M1 1h4v5H1z"/></pattern>
+<pattern id="glass" width="5" height="5" patternUnits="userSpaceOnUse"><path stroke="#f7dead" d="M0 1h5"/></pattern>
+<g id="leaf"><path fill="none" stroke="currentColor" stroke-width="2" d="M0 0Q8-46 52-119"/><path fill="currentColor" d="M8-25Q2-67-17-76Q-10-30 8-25M8-25Q45-33 65-61Q27-58 8-25M20-55Q18-94-4-107Q-5-71 20-55M21-58Q43-92 85-90Q65-68 21-58M37-91Q19-111 26-145Q46-120 37-91M40-95Q42-127 75-145Q70-113 40-95"/></g>
+<g id="house"><path fill="#ffe3a9" d="M0 0h45v35H0z"/><path fill="#ab3f28" d="M-4 2l7-8h39l7 8z"/><path d="M5 6h34v23H5z" fill="url(#tile)"/></g>
+</defs>
+<g><use href="#star" x="83" y="83"/><use href="#star" x="465" y="56"/><use href="#star" transform="translate(498 100) scale(.55)"/><use href="#star" transform="translate(39 169) scale(.6)"/><circle cx="145" cy="31" r="2" fill="#ffd297"/><circle cx="470" cy="149" r="2.5" fill="#ffdf9e"/></g>
+<path d="M68 320V223a202 202 0 0 1 404 0v97" fill="none" stroke="#f1b871" stroke-width="1.5"/>
+<g clip-path="url(#arch)">
+<path fill="#ffc57d" d="M0 0h540v320H0z"/>
+<circle cx="232" cy="110" r="50" fill="#fff3bc"/>
+<path fill="#ffeaba" d="M271 96q12-7 22-6q11-17 28-5q16-4 25 5l15 6zM109 127q12-7 29-7q13-16 31-4q12-2 21 5l30 6z"/>
+<path fill="#eb8655" d="M76 160l56-26 39 14 16-8 32 10 22-18 35 22 51-48 54 31 45-31 55 20v126H76z"/>
+<path fill="#a44f43" d="M69 183l49-30 10 7 43-37 25 24 21 4 24 18 39-32 13 2 43-47 35 36 18 4 9 13 13-8 16 5 29-25 32 20v99H60z"/>
+<path fill="#dc7350" d="M100 187l71-64-7 31 15 16-33-6-24 22m117-14 41-35 13 2 43-47-6 36 14 10-18-3-24 37-15-10-37 24m151-21 55-48-19 35-24 16z"/>
+<path fill="#fff2cd" d="M140 150l31-27 25 24-17-7 4 9-15-12-8 10-4-4zm126 0 14-13 13 2 43-47 35 36 18 4 9 13-16-9-12 2-21-24-5 4-8-12-8 19-7-4-18 23-6-2-8 9-8-8zm161-8 29-25 32 20-26-8 7 12-13-9-8 6-4-5z"/>
+<path fill="#784956" d="M67 164l57 14 33-12 37 16 55 1 45-19 29 8 44-24 56 12 46-14v87H64z"/>
+<path fill="#465964" d="M66 181l83 13 52-6 76 2 75-16 36 10 60-8 30-17v103H66z"/>
+<path fill="#ec9866" d="M73 245v-41h39v11h23v-30h15v32h20v-15h19v16h12v-28h17v30h35v-12h15v-10h17v25h34v-27h15v13h25v-22h17v22h18v-10h23v9h8v-17h33v55z"/>
+<path fill="#ffe4a9" d="M115 246v-25h28v-27h21v51h19v-25h11v11h38v-24h14v33h7v-21h22v24h47v-39h19v24h42v-19h26v20h13v-9h46v39z"/>
+<path fill="url(#tile)" d="M145 198h17v41h-17zM233 212h12v29h-12zM255 222h18v20h-18zM325 211h15v22h-15zM385 211h24v22h-24z"/>
+<path fill="#164652" d="M282 249l6-97 9-40 10 40 6 97z"/><path fill="#408486" d="M282 249l6-97 9-40v137z"/><path fill="url(#glass)" d="M284 239l5-87 8-38 9 38 6 87z"/>
+<path fill="#164652" d="M94 237v-18h29v20h40v-30h19v26h28v-35h20v24h34v15h33v-20h18v18h35v-53h21v37h18v16h74v37H94z"/>
+<path fill="url(#lit)" d="M166 211h15v18h-15zM213 203h16v31h-16zM352 188h17v31h-17zM298 223h16v15h-16z"/>
+<path fill="#336652" d="M63 198q36-7 75 26t84 10q16-10 47 6t78 2q39-14 51-36t75-30v145H60z"/>
+<path fill="#6d8857" d="M371 256q48-49 107-60v45L350 272M77 217q59-2 117 51H80z"/>
+<g fill="#153c38"><path d="M126 264q-19-23 0-82q16 58 0 82M106 264q-16-20 0-57q14 41 0 57M426 248q-14-27 0-70q16 46 0 70M408 255q-16-18 0-50q12 31 0 50"/></g>
+<use href="#house" x="117" y="256"/><use href="#house" x="161" y="242"/><use href="#house" x="205" y="257"/><use href="#house" x="241" y="247"/><use href="#house" x="285" y="256"/><use href="#house" x="328" y="240"/><use href="#house" x="368" y="251"/><use href="#house" x="402" y="237"/>
+<path fill="#204f3e" d="M55 243q159 62 423-18v95H55z"/><path fill="#143737" d="M46 263q105 43 238 14t186-9v58H50z"/>
+<path fill="none" stroke="#793f29" stroke-linecap="round" stroke-width="2.3" d="M181 86q10-1 15 6q4-8 15-9M150 103q6 0 10 4q3-6 9-7M351 74q6 0 9 5q4-7 10-6"/>
+<text x="270" y="303" font-family="Arial, sans-serif" font-weight="700" fill="#ffedba" letter-spacing="3.5" font-size="13" text-anchor="middle">SANTIAGO · CHILE</text>
+</g><use href="#leaf" color="#173d34" transform="translate(91 339) rotate(-36) scale(1.1)"/><use href="#leaf" color="#638259" transform="translate(81 323) rotate(4) scale(.74)"/><use href="#leaf" color="#e09b54" transform="translate(54 320) rotate(-60) scale(.6)"/><use href="#leaf" color="#173d34" transform="translate(463 335) rotate(37) scale(-1.23 1.23)"/><use href="#leaf" color="#638259" transform="translate(450 332) rotate(-7) scale(-.84 .84)"/><use href="#leaf" color="#df984c" transform="translate(486 329) rotate(60) scale(-.69 .69)"/>
+</svg>

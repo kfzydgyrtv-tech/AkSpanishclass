@@ -10,6 +10,11 @@ function render(data){
   if(data.weekLabel&&typeof data.weekLabel==="string")$("weekly-board-period").textContent=data.weekLabel.slice(0,80);
   const host=$("weekly-board-notices");host.replaceChildren();
   const list=Array.isArray(data.announcements)?data.announcements.slice(0,15):[];
+  // Only the manuscript post uses the paper treatment.
+  const board = $("weekly-board");
+  if (list.length !== 1 || list[0]?.title !== "All work and no play makes Ak a dull boy") {
+    board.dataset.manuscript = "off";
+  }
   for(const item of list){
     if(!item||typeof item.title!=="string"||!item.title.trim())continue;
     const article=element("article",undefined,"weekly-notice");

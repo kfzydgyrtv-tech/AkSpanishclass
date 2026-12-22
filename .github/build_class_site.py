@@ -129,11 +129,8 @@ def render_resources(site):
     marker = '    <section class="contents" aria-labelledby="unit-heading">'
     edit(site / "aula-1.html", marker, '<div class="actions upload-shortcuts">' +
          "".join(shortcuts) + "</div>\n" + book + "\n" + audio_room(site) + "\n" + marker)
-    edit(site / "index.html", '    </section>\n    <section class="lab-home-feature"',
-         '      <div class="resource-audio-link"><a href="aula-1.html#audio">Textbook audio by unit →</a></div>\n'
-         '    </section>\n    <section class="lab-home-feature"')
-
     for page, folder, extensions, title, anchor in (
+        ("practice.html", "practice", DOCUMENTS, "Practice worksheets", "practice-uploads"),
         ("class-slides.html", "slides", SLIDES, "Additional class slides", "class-uploads"),
         ("vocabulary.html", "vocabulary", DOCUMENTS, "Additional vocabulary sheets", "class-uploads"),
         ("review.html", "review", DOCUMENTS, "Additional review materials", "class-uploads"),
@@ -172,6 +169,9 @@ def copy_site(source, destination):
         if item.is_file() and item.suffix.lower() in allowed:
             copy2(item, destination / item.name)
     copytree(source / "files", destination / "files",
+             ignore=lambda _, names: [name for name in names if name.startswith(".")])
+    # The assignment, booklet and notebook instructions share this directory.
+    copytree(source / "homework", destination / "homework",
              ignore=lambda _, names: [name for name in names if name.startswith(".")])
     # Build the pinned bilingual FreeDict assets during publishing. The browser needs
     # no upstream service because the data is copied into GitHub Pages.

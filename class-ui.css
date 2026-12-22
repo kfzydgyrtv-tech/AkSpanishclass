@@ -1,0 +1,62 @@
+/* The same five destinations across the class site. All assets are served locally. */
+@font-face{font-family:DM;src:url(files/ui/DM400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(files/ui/DM700.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(files/ui/Fraunces700.woff) format("woff");font-weight:700;font-display:swap}
+:root{--body:DM,system-ui,sans-serif;--heading:Fraunces,Georgia,serif;--paper:#faf7ef;--surface:#fffdf8;--ink:#242921;--muted:#635e55;--line:#ded7c8;--accent:#9c3822;--wash:#f1ebe0;--honey:#fbecbc;--green:#203f36;--hero:#993d29;--ser:var(--heading);--dim:var(--muted)}
+:root[data-theme="light"] .unit-view{--paper:#f3f7f4;--surface:white;--ink:#163129;--dim:#52645c;--line:#d5e0d8;--accent:#14624f;--wash:#e2ede6;background:var(--paper);color:var(--ink)}
+:root[data-theme="dark"]{--paper:#151c19;--surface:#212925;--ink:#fff9eb;--muted:#c5ccc5;--line:#435047;--accent:#ffb699;--wash:#334039;--honey:#493d24;--green:#336352;--hero:#7f3225}
+:root[data-theme="dark"] .unit-view{--accent:#9ce5c8}
+body{font-family:var(--body)}
+.classbar,.wrap{width:min(1160px,92%);margin-inline:auto}
+.classbar,.classbar nav,.class-controls,.class-links{display:flex;align-items:center;gap:12px}
+.classbar{min-height:75px;justify-content:space-between}
+.classbar .brand{font:700 1.18rem/1.1 var(--body);letter-spacing:-.045em;gap:10px}
+.classbar .brand .brand-mark{width:39px;height:39px;font:700 1.5rem var(--ser);border-radius:10px}
+.classbar nav{gap:clamp(12px,2.5vw,36px)}
+.classbar nav a{display:flex;align-items:center;justify-content:center;min-height:48px;color:var(--dim);font-weight:700;font-size:.96rem;white-space:nowrap}
+.classbar nav svg{display:none}
+.classbar nav a[aria-current],.classbar nav a:hover,.class-links a:hover{color:var(--accent)}
+.classbar nav a[aria-current]{box-shadow:inset 0 -3px var(--accent)}
+.classbar .theme-toggle{width:42px;height:42px;border:0;border-radius:50%;background:var(--wash)}
+.ak-launch{width:46px;height:46px;position:relative;overflow:hidden;background:#f8dfa4;border-radius:50%;flex:none}
+.ak-launch:before{content:"";position:absolute;inset:-3px;background:url(files/ui/akito.png) left center/800% 100% no-repeat;image-rendering:pixelated}
+.ak-launch:hover,.classbar .theme-toggle:hover{box-shadow:0 0 0 2px var(--accent)}
+@media(prefers-reduced-motion:no-preference){.ak-launch:is(:hover,:focus-visible):before{animation:ak-welcome 2.85s steps(8,end) infinite}}
+@keyframes ak-welcome{to{background-position:114.285714% center}}
+/* Keep the edge peek on wide screens. On phones the portrait opens the full assistant. */
+body:has(.ak-launch) #akito-fallback{display:none!important}
+#akito-frame[data-collapsed="true"]{pointer-events:auto}
+@media(max-width:1399px){#akito-frame[data-collapsed="true"]{visibility:hidden!important;pointer-events:none}}
+.class-links{flex-wrap:wrap;gap:9px 22px}
+.site-footer .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 20px;font-size:.92rem}
+.class-links a{font-weight:700;min-height:36px;display:flex;align-items:center}
+.lab-page .lab-welcome{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;margin:6px 0 20px;background:#174c42;color:#fffcf4;padding:clamp(20px,3vw,36px);border-radius:17px}
+.lab-welcome p{font-size:.82rem;font-weight:bold;letter-spacing:.11em;color:#c1edcb}
+.lab-welcome h1{font:700 clamp(2rem,4.2vw,3.4rem)/1.14 var(--ser);letter-spacing:-.05em;margin:6px 0 0}
+.lab-welcome .button{font-size:.94rem;min-height:44px;color:#183a32;background:#daf2cd;border:0}
+.dict .dict-hero{padding:clamp(21px,3vw,34px);border-radius:17px}
+.dict .dict-hero h1{font:700 clamp(2rem,4.2vw,3.4rem)/1.14 var(--ser);letter-spacing:-.05em;margin:8px 0}
+.inner-page .page-intro h1{font-size:clamp(2rem,4.2vw,3.4rem)}
+.vocab-bank-unit,.unit-card,.audio-unit{scroll-margin-top:16px}
+@media(max-width:920px){
+  .classbar{min-height:66px}.classbar .brand{font-size:1.04rem;gap:7px}
+  .classbar .brand .brand-mark{width:34px;height:34px;font-size:1.3rem}
+  .classbar nav{gap:1.8vw}.classbar nav a{font-size:.89rem}.class-controls{gap:8px}
+  .ak-launch,.classbar .theme-toggle{width:39px;height:39px}
+}
+@media screen and (max-width:780px){
+  html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  body:has(.classbar){padding-bottom:calc(65px + env(safe-area-inset-bottom))}
+  .classbar{min-height:62px}
+  .classbar nav{position:fixed;inset:auto 0 0;z-index:900;min-height:64px;gap:0;padding:0 4px env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -3px 12px #24312708}
+  .classbar nav a{flex:1;gap:5px;min-height:63px;flex-direction:column;font-size:clamp(.75rem,3.3vw,.88rem);line-height:1.12}
+  .classbar nav a[aria-current]{box-shadow:inset 0 3px var(--accent)}
+  .classbar nav svg{display:block;width:21px;height:21px}
+  .classbar .lab-long{display:none}
+  .site-footer .class-links{gap:3px 15px}
+  .site-footer .wrap{padding:15px 0 20px}
+  .classbar .brand{letter-spacing:-.05em}
+  .classbar nav a:focus-visible{outline-offset:-4px}
+}
+@media(max-width:350px){.classbar{gap:4px}.classbar .brand{font-size:.97rem}.class-controls{gap:5px}.classbar .theme-toggle,.ak-launch{width:36px;height:36px}}
+@media print{.site-header,.site-footer,#akito-frame,#akito-fallback{display:none!important}}

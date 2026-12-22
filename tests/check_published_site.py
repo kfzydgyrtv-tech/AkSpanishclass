@@ -6,11 +6,11 @@ from urllib.parse import parse_qs, urlparse
 
 ROOT = Path("_class_site")
 PAGES = [
-    "index.html", "aula-1.html", "class-slides.html", "vocabulary.html",
+    "index.html", "study.html", "aula-1.html", "class-slides.html", "vocabulary.html",
     "review.html", "practice.html", "contact.html", "teacher.html",
     "games.html", "arcade.html", "freeplay.html", "language-lab.html",
 ]
-ASSETS = ["games.js", "games.css", "arcade.css", "style.css", "theme.js", "freeplay.js", "freeplay-bank.js", "freeplay-advanced.js", "freeplay.css", "arcade-progress.js", "arcade-leaderboard.js", "arcade-class-highscores.json", "arcade-rules.js", "language-lab.css", "language-lab.js", "language-lab-core.js", "language-lab-content.js", "language-lab-dictionary.json", "language-lab-license.md", "freedict-gpl-2.0.txt"]
+ASSETS = ["study.js", "santiago.svg", "classroom.css", "class-ui.css", "weekly-board.js", "weekly-board.json", "arcade-season.js", "freeplay-curriculum.js", "games.js", "games.css", "arcade.css", "style.css", "theme.js", "freeplay.js", "freeplay-bank.js", "freeplay-advanced.js", "freeplay.css", "arcade-progress.js", "arcade-leaderboard.js", "arcade-class-highscores.json", "arcade-rules.js", "language-lab.css", "language-lab.js", "language-lab-core.js", "language-lab-content.js", "language-lab-dictionary.json", "language-lab-license.md", "freedict-gpl-2.0.txt"]
 MODES = {"memory", "scramble", "search", "crossword", "match",
          "sentence", "fill", "error", "verbs"}
 
@@ -152,7 +152,9 @@ class SiteAudit(HTMLParser):
         if tag == "nav":
             self.in_main_nav = False
 
-all_pages = PAGES + ["dictionary/index.html", "dictionary/phonetics.html", "files/juego-de-memoria.html"]
+homework = ["homework/units-0-2/" + page for page in
+            ("index.html", "review-booklet.html", "notebook-instructions.html")]
+all_pages = PAGES + homework + ["verb-invaders.html", "dictionary/index.html", "dictionary/phonetics.html", "files/juego-de-memoria.html"]
 parsed = {}
 for filename in all_pages:
     audit = SiteAudit()
@@ -160,10 +162,16 @@ for filename in all_pages:
     parsed[filename] = audit
     duplicates = [key for key, count in Counter(audit.ids).items() if count > 1]
     assert not duplicates, f"Duplicate IDs: {filename}: {duplicates}"
-    if not filename.startswith("files/"):
-        expected = "index.html" if filename.startswith("dictionary/") else "dictionary/index.html"
-        assert expected in audit.main_nav, f"Missing Dictionary navigation: {filename}"
-        assert len(audit.main_nav) == 9, f"Inconsistent main navigation: {filename}"
+    if filename in PAGES or filename.startswith("dictionary/"):
+        prefix = "../" if filename.startswith("dictionary/") else ""
+        expected = [prefix + path for path in ("index.html", "study.html", homework[0],
+                                               "language-lab.html", "arcade.html")]
+        assert audit.main_nav == expected, f"Inconsistent main navigation: {filename}"
+        assert prefix + "dictionary/index.html" in audit.references, f"Missing Dictionary: {filename}"
+        assert prefix + "contact.html" in audit.references, f"Missing Contact: {filename}"
+    if filename == "verb-invaders.html":
+        assert "arcade.html" in audit.references
+        continue
     assert any(urlparse(x).path.endswith("brand.svg") for x in audit.references), f"Missing favicon: {filename}"
 
 for filename, audit in parsed.items():
@@ -183,7 +191,15 @@ for filename, audit in parsed.items():
 vocab_html = (ROOT / "vocabulary.html").read_text(encoding="utf-8")
 assert vocab_html.count('class="unit-cover"') == 10, "Missing vocabulary unit artwork"
 assert "prefers-reduced-motion" in (ROOT / "style.css").read_text(encoding="utf-8")
-print("PASS: all 15 pages, consistent navigation, local links, anchors, brand and unit covers.")
+assert "verb-invaders.html" in hub.links
+assert all(f'vocab-unit-{n}' in parsed["vocabulary.html"].ids for n in range(10))
+assert all(f'unit-{n}' in parsed["practice.html"].ids for n in range(10))
+assert all(f'data-choose="{n}"' in (ROOT / "study.html").read_text(encoding="utf8") for n in range(10))
+for item in json.loads((ROOT / "weekly-board.json").read_text(encoding="utf8"))["pinnedLinks"]:
+    assert (ROOT / unquote(urlparse(item["href"]).path)).is_file(), item["href"]
+for asset in ("DM400.woff", "DM700.woff", "Fraunces700.woff", "akito.png"):
+    assert (ROOT / "files" / "ui" / asset).stat().st_size > 0, asset
+print(f"PASS: all {len(all_pages)} pages, consistent navigation, local links, anchors, brand and unit covers.")
 
 # Akito is a nested application; assert the actual published assets exist.
 for name in ("akito/assistant.html", "akito/engine-v5.js", "akito/knowledge-v5.js", "akito/visual-v58.js", "akito-loader.js"):

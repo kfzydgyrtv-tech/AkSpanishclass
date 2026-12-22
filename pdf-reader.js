@@ -24,3 +24,22 @@ fileInput.addEventListener("change", () => {
   statusMessage.textContent = file.name + " is open in your browser.";
   fileLabel.textContent = "Open another PDF";
 });
+
+// Keep the unit selected on Study when opening textbook or audio resources.
+(() => {
+  const n = new URLSearchParams(location.search).get("unit");
+  if (!/^[0-9]$/.test(n)) return;
+  const row = document.querySelectorAll(".unit-index li")[Number(n)];
+  if (row) {
+    document.getElementById("current-book-page").textContent =
+      "Unit " + n + " · " + row.querySelector("strong").textContent +
+      " · Printed " + row.querySelector(".print-page").textContent;
+  }
+  if (location.hash !== "#audio") return;
+  const dest = Array.from(document.querySelectorAll(".audio-unit"))
+    .find(section => section.querySelector("summary").textContent.trim() === "Unit " + n);
+  if (dest) {
+    dest.open = true;
+    window.addEventListener("load", () => requestAnimationFrame(() => dest.scrollIntoView({block:"start"})));
+  }
+})();

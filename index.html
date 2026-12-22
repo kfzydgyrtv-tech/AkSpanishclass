@@ -8,10 +8,9 @@
   <title>Ak's Spanish Class</title>
   <script src="theme.js?v=5.9.1"></script>
   <link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="weekly-board.css?v=1">
-<script src="weekly-board.js?v=3" defer></script>
+<script src="weekly-board.js?v=4" defer></script>
 <link rel="icon" href="brand.svg" type="image/svg+xml">
-<script defer data-akito-loader src="akito-loader.js?v=5.9.1"></script>
+<script defer data-akito-loader src="akito-loader.js?v=6"></script>
 <style id="exam-flames-style">
 @media screen {
   .weekly-board[data-exam-flames="on"]{position:relative;isolation:isolate;border-color:#bd5628;box-shadow:0 0 12px rgba(240,104,40,.16)}
@@ -70,115 +69,63 @@
   #weekly-board .manuscript-typing-copy,#weekly-board .manuscript-control {display:none!important}
 }
 </style>
+<link rel="stylesheet" href="classroom.css?v=1">
+<link rel="stylesheet" href="class-ui.css?v=1">
+<script defer src="study.js?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
-  <div class="wrap header-inner">
-  <a class="brand" href="index.html"><span aria-hidden="true" class="brand-mark">Ñ</span>Ak's Spanish Class</a>
-  <nav aria-label="Main navigation"><a href="aula-1.html">Aula 1</a><a href="class-slides.html">Class Slides</a><a href="vocabulary.html">Vocabulary Sheets</a><a href="review.html">Review Materials</a><a href="practice.html">Practice</a><a href="homework/units-0-2/index.html">Homework</a><a href="arcade.html">Games</a><a href="language-lab.html">Language Lab</a><a href="dictionary/index.html">Dictionary</a><a href="contact.html">Contact Me</a></nav>
-  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>Dark mode</button>
-</div>
-  </header>
-  <main id="content" tabindex="-1">
-  <div class="wrap home">
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="course-label">Grade 10 Spanish · A1</span>
-        <h1>Ak's Spanish<br>Class</h1>
-        <p>Your textbook, lessons and Spanish practice in one place.</p>
-        <p class="daily-greeting"><span lang="es" id="daily-greeting-es">¡Hola!</span> <span id="daily-greeting-en">— Hello!</span></p>
-        <div class="actions">
-          <a class="button primary" href="aula-1.html">Open Aula 1 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-          <a class="button hero-secondary" href="practice.html">Explore practice</a>
-        </div>
+  <div class="classbar">
+    <a class="brand" href="index.html"><span aria-hidden="true" class="brand-mark">Ñ</span>Ak’s Spanish Class</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3Z"/></svg>Home</a>
+      <a href="study.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Study</a>
+      <a href="homework/units-0-2/index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM8 13l3 3 5-6"/></svg>Homework</a>
+      <a href="language-lab.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h13M9 2v2m4 0Q12 12 3 16M6 8q2 4 6 6M12 22l5-13 5 13M14 18h6"/></svg><span><span class="lab-long">Language </span>Lab</span></a>
+      <a href="arcade.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8q4 0 5 6l1 5q0 4-3 2l-4-4H9l-4 4q-4 2-3-3l1-5q1-5 5-5Zm0 3v4m-2-2h4m5 1h.3m2-2h.3"/></svg>Arcade</a>
+    </nav>
+    <div class="class-controls"><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>Dark mode</button><a class="ak-launch notranslate" data-ask-akito href="akito/assistant.html" title="Ask Akito" aria-label="Ask Akito" translate="no"></a></div>
+  </div>
+</header>
+  <main id="content" class="classroom wrap" tabindex="-1">
+  <section class="top weekly-board" id="weekly-board" data-exam-flames="off" data-manuscript="on" aria-labelledby="bulletin-heading">
+    <div class="copy">
+      <div class="kicker" id="bulletin-heading"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h5l11-5v16L8 15H3ZM8 9v6m-3 0 2 6h3l-2-6m14-4v2"/></svg> Class bulletin <span aria-hidden="true">/</span> <span id="weekly-board-period">Grade 10 · A1</span></div>
+      <h1 lang="es">¿Dónde está Santiago?</h1>
+      <div id="weekly-board-status" role="status"></div>
+      <div id="weekly-board-notices" tabindex="0" aria-label="Class announcements"><p>See this week’s class links below.</p></div>
+      <div class="exam-flame-controls"><button type="button" class="exam-flame-toggle" hidden>Pause flames</button></div>
+      <div class="row">
+        <a class="btn gold" href="vocabulary.html#vocab-unit-3"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h15v18H5q-2 0-2-2V5q0-2 2-2Zm2 0v18m3-6 3.5-8 3.5 8m-6-2h5"/></svg> Unit 3 vocabulary</a>
+        <a class="btn plain" href="study.html?unit=3">Study Unit 3</a>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="note note-back"></div><div class="note note-front">
-          <span lang="es">¡Hola!</span><i></i><i></i><i></i>
-        </div><span class="hero-spark">✳</span><span class="hero-dot"></span>
-      </div>
+    </div>
+    <img class="art" alt="" src="santiago.svg" width="540" height="320">
+  </section>
+  <div class="split">
+    <section><div class="flex"><h2>Study by unit</h2><label class="pick"><select data-unit-pick aria-label="Study unit"><option value="0">Unit 0</option><option value="1">Unit 1</option><option value="2">Unit 2</option><option value="3" selected>Unit 3</option><option value="4">Unit 4</option><option value="5">Unit 5</option><option value="6">Unit 6</option><option value="7">Unit 7</option><option value="8">Unit 8</option><option value="9">Unit 9</option></select><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></label></div>
+      <div class="tiles"><a class="item" data-link="words" href="vocabulary.html#vocab-unit-3"><span class="symbol c0"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h15v18H5q-2 0-2-2V5q0-2 2-2Zm2 0v18m3-6 3.5-8 3.5 8m-6-2h5"/></svg></span><span class="name">Vocabulary<small>30 words and phrases</small></span></a>
+<a class="item" data-link="cards" href="vocabulary.html?cards=1#vocab-unit-3"><span class="symbol c1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15 2 5l13-3 1 4M7 8h15v12H7zM11 12h7m-7 4h4"/></svg></span><span class="name">Flashcards<small>Spanish and English</small></span></a>
+<a class="item" data-link="practice" href="practice.html#unit-3"><span class="symbol c2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1 1-5Zm11-11 4 4M4 16l4 4"/></svg></span><span class="name">Practice<small>Unit 3 activities</small></span></a>
+<a class="item" data-link="book" href="aula-1.html"><span class="symbol c3"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg></span><span class="name">Aula 1<small>Textbook · p. 42</small></span></a></div>
+      <div class="unit-links"><a href="class-slides.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3zM8 21l4-4 4 4M7 9h10m-10 4h5"/></svg>Class slides</a><a href="aula-1.html#audio" data-link="audio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h4v7H5a2 2 0 0 1-2-2zM21 14h-4v7h2a2 2 0 0 0 2-2z"/></svg>Unit audio</a><a href="review.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v15H6ZM14 2v5h4m-9 5h6m-6 4h5"/></svg>Review</a></div>
     </section>
-    <section class="weekly-board" id="weekly-board" data-exam-flames="off" data-manuscript="on" aria-labelledby="weekly-board-title">
-      <div class="weekly-board-head">
-        <div><span class="weekly-eyebrow"><span class="weekly-dot" aria-hidden="true"></span> CLASS BULLETIN</span>
-          <h2 id="weekly-board-title">This Week</h2>
-          <p>Announcements and reminders.</p>
-        </div>
-        <div class="exam-flame-controls"><span class="weekly-board-period" id="weekly-board-period">Class updates</span><button type="button" class="exam-flame-toggle" hidden>Pause flames</button></div>
-      </div>
-      <div id="weekly-board-status" class="weekly-board-status" role="status" aria-live="polite"></div>
-      <div class="weekly-board-grid">
-        <div class="weekly-notices">
-          <h3>Latest announcements</h3>
-          <div id="weekly-board-notices" class="weekly-notice-list"><p class="weekly-board-empty">No announcements yet.</p></div>
-        </div>
-        <aside class="weekly-pins" aria-labelledby="weekly-pins-title">
-          <h3 id="weekly-pins-title">Quick links</h3>
-          <div id="weekly-board-links" class="weekly-pins-list">
-            <a href="class-slides.html">Class slides <span aria-hidden="true">↗</span></a>
-            <a href="vocabulary.html">Vocabulary banks <span aria-hidden="true">↗</span></a>
-            <a href="review.html">Review materials <span aria-hidden="true">↗</span></a>
-            <a href="homework/units-0-2/index.html">Weekend homework <span aria-hidden="true">↗</span></a>
-          </div>
-        </aside>
-      </div>
-    </section>
-    <section class="practice-banner" aria-labelledby="homework-heading">
-      <span class="resource-icon tone-review" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8m-4 6h8m-8 3h8"/></svg></span>
-      <div><h2 id="homework-heading">Homework &amp; Assessments</h2><p>Weekend revision · Units 0–2 · Notebook checkpoints and a 60-minute online assessment.</p><p><a href="homework/units-0-2/notebook-instructions.html">Notebook instructions</a> · <a href="homework/units-0-2/review-booklet.html">Review booklet</a></p></div>
-      <a class="button primary" href="homework/units-0-2/index.html">Open homework →</a>
-    </section>
-    <aside class="culture-note" id="culture-note" aria-label="Hispanic culture" hidden><span class="culture-motif" aria-hidden="true">✦</span><div><small>CULTURA / CULTURE</small><h2 id="culture-title"></h2><p id="culture-copy"></p></div></aside>
-    <section class="resource-section" aria-labelledby="resources-heading">
-      <h2 id="resources-heading">Class resources</h2>
-      <div class="resource-grid">
-        <a class="resource-card tone-book" href="aula-1.html">
-  <span class="resource-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2.5-2-5.7-2.3-9-1v14c3.3-1.3 6.5-1 9 1 2.5-2 5.7-2.3 9-1V5c-3.3-1.3-6.5-1-9 1Zm0 0v14"/></svg></span>
-  <h3>Aula 1</h3>
-  <p>Textbooks, audio and unit guide.</p>
-  <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
-</a>
-        <a class="resource-card tone-slides" href="class-slides.html">
-  <span class="resource-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 21h10m-5-4v4m-5-8 3-3 3 2 4-4"/></svg></span>
-  <h3>Class Slides</h3>
-  <p>Lesson slides and downloads.</p>
-  <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
-</a>
-        <a class="resource-card tone-vocabulary" href="vocabulary.html">
-  <span class="resource-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 15h8m-7-3 2.5-6 2.5 6m-4-2h3"/></svg></span>
-  <h3>Vocabulary Sheets</h3>
-  <p>Word lists, notes and flashcards.</p>
-  <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
-</a>
-        <a class="resource-card tone-review" href="review.html">
-  <span class="resource-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 9 1.3 1.3L12 7.5m1 2h3m-8 5h8m-8 3h8"/></svg></span>
-  <h3>Review Materials</h3>
-  <p>Worksheets and exam review packets.</p>
-  <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
-</a>
-        
-      </div>
-    </section>
-    <section class="lab-home-feature" aria-labelledby="lab-home-title">
-      <div class="lab-home-icon" aria-hidden="true">Ñ<span>↔</span>A</div>
-      <div><span class="lab-home-eyebrow">LANGUAGE LAB</span>
-      <h2 id="lab-home-title">Your language toolkit.</h2>
-      <p>Search words, practise pronunciation and build your own flashcards.</p></div>
-      <div class="lab-home-actions"><a class="button primary" href="dictionary/index.html">Dictionary →</a><a class="button hero-secondary" href="language-lab.html">Language Lab →</a></div>
-    </section>
-    <section class="arcade-home-feature" aria-labelledby="arcade-home-heading">
-      <div><span>★ SPANISH GAMES ★</span><h2 id="arcade-home-heading">Insert coin. Learn Spanish.</h2><p>Ten Spanish games, including Verb Invaders. No sign-in needed.</p></div>
-      <a class="button primary" href="arcade.html">Enter Ak's Arcade →</a>
-    </section>
-    <section class="practice-banner">
-      <span class="resource-icon tone-practice"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4zM8 10v4m-2-2h4m6-.5h.01m2 2h.01"/></svg></span>
-      <div><h2>Extra Practice</h2><p>Practise vocabulary and grammar by AULA 1 unit.</p></div>
-      <a class="button" href="practice.html">Browse by unit <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    <section class="note"><div class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM8 13l3 3 5-6"/></svg>Homework &nbsp; / &nbsp; Units 0–2</div>
+      <h2>Weekend revision</h2><p>Read the booklet and finish your notebook before starting the 60-minute assessment.</p>
+      <a class="btn" href="homework/units-0-2/index.html">Open homework</a>
+      <div class="prep"><a href="homework/units-0-2/review-booklet.html">Review booklet</a><a href="homework/units-0-2/notebook-instructions.html">Notebook instructions</a></div>
     </section>
   </div>
-  </main>
-  <footer class="site-footer"><div class="wrap"><a href="index.html">Ak's Spanish Class</a><span>Grade 10 Spanish · A1</span><a href="teacher.html">Teacher Access</a></div></footer>
+  <div class="bands">
+  <a href="language-lab.html"><b aria-hidden="true">Aa</b><span>Language Lab<small>Dictionary, pronunciation and grammar</small></span></a>
+  <a class="arc" href="arcade.html"><svg viewBox="0 0 19 15" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M8 1h3v1H8zM9 2h1v2H9zM5 4h9v1H5zM3 5h13v2H3zM1 7h4v3H1zM14 7h4v3h-4zM7 7h5v3H7zM3 10h13v2H3zM5 12h2v2H5zM12 12h2v2h-2zM3 14h3v1H3zM13 14h3v1h-3z"/><path fill="#ff99e7" d="M0 2h3v1H0zM1 1h1v3H1zM17 12h1v3h-1zM16 13h3v1h-3z"/></svg><span><strong>Ak’s Arcade</strong><small>Play a game or check the high scores</small></span></a>
+</div>
+  <details class="pinned"><summary>Pinned class links</summary><div id="weekly-board-links"><a href="homework/units-0-2/review-booklet.html">Review booklet – Units 0–2</a><a href="homework/units-0-2/notebook-instructions.html">Notebook instructions</a><a href="homework/units-0-2/index.html">Online homework &amp; assessment</a><a href="review.html">Additional review materials</a><a href="class-slides.html">Class slides</a><a href="vocabulary.html">Vocabulary banks</a><a href="arcade.html">Spanish Arcade</a></div></details>
+  <div class="saludo"><span lang="es" id="daily-greeting-es">¡Hola!</span> <span id="daily-greeting-en">— Hello!</span></div>
+  <aside class="culture-note" id="culture-note" aria-label="Hispanic culture" hidden><span class="culture-motif" aria-hidden="true">✦</span><div><small>CULTURA / CULTURE</small><h2 id="culture-title"></h2><p id="culture-copy"></p></div></aside>
+</main>
+  <footer class="site-footer"><div class="wrap"><span>Grade 10 Spanish · A1</span><div class="class-links"><a href="class-slides.html">Class slides</a><a href="review.html">Review</a><a href="dictionary/index.html">Dictionary</a><a href="contact.html">Contact Ak</a><a href="teacher.html">Teacher access</a></div></div></footer>
 <script>
 /* Local daily greeting; no network requests or tracking. */
 (() => {
@@ -289,7 +236,7 @@
       clearTimeout(timer);timer=null;running=false;
       if(copy){copy.remove();copy=null;}
       stage.classList.remove('is-typing');
-      button.textContent='Replay typing';
+      button.textContent='Replay typing';host.scrollTop=0;
     }
     function start(){
       stopWatching();finish();
@@ -300,7 +247,7 @@
       parts[0].node.append(cursor);
       stage.append(copy);stage.classList.add('is-typing');
       running=true;segment=0;index=0;button.textContent='Show full text';
-      timer=setTimeout(tick,850);
+      host.scrollTop=0;timer=setTimeout(tick,850);
     }
     function tick(){
       if(!running)return;
@@ -314,11 +261,12 @@
       }
       const char=s.charAt(index++);
       parts[segment].value.appendData(char);
+      if(char==='\n' || index%8===0)host.scrollTop=Math.max(0,cursor.getBoundingClientRect().bottom-host.getBoundingClientRect().top+host.scrollTop-host.clientHeight+18);
       const hesitation=index%37===0?700:index%19===0?340:0;
       const delay=char==='\n'? (s.charAt(index)==='\n'?2200:1450) : char===' '?310+(index*17%150):350+(index*73%240)+hesitation;
       timer=setTimeout(tick,delay);
     }
-    button.addEventListener('click',()=>{if(running){finish();}else{start();}});
+    button.addEventListener('click',()=>{if(running){finish();board.classList.add('read-all');}else{board.classList.remove('read-all');start();}});
     function onMotionChange(){button.hidden=motion.matches;if(motion.matches){stopWatching();finish();}}
     if(motion.addEventListener)motion.addEventListener('change',onMotionChange);
     else if(motion.addListener)motion.addListener(onMotionChange);

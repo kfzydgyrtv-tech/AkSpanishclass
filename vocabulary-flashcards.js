@@ -174,3 +174,19 @@ document.querySelectorAll(".vocab-bank-unit").forEach((unitEl)=>{
   });
 });
 })();
+
+// Open the requested unit on a direct visit, as well as on an in-page jump.
+(() => {
+  function showUnit() {
+    if (!/^#vocab-unit-[0-9]$/.test(location.hash)) return;
+    const unit = document.getElementById(location.hash.slice(1));
+    if (!unit) return;
+    unit.querySelector('details').open = true;
+    const start = unit.querySelector('.flash-start');
+    if (new URLSearchParams(location.search).get('cards') === '1' &&
+        start?.getAttribute('aria-expanded') === 'false') start.click();
+    unit.scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange', showUnit);
+  showUnit();
+})();

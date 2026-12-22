@@ -9,6 +9,20 @@ from urllib.parse import urljoin
 base = os.environ["SITE_URL"].rstrip("/") + "/"
 paths = [
     "index.html",
+    "study.html",
+    "class-ui.css",
+    "classroom.css",
+    "study.js",
+    "santiago.svg",
+    "files/ui/akito.png",
+    "files/ui/DM400.woff",
+    "homework/units-0-2/index.html",
+    "homework/units-0-2/review-booklet.html",
+    "homework/units-0-2/notebook-instructions.html",
+    "weekly-board.json",
+    "verb-invaders.html",
+    "vocabulary.html?cards=1",
+    "dictionary/data/manifest.json",
     "practice.html",
     "arcade.html",
     "arcade.css",
@@ -55,6 +69,10 @@ for path in paths:
                     raise RuntimeError(f"HTTP {response.status}: {url}")
                 if len(data) < 50:
                     raise RuntimeError(f"Suspiciously short response: {url}")
+                if path == "index.html" and (b"study.html" not in data or b"santiago.svg" not in data):
+                    raise RuntimeError("Homepage has not updated")
+                if path == "study.html" and (b"card-next" not in data or b"unit-title" not in data):
+                    raise RuntimeError("Study dashboard missing")
                 if path == "language-lab.html" and b'panel-pronounce' not in data:
                     raise RuntimeError("Language Lab interface was not published")
                 if path == "language-lab-dictionary.json" and b'"headwords":4502' not in data:

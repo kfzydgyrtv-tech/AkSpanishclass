@@ -1,5 +1,7 @@
 "use strict";
 const fs=require("node:fs"), assert=require("node:assert/strict");
+const seasonSrc=fs.readFileSync("arcade-season.js","utf8");
+const curriculumSrc=fs.readFileSync("freeplay-curriculum.js","utf8");
 const progressSrc=fs.readFileSync("arcade-progress.js","utf8");
 const bankSrc=fs.readFileSync("freeplay-bank.js","utf8");
 const advancedSrc=fs.readFileSync("freeplay-advanced.js","utf8");
@@ -24,7 +26,7 @@ assert.equal(new Set(combined.map(x=>x.prompt)).size,combined.length,"Duplicate 
 const records=new Map();
 const localStorage={getItem:k=>records.get(k)||null,setItem:(k,v)=>records.set(k,v)};
 const win={dispatchEvent(){}},Event=function(type){this.type=type};
-const Progress=new Function("localStorage","window","Event",progressSrc+
+const Progress=new Function("localStorage","window","Event",seasonSrc+"\n"+progressSrc+
   ";return ArcadeProgress;")(localStorage,win,Event);
 assert.equal(Progress.status().unlocked,false);
 for(let i=0;i<30;i++)Progress.record("memory",i%10,"word"+i);
@@ -57,7 +59,7 @@ const injected=freeSrc.replace("  function settle(ok,timedOut){",
   "  window.__norm=norm; function settle(ok,timedOut){");
 assert.ok(injected.includes("window.__peek="),"Smoke instrumentation missing");
 new Function("ArcadeProgress","ArcadeQuestionBank","ArcadeAdvancedBank",
-  "document","window","Event","setInterval","clearInterval","Date","navigator",injected)(
+  "document","window","Event","setInterval","clearInterval","Date","navigator",seasonSrc+"\n"+curriculumSrc+"\n"+injected)(
   Progress,bank,advanced,doc,win,Event,()=>1,()=>{},Date,{});
 assert.notEqual(win.__norm("está"),win.__norm("esta"),"Missing accent must be wrong");
 assert.equal(win.__norm("á".normalize("NFD")),"á","Unicode composed accents should work");
@@ -118,8 +120,9 @@ assert.equal(get("freeplay-initials-entry").hidden,false,"Scoring run should sho
 assert.equal(get("initials-slots").children.length,3,"Three initials slots");
 get("initials-slots").children[0].children[0].click(); // A -> B
 get("freeplay-save-score").click();
-assert.match(get("freeplay-saved-message").textContent,/SCORE SAVED ON THIS DEVICE! BAA/);
+assert.match(get("freeplay-saved-message").textContent,/SEASONAL RUN RECORDED! BAA/);
 assert.equal(Progress.scores()[0].initials,"BAA");
+assert.equal(Progress.seasonalScores()[0].initials,"BAA");
 assert.equal(get("score-slip-panel").hidden,false,"Score slip visible");
 assert.match(get("freeplay-score-slip").value,/SURVIVED/);
 console.log("PASS: 180+ endless rounds, all six CEFR stages, C2 cap, strict accents, score slip and leaderboard.");

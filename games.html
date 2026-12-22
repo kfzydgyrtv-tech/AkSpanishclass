@@ -2,9 +2,22 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Interactive Games | Ak's Spanish Class</title><script src="theme.js?v=3"></script><link rel="stylesheet" href="style.css?v=5">
 <link rel="stylesheet" href="games.css?v=3"><link rel="stylesheet" href="freeplay.css?v=2"><link rel="icon" href="brand.svg" type="image/svg+xml">
+<link rel="stylesheet" href="class-ui.css?v=1">
 </head>
 <body><a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-mark">Ñ</span>Ak's Spanish Class</a><nav aria-label="Main navigation"><a href="aula-1.html">Aula 1</a><a href="class-slides.html">Class Slides</a><a href="vocabulary.html">Vocabulary Sheets</a><a href="review.html">Review Materials</a><a href="practice.html">Practice</a><a href="arcade.html" aria-current="page">Games</a><a href="language-lab.html">Language Lab</a><a href="dictionary/index.html">Dictionary</a><a href="contact.html">Contact Me</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>Dark mode</button></div></header>
+<header class="site-header">
+  <div class="classbar">
+    <a class="brand" href="index.html"><span aria-hidden="true" class="brand-mark">Ñ</span>Ak’s Spanish Class</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3Z"/></svg>Home</a>
+      <a href="study.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Study</a>
+      <a href="homework/units-0-2/index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM8 13l3 3 5-6"/></svg>Homework</a>
+      <a href="language-lab.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h13M9 2v2m4 0Q12 12 3 16M6 8q2 4 6 6M12 22l5-13 5 13M14 18h6"/></svg><span><span class="lab-long">Language </span>Lab</span></a>
+      <a href="arcade.html" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8q4 0 5 6l1 5q0 4-3 2l-4-4H9l-4 4q-4 2-3-3l1-5q1-5 5-5Zm0 3v4m-2-2h4m5 1h.3m2-2h.3"/></svg>Arcade</a>
+    </nav>
+    <div class="class-controls"><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>Dark mode</button></div>
+  </div>
+</header>
 <main id="content" class="wrap inner-page" tabindex="-1"><div class="page-intro"><a class="back" href="arcade.html">← All arcade games</a><h1>Juegos en español</h1><p>Practise vocabulary and grammar.</p></div>
 <section class="games-controls" aria-label="Game settings"><label for="unit">AULA unit</label><select id="unit"></select><label for="level">Difficulty</label><select id="level"><option value="easy">A1 · Easy</option><option value="hard">A1+ · Challenge</option></select><button id="reset" type="button">New round</button></section>
 <section id="arcade-unlock" class="game-unlock-strip" aria-label="Free Play unlock progress">
@@ -15,5 +28,5 @@
 <nav class="game-tabs" id="game-tabs" aria-label="Choose a game"></nav>
 <section class="game-shell" aria-live="polite"><div class="game-header"><div><h2 id="game-title">Choose a game</h2><p id="game-instructions"></p></div><div id="game-score" class="game-score"></div></div><div id="game-area" translate="no" class="notranslate"></div><p translate="no" class="notranslate" id="game-feedback" role="status" aria-live="polite"></p></section>
 <p class="game-footnote"><a href="arcade.html">← Back to the arcade</a> · Unique correct answers count toward your Free Play unlock on this device.</p></main>
-<footer class="site-footer"><div class="wrap"><a href="index.html">Ak's Spanish Class</a><span>Spanish practice · A1–A1+</span><a href="teacher.html">Teacher Access</a></div></footer>
+<footer class="site-footer"><div class="wrap"><span>Grade 10 Spanish · A1</span><div class="class-links"><a href="class-slides.html">Class slides</a><a href="review.html">Review</a><a href="dictionary/index.html">Dictionary</a><a href="contact.html">Contact Ak</a><a href="teacher.html">Teacher access</a></div></div></footer>
 <script src="arcade-season.js?v=20261209" defer></script><script src="arcade-progress.js?v=20261209" defer></script><script src="games.js?v=3" defer></script></body></html>

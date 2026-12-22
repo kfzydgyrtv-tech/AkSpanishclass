@@ -8,19 +8,26 @@
   <title>Aula 1 | Ak's Spanish Class</title>
   <script src="theme.js?v=5.9.1"></script>
   <link rel="stylesheet" href="style.css?v=5">
-  <script defer src="pdf-reader.js"></script>
+  <script defer src="pdf-reader.js?v=2"></script>
 <link rel="icon" href="brand.svg" type="image/svg+xml">
-<script defer data-akito-loader src="akito-loader.js?v=5.9.1"></script>
+<script defer data-akito-loader src="akito-loader.js?v=6"></script>
+<link rel="stylesheet" href="class-ui.css?v=1">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
-  <div class="wrap header-inner">
-  <a class="brand" href="index.html"><span aria-hidden="true" class="brand-mark">Ñ</span>Ak's Spanish Class</a>
-  <nav aria-label="Main navigation"><a href="aula-1.html" aria-current="page">Aula 1</a><a href="class-slides.html">Class Slides</a><a href="vocabulary.html">Vocabulary Sheets</a><a href="review.html">Review Materials</a><a href="practice.html">Practice</a><a href="arcade.html">Games</a><a href="language-lab.html">Language Lab</a><a href="dictionary/index.html">Dictionary</a><a href="contact.html">Contact Me</a></nav>
-  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>Dark mode</button>
-</div>
-  </header>
+  <div class="classbar">
+    <a class="brand" href="index.html"><span aria-hidden="true" class="brand-mark">Ñ</span>Ak’s Spanish Class</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3Z"/></svg>Home</a>
+      <a href="study.html" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Study</a>
+      <a href="homework/units-0-2/index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM8 13l3 3 5-6"/></svg>Homework</a>
+      <a href="language-lab.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h13M9 2v2m4 0Q12 12 3 16M6 8q2 4 6 6M12 22l5-13 5 13M14 18h6"/></svg><span><span class="lab-long">Language </span>Lab</span></a>
+      <a href="arcade.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8q4 0 5 6l1 5q0 4-3 2l-4-4H9l-4 4q-4 2-3-3l1-5q1-5 5-5Zm0 3v4m-2-2h4m5 1h.3m2-2h.3"/></svg>Arcade</a>
+    </nav>
+    <div class="class-controls"><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>Dark mode</button><a class="ak-launch notranslate" data-ask-akito href="akito/assistant.html" title="Ask Akito" aria-label="Ask Akito" translate="no"></a></div>
+  </div>
+</header>
   <main id="content" tabindex="-1">
   <div class="wrap inner-page">
     <div class="page-intro">
@@ -35,10 +42,11 @@
           <div class="file-copy">
             <p class="topic">Course textbook · A1</p>
             <h3 lang="es">Aula Internacional Plus 1</h3>
-            <p>Course textbook. Publisher resources are also available.</p>
+            <p id="current-book-page">Course textbook and publisher resources.</p>
           </div>
           <div class="actions file-actions">
-            <a class="button primary" href="https://campus.difusion.com/" target="_blank" rel="noopener noreferrer">Open Campus Difusión</a>
+            <a class="button primary" href="files/books/Aula%20Internacional%20Plus%201.pdf" target="_blank" rel="noopener">Open textbook PDF</a>
+            <a class="button" href="https://campus.difusion.com/" target="_blank" rel="noopener noreferrer">Open Campus Difusión</a>
           </div>
         </article>
         <article class="file-card archive-card">
@@ -112,7 +120,7 @@
     </section>
   </div>
   </main>
-  <footer class="site-footer"><div class="wrap"><a href="index.html">Ak's Spanish Class</a><span>Grade 10 Spanish · A1</span><a href="teacher.html">Teacher Access</a></div></footer>
+  <footer class="site-footer"><div class="wrap"><span>Grade 10 Spanish · A1</span><div class="class-links"><a href="class-slides.html">Class slides</a><a href="review.html">Review</a><a href="dictionary/index.html">Dictionary</a><a href="contact.html">Contact Ak</a><a href="teacher.html">Teacher access</a></div></div></footer>
 <a id="akito-fallback" href="akito/assistant.html?v=5.9.1#page=book" class="notranslate" translate="no" aria-label="Open Akito class help" style="position:fixed;right:10px;bottom:64px;z-index:1202;padding:10px 13px;border:2px solid #77669a;border-radius:8px;background:#fff6e8;color:#302840;font:bold 14px Arial,sans-serif;text-decoration:none;box-shadow:3px 3px #302840;">Akito · Help</a>
 </body>
 </html>
