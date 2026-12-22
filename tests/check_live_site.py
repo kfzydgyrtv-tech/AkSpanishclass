@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify that the actual GitHub Pages deployment serves games, not just its source files."""
+import json
 import os
 import time
 from urllib.error import HTTPError, URLError
@@ -10,9 +11,12 @@ base = os.environ["SITE_URL"].rstrip("/") + "/"
 paths = [
     "index.html",
     "study.html",
+    "study-guide.css?v=1",
+    "files/study/AK_Spanish_Student_Review_00-09.pdf",
+    *[f"files/study/U0{n}_Review.pdf" for n in range(10)],
     "class-ui.css",
     "classroom.css",
-    "study.js",
+    "study.js?v=2",
     "santiago.svg",
     "files/ui/akito.png",
     "files/ui/DM400.woff",
@@ -64,15 +68,38 @@ for path in paths:
     for attempt in range(6):
         try:
             with urlopen(Request(url, headers={"User-Agent": "AkSpanishclass-live-check/1.0"}), timeout=20) as response:
-                data = response.read(24000)
+                data = response.read(512000 if path == "study.html" else 24000)
                 if response.status != 200:
                     raise RuntimeError(f"HTTP {response.status}: {url}")
                 if len(data) < 50:
                     raise RuntimeError(f"Suspiciously short response: {url}")
                 if path == "index.html" and (b"study.html" not in data or b"santiago.svg" not in data):
                     raise RuntimeError("Homepage has not updated")
-                if path == "study.html" and (b"card-next" not in data or b"unit-title" not in data):
-                    raise RuntimeError("Study dashboard missing")
+                if path == "study.html":
+                    # The lesson picker and cards render in the browser from the unit data.
+                    markers = (b'id="topic"', b'id="sheet"', b'id="activities"', b'Catch up',
+                               b'Review', b'Get ahead', b'study.js?v=2', b'study-guide.css?v=1')
+                    if not all(marker in data for marker in markers):
+                        raise RuntimeError("Study navigation or resources missing")
+                    block = data.partition(b'<script type="application/json" id="lesson-data">')[2]
+                    try:
+                        units = json.loads(block.partition(b'</script>')[0])
+                        complete = (len(units) == 10 and all(
+                            unit["n"] == i and unit["lessons"] and unit["cards"]
+                            and unit["read"] and unit["rq"]["choices"]
+                            and all(lesson["quiz"]["choices"] for lesson in unit["lessons"])
+                            for i, unit in enumerate(units)))
+                    except (ValueError, TypeError, KeyError) as error:
+                        raise RuntimeError("Study data missing or invalid") from error
+                    if not complete:
+                        raise RuntimeError("Incomplete Study units")
+                if path.startswith("study.js") and not all(name in data for name in (
+                        b'function notes(', b'function flashcards(', b'function reading(', b'function grade(')):
+                    raise RuntimeError("Missing interactive Study activities")
+                if path.startswith("study-guide.css") and b"#activities" not in data:
+                    raise RuntimeError("Study activity styles missing")
+                if path.startswith("files/study/") and not data.startswith(b"%PDF-"):
+                    raise RuntimeError(f"Wrong file served for study PDF: {path}")
                 if path == "language-lab.html" and b'panel-pronounce' not in data:
                     raise RuntimeError("Language Lab interface was not published")
                 if path == "language-lab-dictionary.json" and b'"headwords":4502' not in data:
