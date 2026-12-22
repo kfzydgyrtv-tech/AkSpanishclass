@@ -48,6 +48,9 @@ def resource_groups(site, category, extensions):
             continue
         if any(part.startswith(".") for part in relative.parts):
             continue
+        # The assignment stays at its original URL for Homework and the bulletin.
+        if category == "vocabulary" and relative.as_posix() == "unit-3--Vocabulary-practice.pdf":
+            continue
         folders = tuple(unit_name(folder) for folder in relative.parent.parts)
         stem = item.stem
         if not folders and (prefix := UNIT_PREFIX.fullmatch(stem)):
