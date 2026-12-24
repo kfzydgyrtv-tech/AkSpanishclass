@@ -10,6 +10,9 @@ from urllib.parse import urljoin
 base = os.environ["SITE_URL"].rstrip("/") + "/"
 paths = [
     "index.html",
+    "class-slides.html",
+    *[f"files/class-slides/U0{n}_Student_Slides.pdf" for n in range(10)],
+    *[f"files/class-slides/U0{n}.jpg" for n in range(10)],
     "study.html",
     "study-guide.css?v=1",
     "files/study/AK_Spanish_Student_Review_00-09.pdf",
@@ -68,13 +71,21 @@ for path in paths:
     for attempt in range(6):
         try:
             with urlopen(Request(url, headers={"User-Agent": "AkSpanishclass-live-check/1.0"}), timeout=20) as response:
-                data = response.read(512000 if path == "study.html" else 24000)
+                data = response.read(512000 if path in {"study.html", "class-slides.html"} else 24000)
                 if response.status != 200:
                     raise RuntimeError(f"HTTP {response.status}: {url}")
                 if len(data) < 50:
                     raise RuntimeError(f"Suspiciously short response: {url}")
                 if path == "index.html" and (b"study.html" not in data or b"santiago.svg" not in data):
                     raise RuntimeError("Homepage has not updated")
+                if path == "class-slides.html":
+                    if not all(f'U0{n}_Student_Slides.pdf'.encode() in data for n in range(10)):
+                        raise RuntimeError("Missing student slides on Class Slides")
+                if path.startswith("files/class-slides/"):
+                    if path.endswith(".pdf") and not data.startswith(b"%PDF-"):
+                        raise RuntimeError(f"Wrong class slide PDF: {path}")
+                    if path.endswith(".jpg") and not data.startswith(b"\xff\xd8"):
+                        raise RuntimeError(f"Wrong class slide cover: {path}")
                 if path == "study.html":
                     # The lesson picker and cards render in the browser from the unit data.
                     markers = (b'id="topic"', b'id="sheet"', b'id="activities"', b'Catch up',

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Textbook, slides, vocabulary sheets, review materials, and extra practice for Grade 10 Spanish.">
+  <meta name="description" content="Review Spanish vocabulary and grammar with student slides for all 48 lessons in Aula 1, Units 0 to 9.">
   <meta name="theme-color" content="#f8f3e9">
   <title>Class Slides | Ak's Spanish Class</title>
   <script src="theme.js?v=5.9.1"></script>
@@ -11,6 +11,74 @@
 <link rel="icon" href="brand.svg" type="image/svg+xml">
 <script defer data-akito-loader src="akito-loader.js?v=6"></script>
 <link rel="stylesheet" href="class-ui.css?v=1">
+<style>
+/* Student slide shelf */
+.shelf{padding:clamp(22px,3.4vw,44px) 0 56px}
+.shelf-intro h1{font:700 clamp(2.4rem,5vw,3.65rem)/1.06 var(--heading);letter-spacing:-.055em}
+.shelf-intro p{margin-top:10px;font-size:1.03rem;color:var(--muted)}
+.shelf-nav{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:23px 0 24px}
+.shelf-nav a{display:grid;place-items:center;width:41px;height:41px;font-weight:700;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.shelf-nav a:hover,.shelf-nav a:focus-visible,.shelf-nav a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.shelf-nav .extra-link{width:auto;background:none;border:0;padding:0 12px;text-decoration:underline;text-underline-offset:4px;color:var(--muted);margin-left:auto;font-size:.93rem}
+.shelf-nav b,.slide-meta{color:var(--accent);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.shelf-nav b{padding-right:7px}
+.slide-shelf{display:grid;gap:16px}
+.student-deck{padding:18px 24px 18px 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);scroll-margin-top:16px}
+.student-deck:target{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.deck-row{display:grid;grid-template-columns:minmax(180px,22%) minmax(0,1fr) auto;align-items:center;gap:clamp(16px,2vw,29px)}
+.deck-cover{display:block;background:#18334a;border-radius:9px;overflow:hidden;aspect-ratio:16/9}
+.deck-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.deck-text h2{margin:5px 0;font:700 clamp(1.32rem,2.2vw,1.75rem)/1.15 var(--heading);letter-spacing:-.038em}
+.deck-text p{font-size:.96rem;line-height:1.45;color:var(--muted)}
+.deck-actions{display:flex;align-items:center;gap:12px 20px}
+.shelf .open-pdf,.shelf .save-pdf,.student-deck summary{display:inline-flex;align-items:center;min-height:42px;font-size:.925rem;font-weight:bold}
+.open-pdf{padding:10px 19px;background:var(--green);color:white;border-radius:10px}
+.open-pdf:hover{filter:brightness(1.2)}
+.save-pdf{gap:6px;color:var(--accent)}
+.save-pdf svg{width:17px;height:17px}
+.save-pdf:hover,.lesson-jump:hover .lesson-name,.student-deck summary:hover{text-decoration:underline;text-underline-offset:4px}
+.student-deck details{margin:2px 0 -6px}
+.student-deck summary{list-style:none;cursor:pointer;color:var(--accent);gap:8px;min-height:36px}
+.student-deck summary::-webkit-details-marker{display:none}
+.student-deck summary::after{content:"";border:solid currentColor;border-width:0 1.75px 1.75px 0;width:7px;height:7px;transform:translateY(-2px) rotate(45deg)}
+.student-deck details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.student-deck details[open]{margin-bottom:4px}.student-deck:has(details[open]) .deck-row{align-items:start}
+.lesson-index{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+.lesson-jump{display:flex;align-items:center;gap:11px;min-height:46px;padding:6px 0;font-size:.97rem}
+.lesson-index .lesson-jump small{margin-left:auto;white-space:nowrap;color:var(--muted)}
+.lesson-index b{font-size:.85rem;color:var(--accent)}
+.shelf .extras{padding-top:36px;scroll-margin-top:8px}
+.shelf .extras>h2{font:700 1.7rem/1.2 var(--heading);letter-spacing:-.035em}
+.shelf .extras>p{margin:7px 0 16px;color:var(--muted)}
+@media(max-width:1000px){
+  .deck-actions{flex-direction:column;gap:3px}
+  .student-deck{padding:16px}
+  .shelf-nav{gap:6px}
+  .shelf-nav a{width:38px;height:38px}
+}
+@media(max-width:780px){
+  .shelf-nav b{display:none}
+  .shelf-nav .extra-link{font-size:.86rem;padding:0 5px}
+  .lesson-index{grid-template-columns:minmax(0,1fr);gap:0}
+  .deck-row{grid-template-columns:minmax(140px,26%) minmax(0,1fr) auto}
+}
+@media(max-width:675px){
+  .shelf-nav{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:15px 0}
+  .shelf-nav a{width:100%}
+  .shelf-nav .extra-link{grid-column:1/-1;margin-left:0;justify-content:start;width:max-content}
+  .deck-row{grid-template-columns:1fr;gap:12px}
+  .student-deck{padding:14px}
+  .deck-cover{width:100%;max-width:420px;margin:auto}
+  .deck-actions{flex-direction:row;gap:20px}
+  .slide-meta{font-size:.73rem;letter-spacing:.07em}
+  .deck-text h2{font-size:1.53rem}
+  .deck-text p{font-size:.95rem}
+}
+@media(max-width:430px){
+  .shelf-nav{grid-template-columns:repeat(5,1fr)}
+  .shelf-nav a{min-height:40px}
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -28,13 +96,289 @@
   </div>
 </header>
   <main id="content" tabindex="-1">
-  <div class="wrap inner-page">
-    <div class="page-intro">
-  <a class="back" href="index.html">← Home</a>
-  <span class="resource-icon tone-slides"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 21h10m-5-4v4m-5-8 3-3 3 2 4-4"/></svg></span>
-  <h1>Class Slides</h1><p>Preview PDFs or download PowerPoints.</p>
-</div>
-    <section class="file-list" aria-label="Class Slides">
+  <div class="wrap shelf">
+    <div class="shelf-intro">
+      <h1>Class Slides</h1>
+      <p>Each lesson has four slides. Open a unit to review the whole set, or choose a lesson below.</p>
+    </div>
+    <nav aria-label="Jump to unit" class="shelf-nav">
+      <b>Unit</b>
+      <a href="#unit-0" aria-label="Unit 0 · En el aula">0</a>
+      <a href="#unit-1" aria-label="Unit 1 · Nosotros y nosotras">1</a>
+      <a href="#unit-2" aria-label="Unit 2 · Quiero aprender español">2</a>
+      <a href="#unit-3" aria-label="Unit 3 · ¿Dónde está Santiago?">3</a>
+      <a href="#unit-4" aria-label="Unit 4 · ¿Cuál prefieres?">4</a>
+      <a href="#unit-5" aria-label="Unit 5 · Tus amigos son mis amigos">5</a>
+      <a href="#unit-6" aria-label="Unit 6 · Día a día">6</a>
+      <a href="#unit-7" aria-label="Unit 7 · ¡A comer!">7</a>
+      <a href="#unit-8" aria-label="Unit 8 · El barrio ideal">8</a>
+      <a href="#unit-9" aria-label="Unit 9 · ¿Sabes conducir?">9</a>
+      <a class="extra-link" href="#unit-1-extras">More Unit 1 presentations</a>
+    </nav>
+    <section class="slide-shelf" aria-label="Aula 1 student slides">
+      <article class="student-deck" id="unit-0" aria-labelledby="name-0">
+        <div class="deck-row">
+          <a class="deck-cover" href="files/class-slides/U00_Student_Slides.pdf" aria-label="Preview Unit 0 slides" target="_blank" rel="noopener">
+            <img src="files/class-slides/U00.jpg" alt="" width="480" height="270" loading="eager">
+          </a>
+          <div class="deck-text">
+            <div class="slide-meta">Unit 0 &nbsp; · &nbsp; 2 lessons &nbsp; · &nbsp; 8 slides</div>
+            <h2 id="name-0" lang="es">En el aula</h2>
+            <p>Say hello, spell your name and ask for help.</p>
+            <details name="lesson-picker">
+              <summary aria-label="Choose a lesson from Unit 0">Choose a lesson</summary>
+              <div class="lesson-index">
+          <a class="lesson-jump" href="files/class-slides/U00_Student_Slides.pdf#page=1" target="_blank" rel="noopener" aria-label="Unit 0, lesson 1 · Hola, me llamo… · PDF page 1"><b>01</b><span class="lesson-name" lang="es">Hola, me llamo…</span><small>p. 1</small></a>
+          <a class="lesson-jump" href="files/class-slides/U00_Student_Slides.pdf#page=5" target="_blank" rel="noopener" aria-label="Unit 0, lesson 2 · Español en el aula · PDF page 5"><b>02</b><span class="lesson-name" lang="es">Español en el aula</span><small>p. 5</small></a>
+              </div>
+            </details>
+          </div>
+          <div class="deck-actions">
+            <a class="open-pdf" href="files/class-slides/U00_Student_Slides.pdf" target="_blank" rel="noopener" aria-label="Open Unit 0 PDF">Open PDF</a>
+            <a class="save-pdf" href="files/class-slides/U00_Student_Slides.pdf" download aria-label="Download Unit 0 slides, PDF, 507 KB"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</a>
+          </div>
+        </div>
+      </article>
+      <article class="student-deck" id="unit-1" aria-labelledby="name-1">
+        <div class="deck-row">
+          <a class="deck-cover" href="files/class-slides/U01_Student_Slides.pdf" aria-label="Preview Unit 1 slides" target="_blank" rel="noopener">
+            <img src="files/class-slides/U01.jpg" alt="" width="480" height="270" loading="eager">
+          </a>
+          <div class="deck-text">
+            <div class="slide-meta">Unit 1 &nbsp; · &nbsp; 4 lessons &nbsp; · &nbsp; 16 slides</div>
+            <h2 id="name-1" lang="es">Nosotros y nosotras</h2>
+            <p>Introduce yourself and ask for personal details.</p>
+            <details name="lesson-picker">
+              <summary aria-label="Choose a lesson from Unit 1">Choose a lesson</summary>
+              <div class="lesson-index">
+          <a class="lesson-jump" href="files/class-slides/U01_Student_Slides.pdf#page=1" target="_blank" rel="noopener" aria-label="Unit 1, lesson 1 · ¿De dónde eres? · PDF page 1"><b>01</b><span class="lesson-name" lang="es">¿De dónde eres?</span><small>p. 1</small></a>
+          <a class="lesson-jump" href="files/class-slides/U01_Student_Slides.pdf#page=5" target="_blank" rel="noopener" aria-label="Unit 1, lesson 2 · En la recepción · PDF page 5"><b>02</b><span class="lesson-name" lang="es">En la recepción</span><small>p. 5</small></a>
+          <a class="lesson-jump" href="files/class-slides/U01_Student_Slides.pdf#page=9" target="_blank" rel="noopener" aria-label="Unit 1, lesson 3 · Somos estudiantes · PDF page 9"><b>03</b><span class="lesson-name" lang="es">Somos estudiantes</span><small>p. 9</small></a>
+          <a class="lesson-jump" href="files/class-slides/U01_Student_Slides.pdf#page=13" target="_blank" rel="noopener" aria-label="Unit 1, lesson 4 · Personas de la clase · PDF page 13"><b>04</b><span class="lesson-name" lang="es">Personas de la clase</span><small>p. 13</small></a>
+              </div>
+            </details>
+          </div>
+          <div class="deck-actions">
+            <a class="open-pdf" href="files/class-slides/U01_Student_Slides.pdf" target="_blank" rel="noopener" aria-label="Open Unit 1 PDF">Open PDF</a>
+            <a class="save-pdf" href="files/class-slides/U01_Student_Slides.pdf" download aria-label="Download Unit 1 slides, PDF, 557 KB"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</a>
+          </div>
+        </div>
+      </article>
+      <article class="student-deck" id="unit-2" aria-labelledby="name-2">
+        <div class="deck-row">
+          <a class="deck-cover" href="files/class-slides/U02_Student_Slides.pdf" aria-label="Preview Unit 2 slides" target="_blank" rel="noopener">
+            <img src="files/class-slides/U02.jpg" alt="" width="480" height="270" loading="eager">
+          </a>
+          <div class="deck-text">
+            <div class="slide-meta">Unit 2 &nbsp; · &nbsp; 6 lessons &nbsp; · &nbsp; 24 slides</div>
+            <h2 id="name-2" lang="es">Quiero aprender español</h2>
+            <p>Talk about your interests and explain why you study Spanish.</p>
+            <details name="lesson-picker">
+              <summary aria-label="Choose a lesson from Unit 2">Choose a lesson</summary>
+              <div class="lesson-index">
+          <a class="lesson-jump" href="files/class-slides/U02_Student_Slides.pdf#page=1" target="_blank" rel="noopener" aria-label="Unit 2, lesson 1 · Un plan para el sábado · PDF page 1"><b>01</b><span class="lesson-name" lang="es">Un plan para el sábado</span><small>p. 1</small></a>
+          <a class="lesson-jump" href="files/class-slides/U02_Student_Slides.pdf#page=5" target="_blank" rel="noopener" aria-label="Unit 2, lesson 2 · ¿Qué quieres hacer? · PDF page 5"><b>02</b><span class="lesson-name" lang="es">¿Qué quieres hacer?</span><small>p. 5</small></a>
+          <a class="lesson-jump" href="files/class-slides/U02_Student_Slides.pdf#page=9" target="_blank" rel="noopener" aria-label="Unit 2, lesson 3 · Una película o la película · PDF page 9"><b>03</b><span class="lesson-name" lang="es">Una película o la película</span><small>p. 9</small></a>
+          <a class="lesson-jump" href="files/class-slides/U02_Student_Slides.pdf#page=13" target="_blank" rel="noopener" aria-label="Unit 2, lesson 4 · ¿Por qué estudias español? · PDF page 13"><b>04</b><span class="lesson-name" lang="es">¿Por qué estudias español?</span><small>p. 13</small></a>
+          <a class="lesson-jump" href="files/class-slides/U02_Student_Slides.pdf#page=17" target="_blank" rel="noopener" aria-label="Unit 2, lesson 5 · ¿Cómo practicas? · PDF page 17"><b>05</b><span class="lesson-name" lang="es">¿Cómo practicas?</span><small>p. 17</small></a>
+          <a class="lesson-jump" href="files/class-slides/U02_Student_Slides.pdf#page=21" target="_blank" rel="noopener" aria-label="Unit 2, lesson 6 · Mi español este mes · PDF page 21"><b>06</b><span class="lesson-name" lang="es">Mi español este mes</span><small>p. 21</small></a>
+              </div>
+            </details>
+          </div>
+          <div class="deck-actions">
+            <a class="open-pdf" href="files/class-slides/U02_Student_Slides.pdf" target="_blank" rel="noopener" aria-label="Open Unit 2 PDF">Open PDF</a>
+            <a class="save-pdf" href="files/class-slides/U02_Student_Slides.pdf" download aria-label="Download Unit 2 slides, PDF, 685 KB"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</a>
+          </div>
+        </div>
+      </article>
+      <article class="student-deck" id="unit-3" aria-labelledby="name-3">
+        <div class="deck-row">
+          <a class="deck-cover" href="files/class-slides/U03_Student_Slides.pdf" aria-label="Preview Unit 3 slides" target="_blank" rel="noopener">
+            <img src="files/class-slides/U03.jpg" alt="" width="480" height="270" loading="lazy">
+          </a>
+          <div class="deck-text">
+            <div class="slide-meta">Unit 3 &nbsp; · &nbsp; 4 lessons &nbsp; · &nbsp; 16 slides</div>
+            <h2 id="name-3" lang="es">¿Dónde está Santiago?</h2>
+            <p>Describe places, locate them and talk about the weather.</p>
+            <details name="lesson-picker">
+              <summary aria-label="Choose a lesson from Unit 3">Choose a lesson</summary>
+              <div class="lesson-index">
+          <a class="lesson-jump" href="files/class-slides/U03_Student_Slides.pdf#page=1" target="_blank" rel="noopener" aria-label="Unit 3, lesson 1 · Tres ciudades llamadas Santiago · PDF page 1"><b>01</b><span class="lesson-name" lang="es">Tres ciudades llamadas Santiago</span><small>p. 1</small></a>
+          <a class="lesson-jump" href="files/class-slides/U03_Student_Slides.pdf#page=5" target="_blank" rel="noopener" aria-label="Unit 3, lesson 2 · Ser, estar y hay · PDF page 5"><b>02</b><span class="lesson-name" lang="es">Ser, estar y hay</span><small>p. 5</small></a>
+          <a class="lesson-jump" href="files/class-slides/U03_Student_Slides.pdf#page=9" target="_blank" rel="noopener" aria-label="Unit 3, lesson 3 · El tiempo y el clima · PDF page 9"><b>03</b><span class="lesson-name" lang="es">El tiempo y el clima</span><small>p. 9</small></a>
+          <a class="lesson-jump" href="files/class-slides/U03_Student_Slides.pdf#page=13" target="_blank" rel="noopener" aria-label="Unit 3, lesson 4 · El concurso del mundo hispano · PDF page 13"><b>04</b><span class="lesson-name" lang="es">El concurso del mundo hispano</span><small>p. 13</small></a>
+              </div>
+            </details>
+          </div>
+          <div class="deck-actions">
+            <a class="open-pdf" href="files/class-slides/U03_Student_Slides.pdf" target="_blank" rel="noopener" aria-label="Open Unit 3 PDF">Open PDF</a>
+            <a class="save-pdf" href="files/class-slides/U03_Student_Slides.pdf" download aria-label="Download Unit 3 slides, PDF, 890 KB"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</a>
+          </div>
+        </div>
+      </article>
+      <article class="student-deck" id="unit-4" aria-labelledby="name-4">
+        <div class="deck-row">
+          <a class="deck-cover" href="files/class-slides/U04_Student_Slides.pdf" aria-label="Preview Unit 4 slides" target="_blank" rel="noopener">
+            <img src="files/class-slides/U04.jpg" alt="" width="480" height="270" loading="lazy">
+          </a>
+          <div class="deck-text">
+            <div class="slide-meta">Unit 4 &nbsp; · &nbsp; 4 lessons &nbsp; · &nbsp; 16 slides</div>
+            <h2 id="name-4" lang="es">¿Cuál prefieres?</h2>
+            <p>Choose clothes, compare prices and shop in Spanish.</p>
+            <details name="lesson-picker">
+              <summary aria-label="Choose a lesson from Unit 4">Choose a lesson</summary>
+              <div class="lesson-index">
+          <a class="lesson-jump" href="files/class-slides/U04_Student_Slides.pdf#page=1" target="_blank" rel="noopener" aria-label="Unit 4, lesson 1 · ¿Qué llevas hoy? · PDF page 1"><b>01</b><span class="lesson-name" lang="es">¿Qué llevas hoy?</span><small>p. 1</small></a>
+          <a class="lesson-jump" href="files/class-slides/U04_Student_Slides.pdf#page=5" target="_blank" rel="noopener" aria-label="Unit 4, lesson 2 · ¿Cuánto cuesta? · PDF page 5"><b>02</b><span class="lesson-name" lang="es">¿Cuánto cuesta?</span><small>p. 5</small></a>
+          <a class="lesson-jump" href="files/class-slides/U04_Student_Slides.pdf#page=9" target="_blank" rel="noopener" aria-label="Unit 4, lesson 3 · ¿Cuál prefieres? · PDF page 9"><b>03</b><span class="lesson-name" lang="es">¿Cuál prefieres?</span><small>p. 9</small></a>
+          <a class="lesson-jump" href="files/class-slides/U04_Student_Slides.pdf#page=13" target="_blank" rel="noopener" aria-label="Unit 4, lesson 4 · El mercadillo de clase · PDF page 13"><b>04</b><span class="lesson-name" lang="es">El mercadillo de clase</span><small>p. 13</small></a>
+              </div>
+            </details>
+          </div>
+          <div class="deck-actions">
+            <a class="open-pdf" href="files/class-slides/U04_Student_Slides.pdf" target="_blank" rel="noopener" aria-label="Open Unit 4 PDF">Open PDF</a>
+            <a class="save-pdf" href="files/class-slides/U04_Student_Slides.pdf" download aria-label="Download Unit 4 slides, PDF, 544 KB"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</a>
+          </div>
+        </div>
+      </article>
+      <article class="student-deck" id="unit-5" aria-labelledby="name-5">
+        <div class="deck-row">
+          <a class="deck-cover" href="files/class-slides/U05_Student_Slides.pdf" aria-label="Preview Unit 5 slides" target="_blank" rel="noopener">
+            <img src="files/class-slides/U05.jpg" alt="" width="480" height="270" loading="lazy">
+          </a>
+          <div class="deck-text">
+            <div class="slide-meta">Unit 5 &nbsp; · &nbsp; 4 lessons &nbsp; · &nbsp; 16 slides</div>
+            <h2 id="name-5" lang="es">Tus amigos son mis amigos</h2>
+            <p>Describe people and find out what you have in common.</p>
+            <details name="lesson-picker">
+              <summary aria-label="Choose a lesson from Unit 5">Choose a lesson</summary>
+              <div class="lesson-index">
+          <a class="lesson-jump" href="files/class-slides/U05_Student_Slides.pdf#page=1" target="_blank" rel="noopener" aria-label="Unit 5, lesson 1 · ¿Quién es quién? · PDF page 1"><b>01</b><span class="lesson-name" lang="es">¿Quién es quién?</span><small>p. 1</small></a>
+          <a class="lesson-jump" href="files/class-slides/U05_Student_Slides.pdf#page=5" target="_blank" rel="noopener" aria-label="Unit 5, lesson 2 · Concierto para dos · PDF page 5"><b>02</b><span class="lesson-name" lang="es">Concierto para dos</span><small>p. 5</small></a>
+          <a class="lesson-jump" href="files/class-slides/U05_Student_Slides.pdf#page=9" target="_blank" rel="noopener" aria-label="Unit 5, lesson 3 · A mí también · PDF page 9"><b>03</b><span class="lesson-name" lang="es">A mí también</span><small>p. 9</small></a>
+          <a class="lesson-jump" href="files/class-slides/U05_Student_Slides.pdf#page=13" target="_blank" rel="noopener" aria-label="Unit 5, lesson 4 · Una invitación especial · PDF page 13"><b>04</b><span class="lesson-name" lang="es">Una invitación especial</span><small>p. 13</small></a>
+              </div>
+            </details>
+          </div>
+          <div class="deck-actions">
+            <a class="open-pdf" href="files/class-slides/U05_Student_Slides.pdf" target="_blank" rel="noopener" aria-label="Open Unit 5 PDF">Open PDF</a>
+            <a class="save-pdf" href="files/class-slides/U05_Student_Slides.pdf" download aria-label="Download Unit 5 slides, PDF, 588 KB"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</a>
+          </div>
+        </div>
+      </article>
+      <article class="student-deck" id="unit-6" aria-labelledby="name-6">
+        <div class="deck-row">
+          <a class="deck-cover" href="files/class-slides/U06_Student_Slides.pdf" aria-label="Preview Unit 6 slides" target="_blank" rel="noopener">
+            <img src="files/class-slides/U06.jpg" alt="" width="480" height="270" loading="lazy">
+          </a>
+          <div class="deck-text">
+            <div class="slide-meta">Unit 6 &nbsp; · &nbsp; 6 lessons &nbsp; · &nbsp; 24 slides</div>
+            <h2 id="name-6" lang="es">Día a día</h2>
+            <p>Talk about your routine, tell the time and compare habits.</p>
+            <details name="lesson-picker">
+              <summary aria-label="Choose a lesson from Unit 6">Choose a lesson</summary>
+              <div class="lesson-index">
+          <a class="lesson-jump" href="files/class-slides/U06_Student_Slides.pdf#page=1" target="_blank" rel="noopener" aria-label="Unit 6, lesson 1 · Mis días favoritos · PDF page 1"><b>01</b><span class="lesson-name" lang="es">Mis días favoritos</span><small>p. 1</small></a>
+          <a class="lesson-jump" href="files/class-slides/U06_Student_Slides.pdf#page=5" target="_blank" rel="noopener" aria-label="Unit 6, lesson 2 · ¿A qué hora es? · PDF page 5"><b>02</b><span class="lesson-name" lang="es">¿A qué hora es?</span><small>p. 5</small></a>
+          <a class="lesson-jump" href="files/class-slides/U06_Student_Slides.pdf#page=9" target="_blank" rel="noopener" aria-label="Unit 6, lesson 3 · Un día normal · PDF page 9"><b>03</b><span class="lesson-name" lang="es">Un día normal</span><small>p. 9</small></a>
+          <a class="lesson-jump" href="files/class-slides/U06_Student_Slides.pdf#page=13" target="_blank" rel="noopener" aria-label="Unit 6, lesson 4 · Antes y después · PDF page 13"><b>04</b><span class="lesson-name" lang="es">Antes y después</span><small>p. 13</small></a>
+          <a class="lesson-jump" href="files/class-slides/U06_Student_Slides.pdf#page=17" target="_blank" rel="noopener" aria-label="Unit 6, lesson 5 · Un día especial · PDF page 17"><b>05</b><span class="lesson-name" lang="es">Un día especial</span><small>p. 17</small></a>
+          <a class="lesson-jump" href="files/class-slides/U06_Student_Slides.pdf#page=21" target="_blank" rel="noopener" aria-label="Unit 6, lesson 6 · Premios de la clase · PDF page 21"><b>06</b><span class="lesson-name" lang="es">Premios de la clase</span><small>p. 21</small></a>
+              </div>
+            </details>
+          </div>
+          <div class="deck-actions">
+            <a class="open-pdf" href="files/class-slides/U06_Student_Slides.pdf" target="_blank" rel="noopener" aria-label="Open Unit 6 PDF">Open PDF</a>
+            <a class="save-pdf" href="files/class-slides/U06_Student_Slides.pdf" download aria-label="Download Unit 6 slides, PDF, 683 KB"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</a>
+          </div>
+        </div>
+      </article>
+      <article class="student-deck" id="unit-7" aria-labelledby="name-7">
+        <div class="deck-row">
+          <a class="deck-cover" href="files/class-slides/U07_Student_Slides.pdf" aria-label="Preview Unit 7 slides" target="_blank" rel="noopener">
+            <img src="files/class-slides/U07.jpg" alt="" width="480" height="270" loading="lazy">
+          </a>
+          <div class="deck-text">
+            <div class="slide-meta">Unit 7 &nbsp; · &nbsp; 6 lessons &nbsp; · &nbsp; 24 slides</div>
+            <h2 id="name-7" lang="es">¡A comer!</h2>
+            <p>Describe ingredients, order food and check a bill.</p>
+            <details name="lesson-picker">
+              <summary aria-label="Choose a lesson from Unit 7">Choose a lesson</summary>
+              <div class="lesson-index">
+          <a class="lesson-jump" href="files/class-slides/U07_Student_Slides.pdf#page=1" target="_blank" rel="noopener" aria-label="Unit 7, lesson 1 · ¿Qué lleva? · PDF page 1"><b>01</b><span class="lesson-name" lang="es">¿Qué lleva?</span><small>p. 1</small></a>
+          <a class="lesson-jump" href="files/class-slides/U07_Student_Slides.pdf#page=5" target="_blank" rel="noopener" aria-label="Unit 7, lesson 2 · De la cocina a la mesa · PDF page 5"><b>02</b><span class="lesson-name" lang="es">De la cocina a la mesa</span><small>p. 5</small></a>
+          <a class="lesson-jump" href="files/class-slides/U07_Student_Slides.pdf#page=9" target="_blank" rel="noopener" aria-label="Unit 7, lesson 3 · La cuenta, por favor · PDF page 9"><b>03</b><span class="lesson-name" lang="es">La cuenta, por favor</span><small>p. 9</small></a>
+          <a class="lesson-jump" href="files/class-slides/U07_Student_Slides.pdf#page=13" target="_blank" rel="noopener" aria-label="Unit 7, lesson 4 · ¿Cómo tomas el té? · PDF page 13"><b>04</b><span class="lesson-name" lang="es">¿Cómo tomas el té?</span><small>p. 13</small></a>
+          <a class="lesson-jump" href="files/class-slides/U07_Student_Slides.pdf#page=17" target="_blank" rel="noopener" aria-label="Unit 7, lesson 5 · De la calle a la carta · PDF page 17"><b>05</b><span class="lesson-name" lang="es">De la calle a la carta</span><small>p. 17</small></a>
+          <a class="lesson-jump" href="files/class-slides/U07_Student_Slides.pdf#page=21" target="_blank" rel="noopener" aria-label="Unit 7, lesson 6 · El menú de hoy · PDF page 21"><b>06</b><span class="lesson-name" lang="es">El menú de hoy</span><small>p. 21</small></a>
+              </div>
+            </details>
+          </div>
+          <div class="deck-actions">
+            <a class="open-pdf" href="files/class-slides/U07_Student_Slides.pdf" target="_blank" rel="noopener" aria-label="Open Unit 7 PDF">Open PDF</a>
+            <a class="save-pdf" href="files/class-slides/U07_Student_Slides.pdf" download aria-label="Download Unit 7 slides, PDF, 1.0 MB"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</a>
+          </div>
+        </div>
+      </article>
+      <article class="student-deck" id="unit-8" aria-labelledby="name-8">
+        <div class="deck-row">
+          <a class="deck-cover" href="files/class-slides/U08_Student_Slides.pdf" aria-label="Preview Unit 8 slides" target="_blank" rel="noopener">
+            <img src="files/class-slides/U08.jpg" alt="" width="480" height="270" loading="lazy">
+          </a>
+          <div class="deck-text">
+            <div class="slide-meta">Unit 8 &nbsp; · &nbsp; 6 lessons &nbsp; · &nbsp; 24 slides</div>
+            <h2 id="name-8" lang="es">El barrio ideal</h2>
+            <p>Describe a neighbourhood and follow directions.</p>
+            <details name="lesson-picker">
+              <summary aria-label="Choose a lesson from Unit 8">Choose a lesson</summary>
+              <div class="lesson-index">
+          <a class="lesson-jump" href="files/class-slides/U08_Student_Slides.pdf#page=1" target="_blank" rel="noopener" aria-label="Unit 8, lesson 1 · ¿Qué hay en el barrio? · PDF page 1"><b>01</b><span class="lesson-name" lang="es">¿Qué hay en el barrio?</span><small>p. 1</small></a>
+          <a class="lesson-jump" href="files/class-slides/U08_Student_Slides.pdf#page=5" target="_blank" rel="noopener" aria-label="Unit 8, lesson 2 · ¿Dónde te gustaría vivir? · PDF page 5"><b>02</b><span class="lesson-name" lang="es">¿Dónde te gustaría vivir?</span><small>p. 5</small></a>
+          <a class="lesson-jump" href="files/class-slides/U08_Student_Slides.pdf#page=9" target="_blank" rel="noopener" aria-label="Unit 8, lesson 3 · Muchas tiendas, poco ruido · PDF page 9"><b>03</b><span class="lesson-name" lang="es">Muchas tiendas, poco ruido</span><small>p. 9</small></a>
+          <a class="lesson-jump" href="files/class-slides/U08_Student_Slides.pdf#page=13" target="_blank" rel="noopener" aria-label="Unit 8, lesson 4 · ¿Cómo voy al parque? · PDF page 13"><b>04</b><span class="lesson-name" lang="es">¿Cómo voy al parque?</span><small>p. 13</small></a>
+          <a class="lesson-jump" href="files/class-slides/U08_Student_Slides.pdf#page=17" target="_blank" rel="noopener" aria-label="Unit 8, lesson 5 · Un barrio para cada persona · PDF page 17"><b>05</b><span class="lesson-name" lang="es">Un barrio para cada persona</span><small>p. 17</small></a>
+          <a class="lesson-jump" href="files/class-slides/U08_Student_Slides.pdf#page=21" target="_blank" rel="noopener" aria-label="Unit 8, lesson 6 · Nuestro barrio ideal · PDF page 21"><b>06</b><span class="lesson-name" lang="es">Nuestro barrio ideal</span><small>p. 21</small></a>
+              </div>
+            </details>
+          </div>
+          <div class="deck-actions">
+            <a class="open-pdf" href="files/class-slides/U08_Student_Slides.pdf" target="_blank" rel="noopener" aria-label="Open Unit 8 PDF">Open PDF</a>
+            <a class="save-pdf" href="files/class-slides/U08_Student_Slides.pdf" download aria-label="Download Unit 8 slides, PDF, 1.1 MB"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</a>
+          </div>
+        </div>
+      </article>
+      <article class="student-deck" id="unit-9" aria-labelledby="name-9">
+        <div class="deck-row">
+          <a class="deck-cover" href="files/class-slides/U09_Student_Slides.pdf" aria-label="Preview Unit 9 slides" target="_blank" rel="noopener">
+            <img src="files/class-slides/U09.jpg" alt="" width="480" height="270" loading="lazy">
+          </a>
+          <div class="deck-text">
+            <div class="slide-meta">Unit 9 &nbsp; · &nbsp; 6 lessons &nbsp; · &nbsp; 24 slides</div>
+            <h2 id="name-9" lang="es">¿Sabes conducir?</h2>
+            <p>Talk about skills, availability and past experiences.</p>
+            <details name="lesson-picker">
+              <summary aria-label="Choose a lesson from Unit 9">Choose a lesson</summary>
+              <div class="lesson-index">
+          <a class="lesson-jump" href="files/class-slides/U09_Student_Slides.pdf#page=1" target="_blank" rel="noopener" aria-label="Unit 9, lesson 1 · ¿Qué sabes hacer? · PDF page 1"><b>01</b><span class="lesson-name" lang="es">¿Qué sabes hacer?</span><small>p. 1</small></a>
+          <a class="lesson-jump" href="files/class-slides/U09_Student_Slides.pdf#page=5" target="_blank" rel="noopener" aria-label="Unit 9, lesson 2 · ¿No sabes o no puedes? · PDF page 5"><b>02</b><span class="lesson-name" lang="es">¿No sabes o no puedes?</span><small>p. 5</small></a>
+          <a class="lesson-jump" href="files/class-slides/U09_Student_Slides.pdf#page=9" target="_blank" rel="noopener" aria-label="Unit 9, lesson 3 · ¿Lo has hecho alguna vez? · PDF page 9"><b>03</b><span class="lesson-name" lang="es">¿Lo has hecho alguna vez?</span><small>p. 9</small></a>
+          <a class="lesson-jump" href="files/class-slides/U09_Student_Slides.pdf#page=13" target="_blank" rel="noopener" aria-label="Unit 9, lesson 4 · Experiencias curiosas · PDF page 13"><b>04</b><span class="lesson-name" lang="es">Experiencias curiosas</span><small>p. 13</small></a>
+          <a class="lesson-jump" href="files/class-slides/U09_Student_Slides.pdf#page=17" target="_blank" rel="noopener" aria-label="Unit 9, lesson 5 · Lo que sé y lo que he hecho · PDF page 17"><b>05</b><span class="lesson-name" lang="es">Lo que sé y lo que he hecho</span><small>p. 17</small></a>
+          <a class="lesson-jump" href="files/class-slides/U09_Student_Slides.pdf#page=21" target="_blank" rel="noopener" aria-label="Unit 9, lesson 6 · El equipo de Sarabarri · PDF page 21"><b>06</b><span class="lesson-name" lang="es">El equipo de Sarabarri</span><small>p. 21</small></a>
+              </div>
+            </details>
+          </div>
+          <div class="deck-actions">
+            <a class="open-pdf" href="files/class-slides/U09_Student_Slides.pdf" target="_blank" rel="noopener" aria-label="Open Unit 9 PDF">Open PDF</a>
+            <a class="save-pdf" href="files/class-slides/U09_Student_Slides.pdf" download aria-label="Download Unit 9 slides, PDF, 1.0 MB"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="extras" id="unit-1-extras" aria-labelledby="originals">
+      <h2 id="originals">More Unit 1 presentations</h2>
+      <p>Preview the original slides or download the PowerPoints.</p>
+    <section class="file-list" aria-label="Additional Unit 1 presentations">
       <article class="file-card tone-slides">
         <span class="resource-icon" title="File"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6m-6 4h6"/></svg></span>
         <div class="file-copy"><p class="topic">Unit 1 · Lesson 1</p><h2>Nosotros y nosotras</h2><p>Use familiar words as clues and start introducing yourself in Spanish.</p></div>
@@ -58,6 +402,7 @@
         </div>
       </article>
       
+    </section>
     </section>
   </div>
   </main>
