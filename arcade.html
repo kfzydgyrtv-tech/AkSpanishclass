@@ -5,11 +5,11 @@
 <meta name="description" content="Play ten original Spanish A1 and A1+ vocabulary and grammar games in Ak's Arcade.">
 <meta name="theme-color" content="#f8f3e9">
 <title>Ak's Arcade | Spanish Games</title>
-<script src="theme.js?v=5.9.1"></script><link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="arcade.css?v=2"><link rel="stylesheet" href="freeplay.css?v=2"><script src="arcade-season.js?v=20261209" defer></script><script src="arcade-progress.js?v=20261209" defer></script><script src="arcade-leaderboard.js?v=20261209" defer></script>
+<script src="theme.js?v=5.9.1"></script><link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="arcade.css?v=2"><link rel="stylesheet" href="freeplay.css?v=2.1"><script src="arcade-season.js?v=20261209" defer></script><script src="arcade-progress.js?v=20261209" defer></script><script src="arcade-leaderboard.js?v=20261209" defer></script>
 <link rel="icon" href="brand.svg" type="image/svg+xml">
 <script defer data-akito-loader src="akito-loader.js?v=6"></script>
 <link rel="stylesheet" href="class-ui.css?v=1">
-</head>
+<link rel="stylesheet" href="arcade-neon.css?v=3.0-review.3"></head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site-header">
@@ -49,7 +49,7 @@
 <section class="arcade-hero" aria-labelledby="arcade-heading">
  <div class="arcade-orb" aria-hidden="true"></div><div class="arcade-copy">
  <span class="arcade-kicker"><span class="arcade-live" aria-hidden="true"></span> READY PLAYER ONE / ESPAÑOL A1–A1+</span>
- <h1 id="arcade-heading">AK'S <span>ARCADE</span></h1>
+ <h1 id="arcade-heading">AK'S <span>ARCADE</span></h1><a href="neon.html" style="display:inline-block;padding:12px 18px;background:#14112e;color:#63eefb;border:1px solid #63eefb;border-radius:10px;font:bold 16px monospace;margin:12px 0">NEON HALL ↗ · Unranked practice</a>
  <p>Ten Spanish games. Beat your best score and unlock Free Play in eligible games.</p>
  <div class="arcade-hero-stats"><span>10 GAMES</span><span>10 AULA UNITS</span><span>FREE PLAY</span></div>
  </div><div class="arcade-console" aria-hidden="true"><div class="screen"><span>¡VAMOS!</span><small>PRESS PLAY</small><div class="pixel-star">✦</div></div><div class="console-controls"><span>✚</span><i></i><i></i></div></div>
@@ -80,8 +80,8 @@
  <div id="class-highscores" translate="no" class="notranslate"></div><p id="class-score-status" class="arcade-local-note">Loading approved class records…</p>
  <p class="arcade-local-note">Submit a score slip to your teacher for approval.</p>
 </section>
-<section class="arcade-section" aria-labelledby="choose-game">
- <div class="arcade-section-head"><div><p class="arcade-overline">SELECT YOUR CHALLENGE</p><h2 id="choose-game">Game library</h2></div><p class="arcade-key">Nine vocabulary and grammar games offer AULA unit selection and A1+ challenges. Verb Invaders has its own Spanish topics and flight difficulty.</p></div>
+<section class="arcade-highscore-panel" id="arcade-study-profile" aria-label="Local study profile"></section><section class="arcade-section" aria-labelledby="choose-game">
+ <div class="arcade-section-head"><div><p class="arcade-overline">SELECT YOUR CHALLENGE</p><h2 id="choose-game">Game library</h2></div><p class="arcade-key">Ten games with expanded AULA curriculum content. Verb Invaders includes individual unit missions; Free Play has separate unranked A1 practice.</p></div>
  <div class="arcade-cards">
   <a class="arcade-card" href="games.html?unit=1&amp;game=memory">
     <div class="arcade-art art-memory" aria-hidden="true"><span class="mini-label">FLIP // MATCH</span><div class="memory-pieces"><b>★</b><b>?</b><b>?</b><b>★</b></div><span class="art-spark">✦</span></div>
@@ -96,7 +96,7 @@
     <div class="arcade-card-body"><span class="arcade-meta">03 / VOCABULARY</span><h3>Sopa de Letras</h3><p>Find hidden words in a retro grid of letters.</p><span class="arcade-play">PLAY GAME <b aria-hidden="true">↗</b></span></div>
   </a>
   <a class="arcade-card" href="games.html?unit=4&amp;game=crossword">
-    <div class="arcade-art art-crossword" aria-hidden="true"><span class="mini-label">CLUE HUNTER</span><div class="cross-board"><i></i><b>C</b><i></i><i></i><b>S</b><b>O</b><b>L</b><i></i><i></i><b>A</b><i></i><i></i><i></i><b>M</b><i></i><i></i></div></div>
+    <div class="arcade-art art-crossword" aria-hidden="true"><span class="mini-label">CLUE HUNTER</span><div class="cross-board"><i></i><b>R</b><i></i><i></i><b>S</b><b>O</b><b>L</b><i></i><i></i><b>P</b><i></i><i></i><i></i><b>A</b><i></i><i></i></div></div>
     <div class="arcade-card-body"><span class="arcade-meta">04 / VOCABULARY</span><h3>Crossword Quest</h3><p>Use English clues to complete a Spanish crossword.</p><span class="arcade-play">PLAY GAME <b aria-hidden="true">↗</b></span></div>
   </a>
   <a class="arcade-card" href="games.html?unit=1&amp;game=match">
@@ -131,4 +131,4 @@
 <footer class="site-footer"><div class="wrap"><span>Grade 10 Spanish · A1</span><div class="class-links"><a href="class-slides.html">Class slides</a><a href="review.html">Review</a><a href="dictionary/index.html">Dictionary</a><a href="contact.html">Contact Ak</a><a href="teacher.html">Teacher access</a></div></div></footer>
 <script src="arcade-rules.js?v=1" defer></script>
 <a id="akito-fallback" href="akito/assistant.html?v=5.9.1#page=arcade" class="notranslate" translate="no" aria-label="Open Akito class help" style="position:fixed;right:10px;bottom:64px;z-index:1202;padding:10px 13px;border:2px solid #77669a;border-radius:8px;background:#fff6e8;color:#302840;font:bold 14px Arial,sans-serif;text-decoration:none;box-shadow:3px 3px #302840;">Akito · Help</a>
-</body></html>
+<script src="ak-curriculum.js?v=3.0-review.2"></script><script>AKArcadeLearning.render(document.getElementById("arcade-study-profile"));</script></body></html>

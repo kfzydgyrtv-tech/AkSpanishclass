@@ -368,6 +368,18 @@ function recoveryAction(k){
 function route(text){
 var n=norm(text), l=lang(n);if(/\b(?:plan de estudio|repaso|como estudiar|como mejorar|minutos|mi progreso)\b/.test(n))l='es';if(l!=='en'||!state.topic||/^(?:what|where|how|explain|give|teach|correct|why)\b/.test(n))state.language=l;
 if(api.locked()){var p=nav(n);if(/rules?|reglas?|规则/.test(n))return api.legacyRoute('Arcade rules');if(p&&/where|find|open|locate|donde|buscar|abrir|哪里|在哪|打开|^hw$/.test(n))return api.nav(p);return api.legacyRoute(text)}
+if(/neon hall|arcade practice|arcade progress|progreso del arcade|arcade streak|arcade mistakes/.test(n)){
+ var tip='Open Neon Hall from Arcade. Choose a unit and a topic. Study is untimed. Survival gives you three lives. Earn a star with five correct answers in a row. Practice does not unlock competition.'
+ if(/progress|progreso|mistakes/.test(n)){
+ tip='No recent practice mistakes found on this device. Try A1 Freeplay in Neon Hall.'
+ try{var profile=JSON.parse(localStorage.getItem('ak-practice-3.0')||'{}'),pair=Object.entries(profile.items||{}).filter(function(a){return a[1].due}).sort(function(a,b){return b[1].miss-a[1].miss})[0]
+ if(pair&&Number.isInteger(pair[1].u)&&pair[1].u>=0&&pair[1].u<=9){
+ var game=pair[0].startsWith('story-')?'A1 Freeplay':pair[0].startsWith('context-')?'Conjugation Run':'Word Scramble'
+ tip='In Neon Hall, try '+game+' with Weakness mode for Unit '+pair[1].u+'. Check the unit in Study first. '+(game==='Conjugation Run'?'Match the verb ending to the subject. For reflexive verbs, check the pronoun too.':'Check the key words and accents.')+' These are local practice results only.'
+ }}catch(e){tip='Practice history is unavailable. Try Study mode in Neon Hall.'}
+ }
+ return api.result('Neon Hall',tip,0,[['Arcade','open:arcade']])
+}
 if(/^(cancel|stop|reset|exit|quit|main menu|salir|menu|停止|退出|取消)$/.test(n)){reset();api.auto();return api.welcome()}
 if(recovery.pending&&/^(?:no|not helpful|none|none of (?:these|those)(?: helps?)?|still not answered|that did not help|that didn't help|does not help|doesn't help|not what i meant|still confused|no me sirve|no me ayuda|ninguna|没用|没有帮助|还是不懂|不对)$/.test(n))return recoveryContact();
 if(recovery.pending&&/^(?:that helped|yes thanks|solved|eso me ayudo|有帮助|解决了)$/.test(n)){clearRecovery();return api.welcome()}

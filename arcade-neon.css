@@ -1,0 +1,59 @@
+/* Arcade 3.0 neon skin; no external assets. Scoped to game surfaces. */
+.arcade-hero{border-color:#9e69de;background:radial-gradient(ellipse at 80% 25%,#402465,transparent 55%),linear-gradient(135deg,#0c1020,#19112c);box-shadow:0 0 26px #754ad72b}
+.arcade-hero h1 span{color:#ff9cd8}
+.arcade-cards{gap:20px}
+.arcade-card{--surface:#171528;--ink:#f4eeff;--muted:#c0b8d2;--line:#4c426b;--accent:#b99aff;color:var(--ink);background:var(--surface);border-color:var(--line);box-shadow:0 7px 0 #100c22,0 12px 22px #20143a22}
+.arcade-card:nth-child(4n+1){--accent:#55e9ed}.arcade-card:nth-child(4n+2){--accent:#f6cf73}.arcade-card:nth-child(4n+3){--accent:#ff9cb7}.arcade-card:nth-child(4n){--accent:#7de6a8}
+.arcade-card .arcade-meta,.arcade-card .arcade-play{color:var(--accent)}
+.arcade-card .arcade-card-body{border-top:2px solid var(--accent)}
+.arcade-card h3{color:#fff}
+.arcade-card:hover,.arcade-card:focus-visible{border-color:var(--accent);box-shadow:0 7px 0 #100c22,0 0 22px #a17af344}
+.arcade-card:hover .arcade-play{color:var(--accent)}
+.arcade-card:hover .arcade-art:after{border-color:var(--accent)}
+.arcade-card:focus-visible{outline:3px solid #f6cf73;outline-offset:4px}
+.games-controls,.game-tabs,.game-shell,#arcade-study-profile{--surface:#171528;--ink:#f5efff;--muted:#c2b9d4;--line:#52466e;--field-bg:#211e39;--focus:#f6cf73;background:var(--surface);border-color:var(--line);color:var(--ink)}
+.game-shell,.games-controls,.game-tabs{box-shadow:0 4px 0 #100c22}
+.game-header h2,.game-score,#arcade-study-profile h2{font-family:ui-monospace,Consolas,monospace;color:#a8faff}
+.game-tabs button[aria-current=true],.game-shell button.primary{background:#143d4a;border-color:#55e9ed;color:#c0fcff}
+.game-shell button:focus-visible,.games-controls select:focus-visible,.game-tabs button:focus-visible{outline:3px solid #f6cf73;outline-offset:2px}
+.game-shell .matched,.game-shell .selected{background:#245644;color:#c4ffe0}
+.game-shell .game-drop{background:#111426}
+.game-shell button:not(:disabled):active{transform:translateY(1px)}
+#arcade-study-profile a{color:#a8faff;text-decoration:underline;text-underline-offset:3px}
+#arcade-study-profile p{margin:.5rem 0}
+#arcade-study-profile small{color:var(--muted)}
+.game-prompt{white-space:pre-line}
+@media(prefers-reduced-motion:reduce){.arcade-card,.game-shell button{transition:none!important;animation:none!important}.arcade-card:hover,.game-shell button:active{transform:none}}
+@media(max-width:550px){.game-header{flex-wrap:wrap}.game-shell .game-row button{max-width:100%;overflow-wrap:anywhere}}
+/* Classic gallery. Protect labels from rotated boards and line up the play links. */
+.arcade-card .arcade-art{height:214px;min-height:214px;flex:none;box-sizing:border-box;padding:38px 16px 32px;container-type:inline-size}
+.arcade-art .mini-label,.arcade-art .art-small{left:22px;right:22px;line-height:1.2}
+.arcade-art .art-small{bottom:20px}
+.arcade-art .search-board,.arcade-art .cross-board{grid-template-columns:repeat(4,26px);padding:6px;gap:2px}
+.arcade-art .search-board span,.arcade-art .cross-board b,.arcade-art .cross-board i{width:26px;height:26px;line-height:1}
+.arcade-art .memory-pieces{transform:rotate(-6deg) scale(.93)}
+.arcade-art .art-spark{font-size:1.6rem;top:46px}
+.arcade-art .scramble-pieces,.arcade-art .sentence-pieces,.arcade-art .fill-pieces{padding:0;gap:5px}
+.arcade-art .scramble-pieces b{width:min(46px,20cqw);height:48px}
+.arcade-art .sentence-pieces b{font-size:clamp(12px,6cqw,16px);padding:7px 5px}
+.arcade-art .fill-pieces{font-size:clamp(12px,5.5cqw,15px)}
+.arcade-art .match-pieces span{font-size:clamp(12px,6cqw,15px)}
+.arcade-art .verb-pieces{padding:9px 22px}
+.arcade-art svg{display:block;align-self:center;max-height:116px}
+.arcade-card-body{min-width:0;overflow-wrap:anywhere}
+.arcade-card-body .arcade-play{margin-top:auto}
+.arcade-card-body p{padding-bottom:14px}
+.game-shell .game-word-grid,.game-shell .crossword{margin-inline:auto}
+.game-shell .game-word-grid{width:min(100%,510px);overflow:visible}
+.game-shell .game-word-grid button{min-width:0;width:100%;height:auto;aspect-ratio:1;line-height:1;padding:0}
+.game-shell .game-row>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.game-shell .game-prompt,.game-shell #game-feedback{overflow-wrap:anywhere}
+.games-controls label,.games-controls select,.game-header>*{min-width:0;max-width:100%}
+@media(max-width:550px){
+ .game-shell .game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .game-shell .game-word-grid{gap:1px}
+ .game-shell .game-word-grid button{font-size:clamp(10px,3vw,14px);min-height:0}
+ .game-shell .crossword{--cross-cell:30px}
+ .game-shell .crossword .crossword-cell input{font-size:14px;padding:10px 0 0}
+ .game-shell .crossword .crossword-number{font-size:8px;top:2px;left:2px}
+}

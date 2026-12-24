@@ -90,8 +90,8 @@
   const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node};
   let deck={1:[],2:[],3:[],4:[],5:[],6:[]},index=0,misses=0,points=0,streak=0,answered=false,active=null,initials=["A","A","A"],selected=0;
   let initialKeyHandler=null,clock=null,deadline=0,questionTime=BASE_TIME_MS;
-  let runTopics={},lastTopic=null;
-  const stage=()=>Math.min(6,1+Math.floor(index/10));
+  let runTopics={},lastTopic=null,practice=false,practiceUnit="current",practiceHistory=[];
+  const stage=()=>practice?1:Math.min(6,1+Math.floor(index/10));
   const stepIndex=()=>Math.min(C2_STEP,Math.floor(index/10));
   const multiplier=()=>Math.pow(STEP,stepIndex());
   const allowedMs=()=>((active && active.prompt.length>190)?65000:BASE_TIME_MS)/multiplier();
@@ -128,24 +128,24 @@
     $("freeplay-lives").textContent="♥ ".repeat(MAX_MISSES-misses)+"♡ ".repeat(misses);
     $("freeplay-run-fill").style.width=(index%10)*10+"%";
     $("freeplay-difficulty").textContent="DIFFICULTY ×"+multiplier().toFixed(4)+
-      (stage()===6?" · C2 CAP REACHED":" · +0.3% EVERY 10 ROUNDS");
-    $("freeplay-progress-caption").textContent=stage()===6?
+      (practice&&stepIndex()===C2_STEP?" · PRACTICE CAP REACHED":stage()===6?" · C2 CAP REACHED":" · +0.3% EVERY 10 ROUNDS");
+    $("freeplay-progress-caption").textContent=practice?"UNRANKED A1 REVISION · THREE LIVES · NO CLASS SCORE":stage()===6?
       "C2 MASTER MODE · ENDLESS ROUNDS · DIFFICULTY CAPPED":
       "Next 0.3% increase and CEFR stage in "+(10-index%10)+" round(s)";
   }
-  function begin(){
+  function begin(isPractice=false){
     if(!ArcadeProgress.status().unlocked){setup();return;}
-    deck={1:[],2:[],3:[],4:[],5:[],6:[]};runTopics={};lastTopic=null;
+    practice=isPractice===true;practiceUnit=$("freeplay-practice-unit")?.value||"current";practiceHistory=[];deck={1:[],2:[],3:[],4:[],5:[],6:[]};runTopics={};lastTopic=null;
     index=0;misses=0;points=0;streak=0;answered=false;active=null;
     stopClock();stopInitialKeys();panel("freeplay-board");question();
   }
   function drawQuestion(level){
     if(!deck[level]||!deck[level].length){
-      const pool=questions.filter(q=>q.level===level);
+      const pool=practice&&typeof AKCurriculum!=="undefined"?AKCurriculum.questions.filter(q=>practiceUnit==="current"?ArcadeSeason.enabledUnits.includes(q.unit):q.unit===Number(practiceUnit)).map(q=>({...q,level:1,type:"choice",options:q.choices})):questions.filter(q=>q.level===level);
       if(!pool.length)throw Error("No questions available for stage "+level);
       deck[level]=mix(pool);
     }
-    const history=ArcadeProgress.history(),recent=new Set(history.slice(-ArcadeSeason.cooldown));
+    const history=practice?practiceHistory:ArcadeProgress.history(),recent=new Set(history.slice(-ArcadeSeason.cooldown));
     const lastSeen=new Map(),count=new Map();
     history.forEach((id,i)=>{lastSeen.set(id,i);count.set(id,(count.get(id)||0)+1)});
     let candidates=deck[level].filter(q=>!recent.has(q.id));
@@ -158,7 +158,7 @@
     const picked=mix(candidates).sort(compare)[0];
     deck[level].splice(deck[level].indexOf(picked),1);
     lastTopic=picked.topic;runTopics[picked.topic]=(runTopics[picked.topic]||0)+1;
-    ArcadeProgress.seen(picked.id);
+    if(practice){practiceHistory.push(picked.id);if(practiceHistory.length>2000)practiceHistory.shift()}else ArcadeProgress.seen(picked.id);
     return picked;
   }
   function addAccentToolbar(input,container){
@@ -183,7 +183,7 @@
     answered=false;
     updateHud();
     const stages=["","A1","A2","B1","B2","C1","C2 / MASTER"];
-    $("freeplay-level").textContent="LEVEL "+stages[stage()]+" · ROUND "+(index+1);
+    $("freeplay-level").textContent=(practice?"PRACTICE · UNIT "+active.unit+" · A1":"LEVEL "+stages[stage()])+" · ROUND "+(index+1);
     $("freeplay-prompt").textContent=active.prompt;
     $("freeplay-feedback").textContent="";
     $("freeplay-next").hidden=true;
@@ -220,7 +220,7 @@
   }
   function settle(ok,timedOut){
     if(answered)return;
-    answered=true;stopClock();
+    answered=true;stopClock();if(practice&&typeof AKArcadeLearning!=="undefined"){AKArcadeLearning.mark(active.id,ok);AKArcadeLearning.record(active.unit,"freeplay-practice",ok?1:0,1)}
     const earned=ok?Math.round((100+25*Math.min(5,streak+1))*multiplier()):0;
     if(ok){streak++;points+=earned}
     else{misses++;streak=0}
@@ -278,6 +278,7 @@
     document.addEventListener("keydown",initialKeyHandler);redraw();
   }
   function saveScore(){
+    if(practice)return;
     if($("freeplay-initials-entry").hidden)return;
     const ok=ArcadeProgress.addScore(initials.join(""),points);
     stopInitialKeys();$("freeplay-initials-entry").hidden=true;
@@ -299,13 +300,13 @@
     $("freeplay-saved-message").textContent="";
     $("freeplay-initials-entry").hidden=true;
     $("score-slip-panel").hidden=true;
-    if(ArcadeProgress.qualifies(points))showInitials();
+    if(practice)$("freeplay-saved-message").textContent="Practice run complete. No class or seasonal score was saved.";else if(ArcadeProgress.qualifies(points))showInitials();
     else $("freeplay-saved-message").textContent="You survived "+index+
       " rounds. No positive score to submit this time. Try another run!";
   }
-  $("freeplay-start").addEventListener("click",begin);
+  $("freeplay-start").addEventListener("click",()=>begin(false));$("freeplay-practice-start")?.addEventListener("click",()=>begin(true));
   $("freeplay-next").addEventListener("click",next);
-  $("freeplay-again").addEventListener("click",begin);
+  $("freeplay-again").addEventListener("click",()=>begin(practice));
   $("freeplay-save-score").addEventListener("click",saveScore);
   $("freeplay-copy-score").addEventListener("click",()=>{
     const slip=$("freeplay-score-slip");

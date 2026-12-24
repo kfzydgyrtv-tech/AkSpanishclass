@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Interactive Games | Ak's Spanish Class</title><script src="theme.js?v=3"></script><link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="games.css?v=3"><link rel="stylesheet" href="freeplay.css?v=2"><link rel="icon" href="brand.svg" type="image/svg+xml">
+<link rel="stylesheet" href="games.css?v=3"><link rel="stylesheet" href="freeplay.css?v=2.1"><link rel="icon" href="brand.svg" type="image/svg+xml">
 <link rel="stylesheet" href="class-ui.css?v=1">
-</head>
+<style>.arcade-accent-keys{gap:.35rem;flex-wrap:wrap}.arcade-accent-keys button{min-width:38px;min-height:38px;padding:.35rem .55rem}.game-prompt{overflow-wrap:anywhere}</style><link rel="stylesheet" href="arcade-neon.css?v=3.0-review.3"></head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header class="site-header">
   <div class="classbar">
@@ -18,7 +18,7 @@
     <div class="class-controls"><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>Dark mode</button></div>
   </div>
 </header>
-<main id="content" class="wrap inner-page" tabindex="-1"><div class="page-intro"><a class="back" href="arcade.html">← All arcade games</a><h1>Juegos en español</h1><p>Practise vocabulary and grammar.</p></div>
+<main id="content" class="wrap inner-page" tabindex="-1"><div class="page-intro"><a class="back" href="arcade.html">← All arcade games</a><h1>Juegos en español</h1><a href="neon.html" style="display:inline-block;padding:12px 18px;background:#14112e;color:#63eefb;border:1px solid #63eefb;border-radius:10px;font:bold 16px monospace;margin:12px 0">NEON HALL ↗ · Unranked practice</a><p>Practise vocabulary and grammar.</p></div>
 <section class="games-controls" aria-label="Game settings"><label for="unit">AULA unit</label><select id="unit"></select><label for="level">Difficulty</label><select id="level"><option value="easy">A1 · Easy</option><option value="hard">A1+ · Challenge</option></select><button id="reset" type="button">New round</button></section>
 <section id="arcade-unlock" class="game-unlock-strip" aria-label="Free Play unlock progress">
  <div class="game-unlock-title"><strong>BONUS MODE · FREE PLAY</strong><span id="unlock-status" aria-live="polite">Loading progress…</span></div>
@@ -27,6 +27,6 @@
 </section>
 <nav class="game-tabs" id="game-tabs" aria-label="Choose a game"></nav>
 <section class="game-shell" aria-live="polite"><div class="game-header"><div><h2 id="game-title">Choose a game</h2><p id="game-instructions"></p></div><div id="game-score" class="game-score"></div></div><div id="game-area" translate="no" class="notranslate"></div><p translate="no" class="notranslate" id="game-feedback" role="status" aria-live="polite"></p></section>
-<p class="game-footnote"><a href="arcade.html">← Back to the arcade</a> · Unique correct answers count toward your Free Play unlock on this device.</p></main>
+<section class="game-shell" id="arcade-study-profile" aria-label="Local study profile"></section><p class="game-footnote"><a id="arcade-study-link" href="study.html">Review this AULA unit →</a></p><p class="game-footnote"><a href="arcade.html">← Back to the arcade</a> · Unique correct answers count toward your Free Play unlock on this device.</p></main>
 <footer class="site-footer"><div class="wrap"><span>Grade 10 Spanish · A1</span><div class="class-links"><a href="class-slides.html">Class slides</a><a href="review.html">Review</a><a href="dictionary/index.html">Dictionary</a><a href="contact.html">Contact Ak</a><a href="teacher.html">Teacher access</a></div></div></footer>
-<script src="arcade-season.js?v=20261209" defer></script><script src="arcade-progress.js?v=20261209" defer></script><script src="games.js?v=3" defer></script></body></html>
+<script src="arcade-season.js?v=20261209" defer></script><script src="arcade-progress.js?v=20261209" defer></script><script src="ak-curriculum.js?v=3.0-review.2" defer></script><script src="games.js?v=3.0-review.2" defer></script></body></html>
