@@ -1,0 +1,27 @@
+/* Arcade 3.0 neon skin; no external assets. Scoped to game surfaces. */
+.arcade-hero{border-color:#9e69de;background:radial-gradient(ellipse at 80% 25%,#402465,transparent 55%),linear-gradient(135deg,#0c1020,#19112c);box-shadow:0 0 26px #754ad72b}
+.arcade-hero h1 span{color:#ff9cd8}
+.arcade-cards{gap:20px}
+.arcade-card{--surface:#171528;--ink:#f4eeff;--muted:#c0b8d2;--line:#4c426b;--accent:#b99aff;color:var(--ink);background:var(--surface);border-color:var(--line);box-shadow:0 7px 0 #100c22,0 12px 22px #20143a22}
+.arcade-card:nth-child(4n+1){--accent:#55e9ed}.arcade-card:nth-child(4n+2){--accent:#f6cf73}.arcade-card:nth-child(4n+3){--accent:#ff9cb7}.arcade-card:nth-child(4n){--accent:#7de6a8}
+.arcade-card .arcade-meta,.arcade-card .arcade-play{color:var(--accent)}
+.arcade-card .arcade-card-body{border-top:2px solid var(--accent)}
+.arcade-card h3{color:#fff}
+.arcade-card:hover,.arcade-card:focus-visible{border-color:var(--accent);box-shadow:0 7px 0 #100c22,0 0 22px #a17af344}
+.arcade-card:hover .arcade-play{color:var(--accent)}
+.arcade-card:hover .arcade-art:after{border-color:var(--accent)}
+.arcade-card:focus-visible{outline:3px solid #f6cf73;outline-offset:4px}
+.games-controls,.game-tabs,.game-shell,#arcade-study-profile{--surface:#171528;--ink:#f5efff;--muted:#c2b9d4;--line:#52466e;--field-bg:#211e39;--focus:#f6cf73;background:var(--surface);border-color:var(--line);color:var(--ink)}
+.game-shell,.games-controls,.game-tabs{box-shadow:0 4px 0 #100c22}
+.game-header h2,.game-score,#arcade-study-profile h2{font-family:ui-monospace,Consolas,monospace;color:#a8faff}
+.game-tabs button[aria-current=true],.game-shell button.primary{background:#143d4a;border-color:#55e9ed;color:#c0fcff}
+.game-shell button:focus-visible,.games-controls select:focus-visible,.game-tabs button:focus-visible{outline:3px solid #f6cf73;outline-offset:2px}
+.game-shell .matched,.game-shell .selected{background:#245644;color:#c4ffe0}
+.game-shell .game-drop{background:#111426}
+.game-shell button:not(:disabled):active{transform:translateY(1px)}
+#arcade-study-profile a{color:#a8faff;text-decoration:underline;text-underline-offset:3px}
+#arcade-study-profile p{margin:.5rem 0}
+#arcade-study-profile small{color:var(--muted)}
+.game-prompt{white-space:pre-line}
+@media(prefers-reduced-motion:reduce){.arcade-card,.game-shell button{transition:none!important;animation:none!important}.arcade-card:hover,.game-shell button:active{transform:none}}
+@media(max-width:550px){.game-header{flex-wrap:wrap}.game-shell .game-row button{max-width:100%;overflow-wrap:anywhere}}
