@@ -27,7 +27,7 @@ const unitNum=()=>Number($("unit").value);
 let trackedAttempts=0,trackedCorrect=0;
 function studyLink(){const n=$("arcade-study-link");if(n)n.href="study.html?unit="+unitNum();}
 function button(text,fn,cls){const b=E("button",text,cls);b.type="button";b.addEventListener("click",fn);return b}
-function feedback(msg,ok){const f=$("game-feedback");f.textContent=msg;f.style.color=ok===undefined?"var(--ink)":ok?"#18804d":"#c34638"}
+function feedback(msg,ok){const f=$("game-feedback");f.textContent=msg;f.style.color=ok===undefined?"var(--ink)":ok?"#91ffd7":"#ffa5b4"}
 function score(){ $("game-score").textContent=attempts?"Correct: "+correct+" / "+attempts:"";if(typeof AKArcadeLearning!=="undefined"&&attempts>trackedAttempts){AKArcadeLearning.record(unitNum(),mode,correct-trackedCorrect,attempts-trackedAttempts);AKArcadeLearning.render($("arcade-study-profile"))}trackedAttempts=attempts;trackedCorrect=correct;}
 function refreshUnlock(){
   if(typeof ArcadeProgress==="undefined")return;
