@@ -9,7 +9,7 @@ const games=[
 ['Sentence Builder','Put the message in order.','build','#85f6f1','11111/10001/11111/01000/10000'],
 ['Fill the Blanks','Find the missing phrase.','gap','#ffae85','00011/00110/01100/11000/11111'],
 ['Error Detective','Check agreement and repair a sentence.','fix','#ff82ba','01110/10001/10101/10001/01110/00001'],
-['Conjugation Run','Match the verb to its subject.','verb','#ffdd79','00010/00110/01111/00110/01000'],
+['Conjugation Run','Match the verb to its subject.','verb','#ffdd79','0010/0110/1111/0110/1000'],
 ['Verb Invaders','Recharge your ship with Spanish.','verb gap','#81ffbd','0100010/0011100/1101011/1111111/0100010'],
 ['A1 Freeplay','Mix reading, dialogue and recall.','read talk translate gap verb word','#abafff','01110/11111/10101/11111/10101']]
 let active,level,pool,queue,q,timer,deadline,lives,score,hits,tries,streak,locked,round,mode,kind
@@ -22,8 +22,17 @@ A.units.forEach((u,i)=>{let l=document.createElement('label');l.innerHTML='<inpu
 function focusList(){$('custom').hidden=$('unit').value!=='custom';let f=$('focus');f.innerHTML='<option value="">Mixed topics</option><option value="@">Reading & dialogue</option>';for(let t of new Set(scope().filter(x=>!['read','talk'].includes(x.type)).map(x=>x.topic)))f.add(new Option(t,t));cabinets()}
 function filtered(){let t=$('focus').value;return scope().filter(x=>!t||(t==='@'?['read','talk'].includes(x.type):x.topic===t))}
 function art(g,i){
- let rows=g[4].split('/'),pixels=rows.map((r,y)=>[...r].map((x,j)=>x==='1'?'<rect x="'+(96-r.length*5+j*10)+'" y="'+(24+y*10)+'" width="10" height="10"/>':'').join('')).join('')
- return '<svg aria-hidden="true" viewBox="0 0 192 100"><path stroke="#544273" d="M0 87H192M0 94H192M12 100L60 80M180 100L132 80M96 80V100"/><g fill="currentColor" style="animation-delay:-'+i/4+'s">'+pixels+'<path d="M21 35h10v3H21zm5-4v11h2V31zm137 27h7v3h-7z"/></g></svg>'
+ // Center the sprite itself. The stars, floor and shadow stay on separate layers.
+ const rows=g[4].split('/'),width=Math.max(...rows.map(r=>r.length)),unit=60/Math.max(width,rows.length)
+ let pixels=''
+ rows.forEach((row,y)=>[...row].forEach((v,x)=>{
+  if(v!=='1')return
+  const left=96+(x-row.length/2)*unit,top=47+(y-rows.length/2)*unit
+  pixels+='<rect x="'+left+'" y="'+top+'" width="'+unit+'" height="'+unit+'" fill="'+g[3]+'"/>'
+  if(y===0||rows[y-1][x]!=='1')pixels+='<rect x="'+left+'" y="'+top+'" width="'+unit+'" height="2" fill="#ffffff" opacity=".66"/>'
+  if(!rows[y+1]||rows[y+1][x]!=='1')pixels+='<rect x="'+left+'" y="'+(top+unit-2)+'" width="'+unit+'" height="2" fill="#150739" opacity=".28"/>'
+ }))
+ return '<svg aria-hidden="true" viewBox="0 0 192 100" preserveAspectRatio="xMidYMid meet"><path stroke="#544273" fill="none" d="M0 87H192M0 94H192M12 100L60 80M180 100L132 80M96 80V100"/><path fill="'+g[3]+'" opacity=".72" d="M24 32h4v-4h2v4h4v2h-4v4h-2v-4h-4zM158 54h4v-4h2v4h4v2h-4v4h-2v-4h-4zM43 64h3v3h-3zM146 26h3v3h-3z"/><g shape-rendering="crispEdges">'+pixels+'</g></svg>'
 }
 function candidates(i){return filtered().filter(x=>games[i][2].split(' ').includes(x.type)&&(![2,3].includes(i)||gridWord(x)))}
 function cabinets(){
@@ -70,7 +79,7 @@ function finish(){
  btn('again','Play again',()=>start(active));btn('again','Review practice',dashboard)
 }
 function next(){
- round++;locked=false;kind='recognition'
+ round++;locked=false;$('play').className='game-'+active;kind='recognition'
  $('play').innerHTML='<div class="hud"><span id="hud"></span><button id="end">Finish</button></div><h2>'+games[active][0]+'</h2><div id="area"><p id="help"></p><h3 id="prompt" lang="es"></h3><div id="work" class="grid" lang="es"></div><div class="flex" id="tools"></div></div><div id="feedback" role="status"></div>'
  $('end').onclick=finish;hud()
  let pick=A.select(pool,mode==='Weakness');if(active===10&&mode!=='Weakness'&&!queue.length){let types=mix([...new Set(pick.map(x=>x.type))]);pick=[...types.map(t=>pick.find(x=>x.type===t)),...pick]}
@@ -209,7 +218,7 @@ function puzzle(list){
  cells[startCell].classList.remove('on');startCell=null
  if(o){$('feedback').textContent=o.x.why;solve(o)}else{$('feedback').textContent='Try another line.';score=Math.max(0,score-10);if(mode==='Survival'&&--lives===0)return done('Out of lives.',false);hud()}
  }
- let board=$('board');board.style.gridTemplateColumns='repeat('+N+',1fr)'
+ let board=$('board');board.style.gridTemplateColumns='repeat('+N+',minmax(0,1fr))';board.style.setProperty('--n',N)
  for(let k=0;k<N*N;k++){
  let b=document.createElement(cross&&!letters[k]?'div':'button');cells.push(b);board.append(b)
  if(!cross){b.textContent=letters[k]||'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'[Math.floor(Math.random()*27)];b.onclick=e=>{if(e.detail===0)trace(k)};continue}
