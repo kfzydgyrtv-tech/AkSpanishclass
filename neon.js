@@ -42,7 +42,7 @@ for(let k of ['motion','crt'])($(k).onchange=()=>document.body.classList.toggle(
 $('home').onclick=()=>view('hall');$('stats').onclick=dashboard
 function start(i){
  active=i;level=$('level').selectedIndex;mode=$('mode').value
- if(i===9){location.href='verb-invaders.html?'+new URLSearchParams({practice:1,units:selected(),focus:$('focus').value,weak:+(mode==='Weakness'),write:+$('typed').checked,guest:+$('guest').checked});return}
+ if(i===9){location.href='verb-invaders.html?'+new URLSearchParams({practice:1,units:selected(),focus:$('focus').value,weak:+(mode==='Weakness'),write:+$('typed').checked,guest:+$('guest').checked,audio:+audioOn,crt:+$('crt').checked,motion:+$('motion').checked});return}
  pool=candidates(i);queue=[];score=hits=tries=streak=round=0;lives=3
  sound('fire');view('play');$('play').style.setProperty('--c',games[i][3]);deadline=Date.now()+60000
  if(mode==='Time Attack')timer=setInterval(()=>{if(Date.now()>=deadline)finish();else hud()},200)
@@ -65,7 +65,7 @@ function done(message,ok=true){
 function check(ok){if(record(q,ok,kind))done((ok?'¡Bien! ':'Review · ')+q.why,ok)}
 function finish(){
  if($('play').hidden)return
- let d=A.profile(),key=games[active][0]+' / '+mode+' / '+level;d.runs++;d.high[key]=Math.max(d.high[key]||0,score);A.save()
+ let d=A.profile(),key=games[active][0]+' / '+mode+' / '+['Easy','Normal','Hard'][level];d.runs++;d.high[key]=Math.max(d.high[key]||0,score);A.save()
  view('report');$('report').innerHTML='<small>ROUND REPORT</small><h2>'+games[active][0]+'</h2><p>'+hits+' correct from '+tries+' attempts</p><h3>'+score+' points · Best '+d.high[key]+'</h3><div id="again" class="flex"></div>'
  btn('again','Play again',()=>start(active));btn('again','Review practice',dashboard)
 }
@@ -73,7 +73,7 @@ function next(){
  round++;locked=false;kind='recognition'
  $('play').innerHTML='<div class="hud"><span id="hud"></span><button id="end">Finish</button></div><h2>'+games[active][0]+'</h2><div id="area"><p id="help"></p><h3 id="prompt" lang="es"></h3><div id="work" class="grid" lang="es"></div><div class="flex" id="tools"></div></div><div id="feedback" role="status"></div>'
  $('end').onclick=finish;hud()
- let pick=A.select(pool,mode==='Weakness');if(active===10&&!queue.length){let types=mix([...new Set(pick.map(x=>x.type))]);pick=[...types.map(t=>pick.find(x=>x.type===t)),...pick]}
+ let pick=A.select(pool,mode==='Weakness');if(active===10&&mode!=='Weakness'&&!queue.length){let types=mix([...new Set(pick.map(x=>x.type))]);pick=[...types.map(t=>pick.find(x=>x.type===t)),...pick]}
  if([0,4].includes(active))return pairs(pick)
  if([2,3].includes(active))return puzzle(pick)
  if(!queue.length){let seen=new Set();queue=pick.filter(x=>{let k=x.family||x.id;if(seen.has(k))return false;seen.add(k);return true}).slice(0,6)}
@@ -118,7 +118,7 @@ function doubleCase(){
  let second=pool.find(x=>x.id!==q.id&&x.subject!==q.subject)
  if(!second){level=1;return detective()}
  let parts=[q,second],step=0,success=true
- kind='application';$('help').textContent='Two errors. Correct each highlighted verb in order.'
+ kind='application';$('help').textContent='Two errors. Fill each verb gap in order.'
  function draw(){
  let x=parts[step];$('work').replaceChildren()
  $('prompt').textContent=parts.map((y,i)=>i===step?y.prompt:i<step?y.es:y.prompt.replace('___',y.wrong)).join(' ')
@@ -139,7 +139,7 @@ function pairs(pick){
  let a=[],seen=new Set()
  if(!$('focus').value&&round%2===0){let assoc=pick.filter(x=>x.type==='pair');if(assoc.length>=3)pick=assoc}
  for(let x of pick){if(seen.has(x.prompt)||seen.has(x.answer))continue;a.push(x);seen.add(x.prompt);seen.add(x.answer);if(a.length>=Math.min(6,3+level+Math.floor(round/3)))break}
- if(a.length<2)return done('Choose a wider topic for matching.',false)
+ if(a.length<2){$('help').textContent='Choose a wider topic for matching.';btn('tools','Change focus',()=>view('hall'));return}
  let memory=active===0,first=null,busy=false,n=0
  $('help').textContent=memory?'Turn over two cards. Match the words or verb forms.':'Select a prompt on the left and its answer on the right.'
  $('work').className=memory?'cards':'pair'
@@ -207,7 +207,7 @@ function puzzle(list){
  if(startCell===null){startCell=k;cells[k].classList.add('on');return}
  let o=words.find(w=>[w.path[0],w.path.at(-1)].sort().join()===[k,startCell].sort().join())
  cells[startCell].classList.remove('on');startCell=null
- if(o)solve(o);else{$('feedback').textContent='Try another line.';score=Math.max(0,score-10);if(mode==='Survival'&&--lives===0)return done('Out of lives.',false);hud()}
+ if(o){$('feedback').textContent=o.x.why;solve(o)}else{$('feedback').textContent='Try another line.';score=Math.max(0,score-10);if(mode==='Survival'&&--lives===0)return done('Out of lives.',false);hud()}
  }
  let board=$('board');board.style.gridTemplateColumns='repeat('+N+',1fr)'
  for(let k=0;k<N*N;k++){
