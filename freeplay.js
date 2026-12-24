@@ -128,7 +128,7 @@
     $("freeplay-lives").textContent="♥ ".repeat(MAX_MISSES-misses)+"♡ ".repeat(misses);
     $("freeplay-run-fill").style.width=(index%10)*10+"%";
     $("freeplay-difficulty").textContent="DIFFICULTY ×"+multiplier().toFixed(4)+
-      (stage()===6?" · C2 CAP REACHED":" · +0.3% EVERY 10 ROUNDS");
+      (practice&&stepIndex()===C2_STEP?" · PRACTICE CAP REACHED":stage()===6?" · C2 CAP REACHED":" · +0.3% EVERY 10 ROUNDS");
     $("freeplay-progress-caption").textContent=practice?"UNRANKED A1 REVISION · THREE LIVES · NO CLASS SCORE":stage()===6?
       "C2 MASTER MODE · ENDLESS ROUNDS · DIFFICULTY CAPPED":
       "Next 0.3% increase and CEFR stage in "+(10-index%10)+" round(s)";
@@ -158,7 +158,7 @@
     const picked=mix(candidates).sort(compare)[0];
     deck[level].splice(deck[level].indexOf(picked),1);
     lastTopic=picked.topic;runTopics[picked.topic]=(runTopics[picked.topic]||0)+1;
-    if(practice)practiceHistory.push(picked.id);else ArcadeProgress.seen(picked.id);
+    if(practice){practiceHistory.push(picked.id);if(practiceHistory.length>2000)practiceHistory.shift()}else ArcadeProgress.seen(picked.id);
     return picked;
   }
   function addAccentToolbar(input,container){
